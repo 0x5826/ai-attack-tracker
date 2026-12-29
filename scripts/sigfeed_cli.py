@@ -193,6 +193,8 @@ def cmd_qa(args: argparse.Namespace) -> int:
         "EMPTY_NAME": 0,
         "BAD_ENUM": 0,
         "HASH_IOC": 0,
+        "DUAL_USE_LEAK": 0,
+        "HOST_EDR_LEAK": 0,
         "WAF_NON_UA": 0,
         "CANDIDATE_LEAK": 0,
         "SIGMA_BAD_DOMAIN": 0,
@@ -239,6 +241,12 @@ def cmd_qa(args: argparse.Namespace) -> int:
         if r["feature_type"] == "FILE_HASH":
             issues["HASH_IOC"] += 1
             details["HASH_IOC"].append(fid)
+        if r["intent_tier"] == "DUAL_USE":
+            issues["DUAL_USE_LEAK"] += 1
+            details["DUAL_USE_LEAK"].append(fid)
+        if r["feature_type"] in ("CLI_PATTERN", "PROCESS_NAME", "FILE_ARTIFACT"):
+            issues["HOST_EDR_LEAK"] += 1
+            details["HOST_EDR_LEAK"].append(fid)
 
     feeds_dir = Path(args.feeds_dir) if args.feeds_dir else FEEDS_DIR
     waf_csv = feeds_dir / "waf_ai_agents.csv"

@@ -1,12 +1,16 @@
 # ai-attack-tracker (AI Attack Fingerprint Tracker)
 
-面向企业 SOC 的 **AI 攻击指纹静态监控源**（纯 Python 3 标准库 + SQLite，零第三方依赖）。
+面向企业 SOC 的 **AI 攻击流量指纹静态监控源**（纯 Python 3 标准库 + SQLite，零第三方依赖）。
 
 ## 核心定位与边界
 
-- **主定位（AI 攻击指纹汇聚）**：聚焦真实 AI 攻击框架与 AI 代理攻击 IOC（ARTEX、HexStrike、CyberStrikeAI、CLPZ、Cairn、Strix、PentestGPT、RAPTOR 等）、AI 漏洞利用路径（Langflow CVE-2025-3248、Ray、Ollama、ComfyUI、MCP/A2A）、AI 驱动恶意软件特征（PromptLock、LameHug）与 AI 攻击行为 Sigma 规则索引。
-- **辅助定位（UA 伪造校验与影子 AI 可选源）**：官方爬虫 IP 段（OpenAI / Anthropic / Perplexity）仅用于判定“伪造 AI 爬虫 UA 绕过 WAF”；纯商业 AI 域名目录（`nullgen` / `v2fly`）默认**禁用**，避免稀释攻击指纹信噪比。
-- **企业 SOC 侧负责**：将导出产物直接接入 WAF / 出口代理 / NDR / API 网关 / EDR / SIEM，结合 `log_check_recipes.json` 做频度、资产白名单与进程树关联。
+- **主定位（纯流量高置信 AI 攻击指纹）**：聚焦网络与流量层面可直接支撑 WAF / NDR / 出口代理 / API 网关检测与阻断的明确恶意 AI 攻击特征（`MALICIOUS`），涵盖：
+  - **框架流量指纹**（按协议部位划分：User-Agent / 请求路径 / HTTP 请求头 / 载荷与端口）：覆盖 ARTEX、HexStrike、CyberStrikeAI、CLPZ、Cairn、Hermes、Strix、BlitzStrike、RAPTOR 等活跃 AI 攻击框架与明确 AI 设施 RCE 利用路径（如 Langflow CVE-2025-3248、Ray Jobs API）。
+  - **AI 攻击源**（按指标类型划分：攻击 IP 与网段 / 攻击域名 / 攻击 URL）：汇聚 FBI PSA、ThreatDefence、CrowdStrike、Cisco Talos、Unit 42、Datadog、ReversingLabs 等权威机构披露的实战 AI 攻击基础设施。
+  - **AI 攻击行为 Sigma 规则索引**：聚合 ThreatDefence 与 AgentShield 社区 AI Agent 攻击行为检测规则。
+- **辅助定位（AI 访问源列表）**：收录 OpenAI、Anthropic、Perplexity 官方爬虫出口 CIDR 网段与官方爬虫/阅读器 UA（`NEUTRAL_INFRA`），用于识别合法 AI 访问源及核验伪造官方 UA 绕过 WAF 的恶意流量。
+- **严格过滤边界**：默认排除主机/EDR/文件产物特征、文件哈希 IOC（`sha256` / `md5` / `sha1`）、高误报短特征与全部 `DUAL_USE`（攻防两用 / 待核验）数据；纯商业 AI 域名目录（`nullgen` / `v2fly`）与 GitHub 候选工具雷达默认**禁用**。
+- **企业 SOC 侧负责**：将导出产物直接接入 WAF / 出口代理 / NDR / API 网关 / SIEM，结合 `log_check_recipes.json`（含 SPL / KQL / Graylog 排查模板）做频度与资产白名单关联。
 
 ## 目录结构
 
@@ -14,8 +18,8 @@
 ai-attack-tracker/
 ├── AGENTS.md                  # 定时 Agent 巡检与发布 SOP
 ├── config/
-│   ├── sources.json           # 上游共享数据源矩阵（ role / priority / exclude_ioc_types ）
-│   └── seed_signatures.json   # 人工策展高置信度 AI 攻击基线与日志模板
+│   ├── sources.json           # 上游共享数据源矩阵（role / priority / 质量门禁配置）
+│   └── seed_signatures.json   # 人工策展高置信流量基线与 SPL/KQL/Graylog 日志模板
 ├── docs/
 │   └── field_specs.md         # 字段枚举、源角色与 QA 门禁规范
 ├── data/
@@ -24,7 +28,7 @@ ai-attack-tracker/
 │   ├── staging/               # 定时任务暂存目录（gitignored）
 │   └── evidence/              # 证据缓存（gitignored）
 ├── dashboard/
-│   ├── index.html             # 看板模板
+│   ├── index.html             # 看板模板（态势大盘 + 指纹检索看板 + 数据接口弹窗）
 │   ├── data.js                # 紧凑数据脚本
 │   ├── index_standalone.html  # 零服务单文件看板（Cloudflare 入口）
 │   └── feeds/                 # 同步自 dist/feeds/ 的同域订阅产物
@@ -32,8 +36,8 @@ ai-attack-tracker/
 ├── outbox/                    # 待发 Telegram 通知
 ├── scripts/
 │   ├── db.py                  # 存储、确定性 fp_id、多源溯源与变更追踪
-│   ├── fetch_sources.py       # 多源增量采集器
-│   ├── export_feeds.py        # 类型隔离导出与 SHA-256 清单
+│   ├── fetch_sources.py       # 多源增量采集器与统一质量门禁
+│   ├── export_feeds.py        # 类型隔离导出、代理 Sigma 生成与 SHA-256 清单
 │   ├── sigfeed_cli.py         # 查询与 qa 验收 CLI
 │   ├── build_dashboard.py     # 打包看板（支持 --publish --push-github）
 │   ├── deploy_cloudflare.py   # `cf deploy --prebuilt` 静态发布
@@ -68,17 +72,16 @@ python3 scripts/sigfeed_cli.py changes --limit 20
 
 ## 采集源矩阵（`config/sources.json`）
 
-| 源 ID | 角色 | 默认状态 | 内容 |
+| 源 ID | 角色 | 默认状态 | 内容与质量门禁 |
 | :--- | :--- | :--- | :--- |
-| `seed-curated-baseline` | `attack_core` | 启用（离线） | 人工策展 AI 攻击工具、漏洞路径、AI 恶意软件与伪造 UA 核验基线 |
-| `threatdefence-waf-signatures` | `attack_core` | 启用 | ThreatDefence WAF 入站攻击签名（`block` / `challenge` / `log` / `opt-in`） |
-| `threatdefence-agentic-iocs` | `attack_core` | 启用 | ThreatDefence 80+ AI 攻击框架 IOC（UA/IP/URI/Header/Hash/Artifact/Port） |
-| `stop-artex-iocs` | `attack_core` | 启用 | Stop-Artex-Against 攻击框架补充 IOC |
-| `threatdefence-sigma-behaviors` | `attack_rules` | 启用 | ThreatDefence AI Agent 攻击行为 Sigma 规则索引 |
-| `agentshield-sigma-ai` | `attack_rules` | 启用 | AgentShield Sigma-AI 攻击检测规则索引 |
-| `github-ai-pentest-llm` | `candidate_radar` | 启用 | GitHub 渗透 LLM 工具发现雷达（隔离为 `REPO_LEAD`） |
-| `github-ai-pentest-mcp` | `candidate_radar` | 启用 | GitHub MCP 渗透服务端发现雷达（隔离为 `REPO_LEAD`） |
-| `openai-bot-ips` / `anthropic-bot-ips` / `perplexity-bot-ips` | `spoof_verify` | 启用（独立计数） | 官方爬虫 CIDR，仅用于检测伪造 UA 绕过 WAF |
+| `seed-curated-baseline` | `attack_core` | 启用（离线） | 人工策展 AI 设施 RCE 利用路径、官方爬虫防伪核验 UA 与 SPL/KQL/Graylog 排查模板 |
+| `threatdefence-waf-signatures` | `attack_core` | 启用 | ThreatDefence WAF 入站攻击签名（仅保留 `block` / `challenge`，排除 `log` / `opt-in` 与降级项，自动提取 `as_of` 日期） |
+| `threatdefence-agentic-iocs` | `attack_core` | 启用 | ThreatDefence 活跃 AI 攻击框架流量 IOC（`min_confidence=HIGH` + 权威披露出口 IP 白名单，排除哈希/主机产物/`DUAL_USE`） |
+| `stop-artex-iocs` | `attack_core` | 启用 | Stop-Artex-Against 攻击框架补充流量 IOC（同上严格流量门禁） |
+| `threatdefence-sigma-behaviors` | `attack_rules` | 启用 | ThreatDefence AI Agent 攻击行为 Sigma 规则索引（`MALICIOUS`） |
+| `agentshield-sigma-ai` | `attack_rules` | 启用 | AgentShield Sigma-AI 攻击检测规则索引（`MALICIOUS`） |
+| `openai-bot-ips` / `anthropic-bot-ips` / `perplexity-bot-ips` | `spoof_verify` | 启用（独立计数） | 官方爬虫出口 CIDR，用于 AI 访问源识别与伪造 UA 核验 |
+| `github-ai-pentest-llm` / `github-ai-pentest-mcp` | `candidate_radar` | 默认禁用 | GitHub 渗透工具发现雷达（按需启用，严格隔离为 `REPO_LEAD`） |
 | `ai-robots-txt` | `spoof_verify` | 默认禁用 | 社区爬虫 UA 目录（按需开启） |
 | `nullgen-ai-vendors` / `v2fly-ai-global` / `v2fly-ai-cn` | `shadow_ai_optional` | 默认禁用 | 商业 AI 消费网站列表（仅在需要影子 AI 盘点时启用） |
 | `local-incident-tracker` | `candidate_radar` | 默认禁用 | 本地只读关联事件线索同步 |
@@ -89,16 +92,14 @@ python3 scripts/sigfeed_cli.py changes --limit 20
 | :--- | :--- |
 | `manifest.json` | 产物索引、攻击核心计数、`source_health` 与 SHA-256 校验和 |
 | `waf_attack_signatures.csv` / `.json` | WAF 高信噪入站 AI 攻击拦截/告警规则（`MALICIOUS`） |
-| `waf_ai_agents.csv` / `.json` | WAF AI 攻击框架及伪造校验 UA 清单（仅 `USER_AGENT`） |
-| `waf_bot_ip_ranges.csv` / `.json` | 官方爬虫 CIDR（仅用于伪造 UA 校验） |
-| `attack_iocs_ip.csv` / `.json` | 观测到的 AI 攻击框架源/基础设施 IP 与网段 |
-| `attack_iocs_artifacts.csv` / `.json` | 文件路径、文件名、Docker 镜像、账户名与载荷特征串 |
-| `proxy_llm_endpoints.csv` / `.json` | 出口代理 / NDR 攻击 URL、域名、利用路径、请求头与端口 |
-| `api_gateway_signatures.csv` / `.json` | API 网关 AI 漏洞路径、MCP 端点与攻击请求头 |
-| `edr_ai_tools.csv` / `.json` | EDR 已确认的 AI 渗透工具、恶意软件产物与本地推理进程 |
+| `waf_ai_agents.csv` / `.json` | WAF AI 攻击框架及官方爬虫防伪核验 UA 清单（仅 `USER_AGENT`） |
+| `waf_bot_ip_ranges.csv` / `.json` | AI 访问源官方爬虫 CIDR（用于访问源识别与伪造 UA 核验） |
+| `attack_iocs_ip.csv` / `.json` | 权威实战披露的 AI 攻击源 IP 与网段 |
+| `proxy_llm_endpoints.csv` / `.json` | 出口代理 / NDR 攻击域名、载荷 URL、利用路径、请求头与端口 |
+| `api_gateway_signatures.csv` / `.json` | API 网关 AI 攻击利用路径与自定义攻击请求头 |
 | `sigma_rules_index.csv` / `.json` | 社区 AI 攻击检测 Sigma 规则索引（`SIGMA_REF`） |
-| `candidate_leads.csv` / `.json` | 隔离的候选工具线索（`REPO_LEAD`，不进入检测规则） |
+| `sigma/proxy_ai_attack_infra.yml` | 静态代理 Sigma 检测规则（精确域名 + `.domain` 子域边界匹配） |
+| `log_check_recipes.json` | 流量日志排查模板（支持 Splunk SPL / Elastic KQL / Graylog Lucene） |
 | `all_fingerprints.json` | 全量有效记录与多源溯源列表 |
-| `sigma/*.yml` | 静态 Sigma 检测规则（精确域名边界 + `CommandLine\|re`） |
-| `log_check_recipes.json` | 日志字段检查模板与 SPL / KQL / Sigma 关联建议 |
 | `changelog_latest.json` | 最新批次跨源聚合变更与字段级 `diff` |
+| `edr_ai_tools.*` / `attack_iocs_artifacts.*` / `candidate_leads.*` | 兼容保留文件（纯流量聚焦模式下默认为空表） |

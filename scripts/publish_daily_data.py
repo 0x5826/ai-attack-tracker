@@ -36,8 +36,12 @@ REQUIRED_FEED_FILES = (
     "dashboard/feeds/all_fingerprints.json",
     "dashboard/feeds/waf_attack_signatures.csv",
     "dashboard/feeds/waf_ai_agents.csv",
+    "dashboard/feeds/waf_bot_ip_ranges.csv",
+    "dashboard/feeds/attack_iocs_ip.csv",
     "dashboard/feeds/proxy_llm_endpoints.csv",
-    "dashboard/feeds/edr_ai_tools.csv",
+    "dashboard/feeds/api_gateway_signatures.csv",
+    "dashboard/feeds/sigma_rules_index.csv",
+    "dashboard/feeds/log_check_recipes.json",
 )
 
 REQUIRED_HTML_FILES = (
@@ -67,7 +71,9 @@ def validate_release_artifacts(base_dir: Path = BASE_DIR) -> dict:
     conn = sqlite3.connect(ro_uri, uri=True)
     conn.row_factory = sqlite3.Row
     try:
-        rows = conn.execute("SELECT fp_id, entity_name, pattern, feature_type FROM fingerprints WHERE status = 'ACTIVE'").fetchall()
+        rows = conn.execute(
+            "SELECT fp_id, entity_name, pattern, feature_type, intent_tier FROM fingerprints WHERE status = 'ACTIVE'"
+        ).fetchall()
     finally:
         conn.close()
 
@@ -75,9 +81,14 @@ def validate_release_artifacts(base_dir: Path = BASE_DIR) -> dict:
         raise RuntimeError("Database contains zero active fingerprints; aborting push.")
 
     hash_iocs = [r["fp_id"] for r in rows if r["feature_type"] == "FILE_HASH"]
+    dual_use = [r["fp_id"] for r in rows if r["intent_tier"] == "DUAL_USE"]
+    host_edr = [r["fp_id"] for r in rows if r["feature_type"] in ("CLI_PATTERN", "PROCESS_NAME", "FILE_ARTIFACT")]
     empty_fields = [r["fp_id"] for r in rows if not (r["pattern"] or "").strip() or not (r["entity_name"] or "").strip()]
-    if hash_iocs or empty_fields:
-        raise RuntimeError(f"QA gate failed: HASH_IOC={len(hash_iocs)}, EMPTY={len(empty_fields)}")
+    if hash_iocs or dual_use or host_edr or empty_fields:
+        raise RuntimeError(
+            f"QA gate failed: HASH_IOC={len(hash_iocs)}, DUAL_USE_LEAK={len(dual_use)}, "
+            f"HOST_EDR_LEAK={len(host_edr)}, EMPTY={len(empty_fields)}"
+        )
 
     for rel in REQUIRED_FEED_FILES:
         path = base_dir / rel
