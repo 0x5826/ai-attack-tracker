@@ -91,6 +91,12 @@ def validate_release_artifacts(base_dir: Path = BASE_DIR) -> dict:
             f"HOST_EDR_LEAK={len(host_edr)}, EMPTY={len(empty_fields)}"
         )
 
+    frameworks_file = base_dir / "config" / "frameworks.json"
+    if frameworks_file.is_file():
+        fw_doc = json.loads(frameworks_file.read_text(encoding="utf-8"))
+        if not isinstance(fw_doc, dict) or not isinstance(fw_doc.get("frameworks"), dict):
+            raise RuntimeError("Invalid config/frameworks.json: expected top-level object with 'frameworks' dict.")
+
     for rel in REQUIRED_FEED_FILES:
         path = base_dir / rel
         if not path.is_file() or path.stat().st_size == 0:

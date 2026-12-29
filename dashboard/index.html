@@ -1845,7 +1845,7 @@
     const ipCnt = ALL_FPS.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR")).length;
     const accCnt = ALL_FPS.filter((x) => x._dom === "access_src").length;
     $("brandSub").textContent =
-      "框架指纹 " + fwCnt + " · 历史出口 IP " + ipCnt + " · 访问源核验 " + accCnt + " · 数据源 " + okCnt + "/" + health.length + " 正常";
+      "框架指纹 " + fwCnt + " · AI 攻击源 " + ipCnt + " · AI 访问源列表 " + accCnt + " · 数据源 " + okCnt + "/" + health.length + " 正常";
   }
 
   let isRestoringHistory = false;
@@ -3005,7 +3005,7 @@
     ].map(([k, v]) => '<div class="ioc-stat-card"><div class="ioc-stat-k">' + esc(k) + '</div><div class="ioc-stat-v">' + v + '</div></div>').join("");
 
     $("accessSrcResultInfo").textContent = "共 " + out.length + " 条";
-    $("trackerCountPill").textContent = "访问源核验 " + out.length + " 条";
+    $("trackerCountPill").textContent = "AI 访问源列表 " + out.length + " 条";
     renderAccessSrcTable();
     if (!o.skipUrl) syncUrl({ push: Boolean(o.push) });
   }
