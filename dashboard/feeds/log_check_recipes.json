@@ -1,29 +1,8 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-29T14:06:22+08:00",
-  "count": 4,
+  "generated_at": "2026-12-29T14:14:09+08:00",
+  "count": 3,
   "recipes": [
-    {
-      "recipe_id": "RCP-EDR-AI-MALWARE-AND-TOOLS",
-      "title": "EDR 排查 AI 渗透工具、AI 驱动恶意软件与本地推理滥用",
-      "target_categories": [
-        "AI_PENTEST_TOOL",
-        "AI_MALWARE",
-        "LOCAL_INFERENCE_SVC"
-      ],
-      "log_source": "EDR_PROCESS",
-      "static_fields": [
-        "process.name",
-        "process.command_line",
-        "file.name"
-      ],
-      "behavior_hint": "结合 edr_ai_tools.csv 检出已知 AI 攻击工具与恶意软件产物；对非研发/非浏览器进程访问 11434 或 huggingface.co 推理端点重点调查。",
-      "spl_template": "index=edr EventCode=1 | search CommandLine=\"*pentestgpt*\" OR CommandLine=\"*hexstrike*\" OR Image=\"*llama-server*\" OR FileName=\"target_file_list.log\" | stats values(CommandLine) AS cmds, count by host, user, ParentImage",
-      "kql_template": "process.command_line : (*pentestgpt* OR *hexstrike*) OR file.name : (target_file_list.log OR AI_generator*.exe OR AI_image_generator*.pif)",
-      "graylog_template": "command_line:(*pentestgpt* OR *hexstrike*) OR file_name:(target_file_list.log OR AI_generator*.exe OR AI_image_generator*.pif)",
-      "sigma_hint": "logsource: category=process_creation; condition: selection_ai_attack_tool or selection_ai_malware_artifact",
-      "updated_at": "2026-12-29T13:30:59+08:00"
-    },
     {
       "recipe_id": "RCP-NDR-AI-INFRA-EXPLOIT",
       "title": "NDR / WAF 排查 AI 推理设施漏洞利用与横向扫描（Langflow / Ray / Ollama / ComfyUI）",

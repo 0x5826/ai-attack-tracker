@@ -503,6 +503,8 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
     _write_json(changelog_path, changelog_payload)
     artifacts.append((changelog_path.name, len(changes_rows)))
 
+    for old_yml in sigma_dir.glob("*.yml"):
+        old_yml.unlink()
     sigma_rules = _build_sigma_rules(active_fps, generated_at)
     for fname, content in sigma_rules.items():
         sp = sigma_dir / fname

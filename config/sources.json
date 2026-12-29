@@ -33,7 +33,11 @@
       "type": "threatdefence_ioc_csv",
       "role": "attack_core",
       "url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/iocs/indicators.csv",
-      "exclude_ioc_types": ["sha256", "md5", "sha1", "string", "favicon_mmh3", "port"],
+      "exclude_ioc_types": [
+        "sha256", "md5", "sha1",
+        "string", "favicon_mmh3", "port",
+        "file_path", "file_name", "docker_image", "account_name"
+      ],
       "min_confidence": "HIGH",
       "drop_downgraded": true,
       "allow_medium_ip_reporters": [
@@ -61,7 +65,11 @@
       "type": "stop_artex_ioc_csv",
       "role": "attack_core",
       "url": "https://raw.githubusercontent.com/JoasASantos/Stop-Artex-Against/main/iocs/indicators.csv",
-      "exclude_ioc_types": ["sha256", "md5", "sha1", "string", "favicon_mmh3", "port"],
+      "exclude_ioc_types": [
+        "sha256", "md5", "sha1",
+        "string", "favicon_mmh3", "port",
+        "file_path", "file_name", "docker_image", "account_name"
+      ],
       "min_confidence": "HIGH",
       "drop_downgraded": true,
       "allow_medium_ip_reporters": [

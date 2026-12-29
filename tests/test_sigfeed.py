@@ -370,9 +370,9 @@ tags:
             conn.close()
 
             manifest = export_feeds.export_all(db_path=db_path, out_dir=out_dir)
-            self.assertGreaterEqual(manifest["active_fingerprints"], 15)
-            self.assertGreaterEqual(manifest["attack_fingerprints"], 10)
-            self.assertGreaterEqual(manifest["log_recipes"], 4)
+            self.assertGreaterEqual(manifest["active_fingerprints"], 12)
+            self.assertGreaterEqual(manifest["attack_fingerprints"], 8)
+            self.assertGreaterEqual(manifest["log_recipes"], 3)
             self.assertTrue(manifest["source_health"])
             exported_recipes = json.loads((out_dir / "log_check_recipes.json").read_text(encoding="utf-8"))["recipes"]
             self.assertTrue(all(r.get("graylog_template") for r in exported_recipes))
@@ -398,13 +398,11 @@ tags:
             lead_rows = list(csv.DictReader((out_dir / "candidate_leads.csv").read_text(encoding="utf-8").splitlines()))
             self.assertTrue(any(r["pattern"] == "sec/demo-agent" for r in lead_rows))
 
-            # Verify Sigma rules do NOT truncate regex to "ollama" and use ".domain" boundary
+            # Verify proxy Sigma rule uses leading ".domain" boundary
             sigma_proxy = (out_dir / "sigma" / "proxy_unmanaged_llm_api.yml").read_text(encoding="utf-8")
             self.assertIn('".openrouter.ai"', sigma_proxy)
             self.assertIn('c-dns:', sigma_proxy)
-            sigma_edr = (out_dir / "sigma" / "edr_ai_tools_and_local_llm.yml").read_text(encoding="utf-8")
-            self.assertIn("CommandLine|re:", sigma_edr)
-            self.assertNotIn('- "ollama"', sigma_edr)
+            self.assertFalse((out_dir / "sigma" / "edr_ai_tools_and_local_llm.yml").exists())
 
             # Verify changelog still selects latest multi-source batch even after a later single-source rerun
             conn = db.get_conn(db_path)
