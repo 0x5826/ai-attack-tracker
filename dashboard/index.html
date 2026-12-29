@@ -413,11 +413,22 @@
   .card-full { grid-column: 1 / -1; }
   @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
 
-  .trend-wrap { width: 100%; overflow-x: auto; }
-  .trend-svg { width: 100%; min-width: 380px; height: 200px; display: block; }
-  .trend-bar { cursor: pointer; }
-  .trend-bar .trend-col-bg { fill: transparent; transition: fill 0.12s; }
-  .trend-bar:hover .trend-col-bg { fill: var(--accent-soft); }
+  .star-svg-wrap { width: 100%; overflow-x: auto; padding-top: 2px; }
+  .star-svg { width: 100%; min-width: 780px; height: auto; display: block; }
+  .star-col { cursor: pointer; }
+  .star-col-hit { fill: transparent; transition: fill 0.14s; }
+  .star-col:hover .star-col-hit { fill: var(--accent-soft); opacity: 0.45; }
+  .star-col-rect { transition: opacity 0.14s, filter 0.14s; }
+  .star-col:hover .star-col-rect { opacity: 1; filter: brightness(1.08); }
+  .star-col-lbl { font-family: var(--mono); font-size: 11px; fill: var(--text-muted); stroke: none; transition: fill 0.14s; }
+  .star-col:hover .star-col-lbl { fill: var(--text); font-weight: 700; }
+  .star-col-val { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--text-muted); stroke: none; text-anchor: middle; pointer-events: none; }
+  .star-col:hover .star-col-val { fill: var(--text); }
+  .star-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 11.5px; color: var(--text-muted); }
+  .star-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .star-legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .bar-list-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+  @media (max-width: 820px) { .bar-list-2col { grid-template-columns: 1fr; } }
 
   /* Spotlight Grid */
   .spot-list {
@@ -1011,15 +1022,22 @@
     </section>
 
     <section class="charts-grid">
-      <article class="card">
+      <article class="card card-full">
         <div class="card-head">
           <div>
             <h3 class="card-title">开源 AI 攻击框架 GitHub 星标排行</h3>
-            <div class="card-sub">按开源仓库 GitHub Stars 排序，反映各框架社区热度</div>
+            <div class="card-sub" id="fwStarsSub">展示星标 Top 20 开源仓库，按框架属性配色，点击柱体下钻对应流量特征</div>
           </div>
-          <a class="card-link" id="lnkFrameworksAll" href="#">查看全部攻击框架 →</a>
+          <div class="card-head-actions">
+            <div class="star-legend">
+              <span class="star-legend-item"><span class="star-legend-dot" style="background:#f43f5e;"></span>实战在野</span>
+              <span class="star-legend-item"><span class="star-legend-dot" style="background:#8b5cf6;"></span>MCP 工具</span>
+              <span class="star-legend-item"><span class="star-legend-dot" style="background:linear-gradient(135deg,#2563eb,#0d9488);"></span>开源框架</span>
+            </div>
+            <a class="card-link" id="lnkFrameworksAll" href="#">查看全部攻击框架 →</a>
+          </div>
         </div>
-        <div class="bar-list" id="fwStarsChart"></div>
+        <div class="star-svg-wrap" id="fwStarsChart"></div>
       </article>
 
       <article class="card">
@@ -1066,7 +1084,7 @@
         <div class="bar-list" id="actionChart"></div>
       </article>
 
-      <article class="card">
+      <article class="card card-full">
         <div class="card-head">
           <div>
             <h3 class="card-title">攻击设施域名与载荷 URL</h3>
@@ -1074,7 +1092,7 @@
           </div>
           <a class="card-link" id="lnkDomUrl" href="#">进入域名与 URL →</a>
         </div>
-        <div class="bar-list" id="domUrlChart"></div>
+        <div class="bar-list bar-list-2col" id="domUrlChart"></div>
       </article>
 
       <article class="card card-full">
@@ -2541,24 +2559,119 @@
   }
 
   function renderFwStarsChart() {
+    const el = $("fwStarsChart");
+    if (!el) return;
     const rows = Object.entries(FRAMEWORKS)
       .filter(([, m]) => m && typeof m.stars === "number")
       .map(([fw, m]) => ({
-        key: fw,
-        label: fw,
-        count: m.stars,
-        display: m.stars.toLocaleString(),
+        fw,
+        stars: m.stars,
+        origin: m.origin || "开源框架",
+        summary: m.summary || "",
+        pushedAt: m.pushed_at || "",
         fwSig: ALL_FPS.filter((x) => x._dom === "fw_sig" && (x.fw || []).includes(fw)).length,
-        extra: (m.origin ? '<span class="badge ' + (m.origin === "实战在野" ? "b-crit" : (m.origin === "MCP 工具" ? "b-ai" : "b-muted")) + '">' + esc(m.origin) + '</span>' : ''),
       }))
-      .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))
-      .slice(0, 8);
-    renderBarList(
-      "fwStarsChart",
-      rows,
-      "var(--high)",
-      (r) => goTracker({ sub: r.fwSig ? "fw_sig" : "exit_ip", chip: "all", fw: r.key })
-    );
+      .sort((a, b) => b.stars - a.stars || a.fw.localeCompare(b.fw))
+      .slice(0, 20);
+
+    if (!rows.length) {
+      el.innerHTML = '<div class="empty-state">暂无开源框架星标数据</div>';
+      return;
+    }
+
+    const ossPalette = [
+      ["#2563eb", "#60a5fa"],
+      ["#0284c7", "#38bdf8"],
+      ["#0891b2", "#22d3ee"],
+      ["#0d9488", "#2dd4bf"],
+      ["#059669", "#34d399"],
+    ];
+    let ossIdx = 0;
+    const coloredRows = rows.map((r) => {
+      if (r.origin === "实战在野") return { ...r, cTop: "#e11d48", cBot: "#fb7185" };
+      if (r.origin === "MCP 工具") return { ...r, cTop: "#7c3aed", cBot: "#a78bfa" };
+      const pair = ossPalette[Math.floor((ossIdx++ / Math.max(1, rows.length - 4)) * ossPalette.length) % ossPalette.length];
+      return { ...r, cTop: pair[0], cBot: pair[1] };
+    });
+
+    const maxS = Math.max(1, ...coloredRows.map((r) => r.stars));
+    const unit = maxS > 40000 ? 25000 : (maxS > 10000 ? 5000 : (maxS > 2000 ? 1000 : 500));
+    const niceStep = Math.max(1, Math.ceil(maxS / 4 / unit) * unit);
+    const yMax = niceStep * 4;
+
+    const W = 1140, H = 336, padL = 70, padR = 18, padT = 26, padB = 104;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const baseY = padT + plotH;
+    const step = plotW / coloredRows.length;
+    const bw = Math.min(34, Math.max(18, step * 0.62));
+    const yPos = (v) => padT + plotH - (v / yMax) * plotH;
+
+    let svg = '<svg class="star-svg" viewBox="0 0 ' + W + ' ' + H + '">';
+    svg += '<defs>';
+    coloredRows.forEach((r, i) => {
+      svg += '<linearGradient id="stBarGrad' + i + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="' + r.cTop + '" stop-opacity="0.96"></stop>' +
+        '<stop offset="100%" stop-color="' + r.cBot + '" stop-opacity="0.72"></stop>' +
+      '</linearGradient>';
+    });
+    svg += '</defs>';
+
+    for (let t = 0; t <= 4; t++) {
+      const val = niceStep * t;
+      const y = yPos(val);
+      svg += '<line class="' + (t === 0 ? 'ft-baseline' : 'ft-grid') + '" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"></line>';
+      svg += '<text class="ft-axis" x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + esc(val === 0 ? "0" : fmtStars(val)) + '</text>';
+    }
+
+    coloredRows.forEach((r, i) => {
+      const cx = padL + i * step + step / 2;
+      const x = cx - bw / 2;
+      const rawH = (r.stars / yMax) * plotH;
+      const h = Math.max(4, rawH);
+      const y = baseY - h;
+      const lbl = r.fw.length > 18 ? r.fw.slice(0, 17) + "…" : r.fw;
+      const lx = cx + 3;
+      const ly = baseY + 12;
+      svg += '<g class="star-col" data-sidx="' + i + '">';
+      svg += '<rect class="star-col-hit" x="' + (padL + i * step + 1).toFixed(1) + '" y="' + padT + '" width="' + Math.max(4, step - 2).toFixed(1) + '" height="' + (plotH + padB - 6) + '" rx="6"></rect>';
+      svg += '<rect class="star-col-rect" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="url(#stBarGrad' + i + ')"></rect>';
+      svg += '<text class="star-col-val" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '">' + esc(fmtStars(r.stars)) + '</text>';
+      svg += '<text class="star-col-lbl" transform="translate(' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ') rotate(-38)" text-anchor="end">' + esc(lbl) + '</text>';
+      svg += '</g>';
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+
+    const svgEl = el.querySelector("svg");
+    if (svgEl) {
+      svgEl.addEventListener("mousemove", (e) => {
+        const col = e.target.closest(".star-col");
+        if (!col) { hideTooltip(); return; }
+        const idx = Number(col.dataset.sidx);
+        const r = coloredRows[idx];
+        if (!r) return;
+        const sumHtml = r.summary
+          ? '<div style="border-top:1px solid var(--border);margin:5px 0;padding-top:5px;font-size:11.5px;color:var(--text-muted);max-width:260px;line-height:1.45;">' + esc(r.summary) + '</div>'
+          : '';
+        positionTooltip(e,
+          '<h5>#' + (idx + 1) + ' · ' + esc(r.fw) + '</h5>' +
+          '<div class="tt-row"><span>GitHub 星标</span><strong>' + esc(r.stars.toLocaleString()) + '</strong></div>' +
+          '<div class="tt-row"><span>框架属性</span><strong>' + esc(r.origin) + '</strong></div>' +
+          (r.pushedAt ? '<div class="tt-row"><span>最近更新</span><strong>' + esc(r.pushedAt) + '</strong></div>' : '') +
+          sumHtml +
+          '<div class="tt-hint">点击下钻查看对应流量特征</div>'
+        );
+      });
+      svgEl.addEventListener("mouseleave", hideTooltip);
+      svgEl.addEventListener("click", (e) => {
+        const col = e.target.closest(".star-col");
+        if (!col) return;
+        hideTooltip();
+        const r = coloredRows[Number(col.dataset.sidx)];
+        if (!r) return;
+        goTracker({ sub: r.fwSig ? "fw_sig" : "exit_ip", chip: "all", fw: r.fw });
+      });
+    }
   }
 
   function renderFwContextBanner(elId, fwName, currentSub) {
