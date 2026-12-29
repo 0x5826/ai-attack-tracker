@@ -38,23 +38,24 @@
 - 若需排查单个失败源，可单独执行 `--source <id> --dry-run`；GitHub API 限额时可注入 `GITHUB_TOKEN`。
 - `update_framework_stars.py` 对非 GitHub 披露源（如 `cairn`、`hermes`）与已失效仓库（如 `cyberstrikeai` 原仓 404）自动跳过保留现状，并在首页图例右侧标注为「无开源星标信息」。
 
-### Step 1.5：新开源 AI 攻击框架主动检索兜底（按需 / 每周）
+### Step 1.5：每日主动兜底搜索（新开源框架 + 在野披露补盲）
 ```bash
-~/.gemini/config/venv/bin/python3 scripts/discover_frameworks.py --days 30 --max-repos 12
+~/.gemini/config/venv/bin/python3 scripts/discover_frameworks.py --days 14 --max-repos 10 --out data/staging/discovery_YYYY-MM-DD.md
 ```
-- 自动检索近 30 天新增/活跃且尚未入库的开源 AI 渗透框架仓库（覆盖中英双语与 MCP 渗透工具），浅克隆至临时目录提取硬编码非浏览器 `User-Agent` 与专属 `X-*` HTTP 请求头，输出审核报告至 `reports/discovery_YYYY-MM-DD.md`（不直接修改生产库）。
-- 人工或 Agent 核实报告中的源码精确行号后：
+- **开源雷达初筛**：每日自动检索近 14 天新增/活跃且尚未入库的开源 AI 渗透框架仓库（覆盖中英双语与 MCP 渗透工具），浅克隆至临时目录提取硬编码非浏览器 `User-Agent` 与专属 `X-*` HTTP 请求头；定时任务中输出至 gitignored 的 `data/staging/`，防止未审核文件阻断白名单推送。
+- **全网在野补盲**：结合互联网检索（`search_web`）排查近 24–72h 权威安全披露（Google GTIG、Wiz、Unit 42、Cisco Talos、Datadog 及国内安全社区）中的新自主 AI 攻击框架与 IOC。
+- **人工审核与入库隔离**：无人值守巡检仅将核实带精确源码行号或一手披露 URL 的候选框架与特征写入当日 `reports/YYYY-MM-DD.md` 待复核，**严禁**自动修改 `config/seed_signatures.json`；人工确认无误后再执行：
   1. 将高置信流量特征写入 `config/seed_signatures.json`（附 `source_url`、`extra.framework` 与 `extra.reported`）；
   2. 在 `config/frameworks.json` 补齐该框架的 `origin`、`summary`（20–35 字克制中文简介）与官方 `url`；
   3. 重跑 `fetch_sources.py --source seed-curated-baseline` 与 `update_framework_stars.py`；严禁编造或纳入泛化/双刃特征。
 
-### Step 2：L0 态势与源健康度核查
+### Step 2：L0 态势与 AI 验收核查
 ```bash
 ~/.gemini/config/venv/bin/python3 scripts/sigfeed_cli.py summary
 ~/.gemini/config/venv/bin/python3 scripts/sigfeed_cli.py sources
 ~/.gemini/config/venv/bin/python3 scripts/sigfeed_cli.py changes --limit 30
 ```
-检查是否出现 `status=ERROR`、`deprecate_skipped` 熔断或异常大幅波动；核验 `intent_tier` 分布仅包含 `MALICIOUS` 与 `NEUTRAL_INFRA`（`DUAL_USE = 0`）。
+AI 逐项验收：是否出现 `status=ERROR`、`deprecate_skipped` 熔断或异常大幅波动；当日新增/变更特征是否存在短串误报、双刃噪声或错误框架归因；核验 `intent_tier` 分布仅包含 `MALICIOUS` 与 `NEUTRAL_INFRA`（`DUAL_USE = 0`）。
 
 ### Step 3：重新导出类型隔离订阅产物、框架覆盖核查与全库 QA
 ```bash
@@ -72,6 +73,6 @@
 ```
 > 本机 `cf` CLI 须为 `v1.4.0+`（Build Output `v1`）；首次上线或升级 `cf` 后先执行 `~/.gemini/config/venv/bin/python3 scripts/deploy_cloudflare.py --dry-run` 验证兼容性。
 
-### Step 5：生成日报与通知（可选）
-- 巡检简报写入 `reports/YYYY-MM-DD.md`（按「框架流量指纹 / AI 攻击源 / AI 访问源列表 / Sigma 规则索引」与当日新增/变更、新增框架或星标显著跃升项汇总）；
+### Step 5：生成日报与通知（推荐必出日报）
+- 巡检简报写入 `reports/YYYY-MM-DD.md`（按「框架流量指纹 / AI 攻击源 / AI 访问源列表 / Sigma 规则索引」、当日新增/变更与 AI 验收结论、新增框架或星标显著跃升项，以及 Step 1.5 兜底搜索发现的待复核候选框架与特征清单汇总）；
 - 如需推送提醒，写入 `outbox/telegram_msg.txt` 后执行 `bash scripts/send_telegram.sh`。
