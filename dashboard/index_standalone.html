@@ -101,7 +101,7 @@
     padding: 20px 22px 52px;
   }
 
-  /* Header (aligned with incident-tracker) */
+  /* Header */
   header.topbar {
     display: flex;
     flex-wrap: wrap;
@@ -199,7 +199,7 @@
   .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
   .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
 
-  /* Overview KPI Grid (6 cols) & Tracker KPI Grid (5 cols) */
+  /* KPI Grids */
   .ov-kpi-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -213,8 +213,7 @@
     margin-bottom: 16px;
   }
   @media (max-width: 1180px) {
-    .ov-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ov-kpi-grid, .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .ov-kpi-grid, .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -259,11 +258,11 @@
   .card-link { font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; white-space: nowrap; }
   .card-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  /* Hero Matrix Card (aligned with incident-tracker map-card) */
+  /* Hero Matrix Card */
   .hero-card { margin-bottom: 18px; }
   .hero-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 310px;
     gap: 16px;
     align-items: stretch;
   }
@@ -287,7 +286,7 @@
     display: flex;
     align-items: center;
   }
-  .matrix-svg { width: 100%; min-width: 620px; height: auto; display: block; }
+  .matrix-svg { width: 100%; min-width: 560px; height: auto; display: block; }
   .mx-cell { cursor: pointer; transition: opacity 0.14s, stroke 0.14s; }
   .mx-cell:hover { stroke: var(--text); stroke-width: 1.4; }
   .mx-row-lbl { cursor: pointer; font-family: var(--mono); font-size: 11px; fill: var(--text); font-weight: 600; }
@@ -396,7 +395,7 @@
   .trend-bar .trend-col-bg { fill: transparent; transition: fill 0.12s; }
   .trend-bar:hover .trend-col-bg { fill: var(--accent-soft); }
 
-  /* Spotlight Grid (aligned with incident-tracker) */
+  /* Spotlight Grid */
   .spot-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -419,7 +418,7 @@
   .spot-title { font-size: 12px; color: var(--text-muted); }
   .spot-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11.5px; color: var(--text-muted); }
 
-  /* Tooltip (aligned with incident-tracker) */
+  /* Tooltip */
   .map-tooltip {
     position: fixed;
     z-index: 160;
@@ -438,7 +437,7 @@
   .tt-row { display: flex; justify-content: space-between; gap: 10px; color: var(--text-muted); margin: 2px 0; }
   .tt-hint { margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border); font-size: 11px; color: var(--accent); }
 
-  /* Tracker Navigation & Filters */
+  /* Tracker Nav & Filters */
   .nav-tabs {
     display: flex;
     align-items: center;
@@ -484,8 +483,8 @@
   }
   .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .search-input {
-    flex: 1 1 250px;
-    min-width: 190px;
+    flex: 1 1 240px;
+    min-width: 180px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text);
@@ -504,7 +503,7 @@
     font-size: 12.5px;
     outline: none;
     cursor: pointer;
-    max-width: 190px;
+    max-width: 195px;
   }
   .filter-select:focus { border-color: var(--accent); }
   .chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -533,7 +532,7 @@
   }
   .result-info { font-size: 12px; color: var(--text-muted); margin-left: auto; font-variant-numeric: tabular-nums; }
 
-  /* IOC Prevention Panel (aligned with incident-tracker) */
+  /* Action Bar & Stat Grid */
   .ioc-panel-bar {
     display: flex;
     flex-wrap: wrap;
@@ -614,8 +613,8 @@
   }
   .copy-btn:hover { color: var(--text); border-color: var(--accent); }
   .copy-btn.copied { color: var(--low); border-color: var(--low); }
-  .entity-name { font-weight: 600; color: var(--text); max-width: 230px; word-break: break-word; }
-  .entity-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .entity-name { font-weight: 600; color: var(--text); max-width: 240px; word-break: break-word; }
+  .entity-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Badges */
   .badge {
@@ -712,7 +711,7 @@
     gap: 8px;
   }
 
-  /* Data API Modal (aligned with incident-tracker & vuln-tracker) */
+  /* Data API Modal */
   .api-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -905,7 +904,7 @@
       <div class="brand-logo">AS</div>
       <div>
         <h1>AI 攻击指纹追踪看板</h1>
-        <div class="brand-sub" id="brandSub">静态攻击指纹库 · 攻击框架特征覆盖与多源规则追踪</div>
+        <div class="brand-sub" id="brandSub">聚焦 AI 攻击框架流量指纹、历史 AI 攻击出口 IP 与 AI 访问源核验</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -923,18 +922,18 @@
     </div>
   </header>
 
-  <!-- PANE 1: OVERVIEW (aligned with incident-tracker) -->
+  <!-- PANE 1: OVERVIEW -->
   <div id="paneOverview">
     <section class="ov-kpi-grid" id="ovKpiGrid"></section>
 
     <section class="card hero-card">
       <div class="card-head">
         <div>
-          <h2 class="card-title">AI 攻击框架与特征覆盖矩阵</h2>
-          <div class="card-sub">按攻击框架与核心特征类型交叉统计，支持多维指标热力切换与定向下钻</div>
+          <h2 class="card-title">AI 攻击框架网络与流量特征矩阵</h2>
+          <div class="card-sub">聚焦 UA、历史出口 IP、利用路径、HTTP 头、关联域名与载荷 URL 六大网络侧特征（不含杂散取证串）</div>
         </div>
         <div class="page-switch" id="matrixMetricSwitch">
-          <button class="seg-btn active" data-metric="total" type="button">按全部特征</button>
+          <button class="seg-btn active" data-metric="total" type="button">按全部网络特征</button>
           <button class="seg-btn" data-metric="block" type="button">按建议阻断</button>
           <button class="seg-btn" data-metric="high" type="button">按高置信</button>
           <button class="seg-btn" data-metric="multi" type="button">按多源交叉</button>
@@ -951,15 +950,15 @@
               <span class="legend-swatch" id="leg2"></span><span>4–15</span>
               <span class="legend-swatch" id="leg3"></span><span>16+</span>
             </div>
-            <span>悬停查看明细 · 点击单元格或框架名定向检索</span>
+            <span>悬停查看明细 · 点击单元格或框架名定向下钻</span>
           </div>
         </div>
         <aside class="hero-side">
           <div class="hero-side-inner">
             <div class="global-banner" id="heroBanner">
-              <div style="font-size:12px;color:var(--accent);font-weight:700;">干净可阻断与多源确认特征</div>
-              <div style="font-size:24px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums;" id="heroBannerCount">0</div>
-              <div style="font-size:11.5px;color:var(--text-muted);" id="heroBannerSub">已自动剔除高误报降级项，点击进入防护清单 →</div>
+              <div style="font-size:12px;color:var(--accent);font-weight:700;">可直接阻断框架指纹 / 历史 AI 攻击出口 IP</div>
+              <div style="font-size:24px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums;" id="heroBannerCount">0 / 0</div>
+              <div style="font-size:11.5px;color:var(--text-muted);" id="heroBannerSub">已剥离杂散载荷串与高误报短串，点击进入防护视图 →</div>
             </div>
             <div class="side-box">
               <div class="side-box-head">
@@ -977,8 +976,8 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">指纹上报时间趋势</h3>
-            <div class="card-sub" id="trendSub">按上游报告日期统计趋势（红色叠层为恶意与建议阻断特征）</div>
+            <h3 class="card-title">核心网络指纹与出口 IP 上报趋势</h3>
+            <div class="card-sub" id="trendSub">按上游报告日期统计（红色叠层为恶意与建议阻断特征）</div>
           </div>
           <div class="card-head-actions">
             <div class="page-switch page-switch-sm" id="trendGranSwitch">
@@ -994,30 +993,41 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">特征子类型分布</h3>
-            <div class="card-sub">按实际 IOC 子类型统计覆盖规模</div>
+            <h3 class="card-title">历史 AI 攻击出口 IP 披露来源</h3>
+            <div class="card-sub">来自 FBI PSA、安全厂商与事件响应报告的实战攻击源 IP</div>
           </div>
-          <a class="card-link" id="lnkFeeds" href="#">进入防护清单 →</a>
+          <a class="card-link" id="lnkExitIps" href="#">进入出口 IP 清单 →</a>
         </div>
-        <div class="bar-list" id="subtypeChart"></div>
+        <div class="bar-list" id="exitIpSourceChart"></div>
       </article>
 
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">适用日志源覆盖</h3>
-            <div class="card-sub">按可部署检测的日志数据源归类</div>
+            <h3 class="card-title">AI 攻击框架流量特征构成</h3>
+            <div class="card-sub">按 UA、探测与利用路径、HTTP 头、推理设施暴露与 MCP/A2A 归类</div>
           </div>
-          <a class="card-link" id="lnkAll" href="#">进入全量指纹 →</a>
+          <a class="card-link" id="lnkFwTraffic" href="#">进入框架流量指纹 →</a>
         </div>
-        <div class="bar-list" id="logSourceChart"></div>
+        <div class="bar-list" id="fwFeatureChart"></div>
       </article>
 
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">处置等级与风险分级</h3>
-            <div class="card-sub">不含规则索引与候选线索，单独标出自动降级项</div>
+            <h3 class="card-title">AI 访问源与官方爬虫网段</h3>
+            <div class="card-sub">OpenAI、Anthropic、Perplexity 官方出口 CIDR 及 AI 阅读器 UA</div>
+          </div>
+          <a class="card-link" id="lnkAccessSrc" href="#">进入访问源核验 →</a>
+        </div>
+        <div class="bar-list" id="accessSrcChart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">核心特征处置等级分布</h3>
+            <div class="card-sub">聚焦框架指纹与攻击基础设施，单独标出自动降级项</div>
           </div>
           <a class="card-link" id="lnkBlock" href="#">仅看建议阻断 →</a>
         </div>
@@ -1027,32 +1037,27 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">攻击分类分布</h3>
-            <div class="card-sub">按攻击工具、基础设施、推理服务漏洞与恶意软件分类</div>
+            <h3 class="card-title">主机产物与取证辅助分布</h3>
+            <div class="card-sub">EDR 进程、文件产物、容器镜像、载荷串与测绘指纹独立收纳</div>
           </div>
-          <a class="card-link" id="lnkFrameworks" href="#">进入攻击框架视图 →</a>
+          <a class="card-link" id="lnkForensics" href="#">进入取证辅助库 →</a>
         </div>
-        <div class="bar-list" id="categoryChart"></div>
-      </article>
-
-      <article class="card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">活跃上报机构排行</h3>
-            <div class="card-sub">上游安全研究团队与情报源贡献统计</div>
-          </div>
-          <a class="card-link" id="lnkRecipes" href="#">查看检测模板 →</a>
-        </div>
-        <div class="bar-list" id="reporterChart"></div>
+        <div class="bar-list" id="forensicsChart"></div>
       </article>
 
       <article class="card card-full">
         <div class="card-head">
           <div>
-            <h3 class="card-title">高危阻断与多源交叉指纹速览</h3>
-            <div class="card-sub">优先展示多源交叉确认与可直接下发 WAF 拦截的高信噪攻击特征</div>
+            <h3 class="card-title">高危框架指纹与历史攻击出口 IP 速览</h3>
+            <div class="card-sub">优先展示可直接封禁的攻击框架特征与高置信历史出口 IP</div>
           </div>
-          <a class="card-link" id="lnkAllBottom" href="#">查看全部指纹 →</a>
+          <div class="card-head-actions">
+            <div class="page-switch page-switch-sm" id="spotTabSwitch">
+              <button type="button" class="seg-btn active" data-spot="fw">框架流量指纹</button>
+              <button type="button" class="seg-btn" data-spot="ip">历史攻击出口 IP</button>
+            </div>
+            <a class="card-link" id="lnkAllBottom" href="#">进入检索看板 →</a>
+          </div>
         </div>
         <div class="spot-list" id="spotlightList"></div>
       </article>
@@ -1065,12 +1070,13 @@
 
     <nav class="nav-tabs">
       <div class="tab-group" role="tablist">
-        <button class="tab-btn active" data-sub="feeds" type="button">防护清单</button>
-        <button class="tab-btn" data-sub="all" type="button">全量指纹</button>
-        <button class="tab-btn" data-sub="frameworks" type="button">攻击框架</button>
+        <button class="tab-btn active" data-sub="fw_sig" type="button">框架流量指纹</button>
+        <button class="tab-btn" data-sub="exit_ip" type="button">AI 攻击出口 IP</button>
+        <button class="tab-btn" data-sub="access_src" type="button">AI 访问源核验</button>
+        <button class="tab-btn" data-sub="forensics" type="button">主机与取证辅助</button>
+        <button class="tab-btn" data-sub="frameworks" type="button">按攻击框架</button>
         <button class="tab-btn" data-sub="recipes" type="button">检测模板与规则</button>
-        <button class="tab-btn" data-sub="candidates" type="button">隔离候选线索</button>
-        <button class="tab-btn" data-sub="sources" type="button">源状态与变更</button>
+        <button class="tab-btn" data-sub="sources" type="button">源状态与线索</button>
       </div>
       <div class="nav-actions">
         <span class="meta-pill" id="trackerCountPill">共 0 条</span>
@@ -1079,129 +1085,66 @@
       </div>
     </nav>
 
-    <!-- Sub 1: Actionable Feeds / Prevention List -->
-    <div id="sub-feeds">
+    <!-- Sub 1: AI Attack Framework Traffic Signatures -->
+    <div id="sub-fw_sig">
       <div class="ioc-panel-bar">
         <div>
-          <div style="font-weight:700;font-size:15px;">企业快速防护与规则下发清单</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="feedBarSub">按防护设备与检测场景隔离输出，支持一键批量复制与导出</div>
+          <div style="font-weight:700;font-size:15px;">AI 攻击框架流量与利用指纹</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">聚焦攻击框架 User-Agent、探测与利用路径、自定义 HTTP 头、推理服务漏洞与 MCP/A2A 端点</div>
         </div>
         <div class="ioc-actions">
-          <button class="btn btn-primary btn-sm" id="btnCopyFeedRaw" type="button">复制纯值</button>
-          <button class="btn btn-sm" id="btnCopyFeedRegex" type="button">复制正则</button>
-          <button class="btn btn-sm" id="btnCopyFeedSpl" type="button">复制 SPL</button>
-          <button class="btn btn-sm" id="btnCopyFeedKql" type="button">复制 KQL</button>
-          <button class="btn btn-sm" id="btnCopyFeedGraylog" type="button">复制 Graylog</button>
-          <button class="btn btn-sm" id="btnExportFeedCsv" type="button">导出 CSV</button>
-          <button class="btn btn-sm" id="btnExportFeedJson" type="button">导出 JSON</button>
+          <button class="btn btn-primary btn-sm" data-batch="fw_sig:raw" type="button">复制纯值</button>
+          <button class="btn btn-sm" data-batch="fw_sig:regex" type="button">复制正则</button>
+          <button class="btn btn-sm" data-batch="fw_sig:spl" type="button">复制 SPL</button>
+          <button class="btn btn-sm" data-batch="fw_sig:kql" type="button">复制 KQL</button>
+          <button class="btn btn-sm" data-batch="fw_sig:graylog" type="button">复制 Graylog</button>
+          <button class="btn btn-sm" data-export="fw_sig:csv" type="button">导出 CSV</button>
+          <button class="btn btn-sm" data-export="fw_sig:json" type="button">导出 JSON</button>
         </div>
       </div>
 
-      <div class="ioc-stat-grid" id="feedStatGrid"></div>
+      <div class="ioc-stat-grid" id="fwSigStatGrid"></div>
 
       <div class="toolbar">
-        <div class="chip-row" id="feedPresetChips">
-          <button class="quick-chip active" data-feed="waf_block" type="button">WAF 阻断</button>
-          <button class="quick-chip" data-feed="waf_challenge" type="button">WAF 挑战与告警</button>
-          <button class="quick-chip" data-feed="attack_ip" type="button">攻击源 IP</button>
-          <button class="quick-chip" data-feed="paths_headers" type="button">API 与利用路径</button>
-          <button class="quick-chip" data-feed="edr_core" type="button">EDR 进程与文件</button>
-          <button class="quick-chip" data-feed="container_acct" type="button">容器镜像与账号</button>
-          <button class="quick-chip" data-feed="spoof_cidr" type="button">伪造校验网段</button>
-          <span class="result-info" id="feedResultInfo">共 0 条</span>
+        <div class="chip-row" id="fwSigChips">
+          <button class="quick-chip active" data-fwsig="all" type="button">全部框架指纹</button>
+          <button class="quick-chip" data-fwsig="waf_block" type="button">WAF 建议阻断</button>
+          <button class="quick-chip" data-fwsig="ua" type="button">攻击框架 UA</button>
+          <button class="quick-chip" data-fwsig="path" type="button">探测与利用路径</button>
+          <button class="quick-chip" data-fwsig="header" type="button">自定义 HTTP 头</button>
+          <button class="quick-chip" data-fwsig="infra_vuln" type="button">推理服务与 MCP/A2A</button>
+          <span class="result-info" id="fwSigResultInfo">共 0 条</span>
         </div>
         <div class="toolbar-row">
-          <input id="feedQ" class="search-input" type="search" placeholder="筛选特征值、框架、上报机构或说明..." autocomplete="off">
-          <select id="feedFw" class="filter-select" aria-label="攻击框架"><option value="">全部框架</option></select>
-          <label class="chk-label">
-            <input type="checkbox" id="feedHideDowngraded" checked>
-            隐藏已降级风险项
-          </label>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>名称</th>
-                <th>特征值与风险标记</th>
-                <th>子类型与匹配</th>
-                <th>处置建议</th>
-                <th>置信度</th>
-                <th>上报日期</th>
-                <th>来源</th>
-              </tr>
-            </thead>
-            <tbody id="feedTbody"></tbody>
-          </table>
-        </div>
-        <div id="feedEmpty" class="empty-state hidden">当前场景下没有匹配记录。</div>
-        <div class="pagination">
-          <span id="feedPageMeta">第 0 / 0 页</span>
-          <div class="page-controls">
-            <button class="btn btn-sm" id="btnFeedPrev" type="button">上一页</button>
-            <button class="btn btn-sm" id="btnFeedNext" type="button">下一页</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sub 2: All Fingerprints -->
-    <div id="sub-all" class="hidden">
-      <div class="toolbar">
-        <div class="toolbar-row">
-          <input id="qInput" class="search-input" type="search" placeholder="搜索指纹编号、框架、特征值、描述、MITRE 或上报机构..." autocomplete="off">
-          <select id="fCategory" class="filter-select" aria-label="分类"><option value="">全部分类</option></select>
-          <select id="fFeatureType" class="filter-select" aria-label="特征类型"><option value="">全部类型</option></select>
-          <select id="fSubType" class="filter-select" aria-label="子类型"><option value="">全部子类型</option></select>
-          <select id="fAction" class="filter-select" aria-label="处置建议">
+          <input id="fwSigQ" class="search-input" type="search" placeholder="搜索特征值、攻击框架、MITRE、WAF 规则组或说明..." autocomplete="off">
+          <select id="fwSigFw" class="filter-select" aria-label="攻击框架"><option value="">全部框架</option></select>
+          <select id="fwSigAction" class="filter-select" aria-label="处置建议">
             <option value="">全部处置</option>
             <option value="BLOCK_CANDIDATE">建议阻断</option>
             <option value="ALERT">告警</option>
             <option value="HUNT">狩猎</option>
             <option value="ENRICH">富化</option>
           </select>
-          <select id="fSort" class="filter-select" aria-label="排序">
-            <option value="default">排序：默认优先级</option>
-            <option value="reported_desc">排序：上报时间新到旧</option>
-            <option value="srcs_desc">排序：来源数多到少</option>
-            <option value="len_asc">排序：特征长度短到长</option>
-            <option value="verified_desc">排序：核验时间新到旧</option>
-          </select>
-        </div>
-        <div class="toolbar-row">
-          <select id="fIntent" class="filter-select" aria-label="意图等级">
-            <option value="">全部意图</option>
-            <option value="MALICIOUS">恶意攻击</option>
-            <option value="DUAL_USE">双刃工具</option>
-            <option value="CANDIDATE">候选线索</option>
-            <option value="NEUTRAL_INFRA">校验基线</option>
-          </select>
-          <select id="fConfidence" class="filter-select" aria-label="置信度">
+          <select id="fwSigConf" class="filter-select" aria-label="置信度">
             <option value="">全部置信度</option>
             <option value="HIGH">高置信</option>
             <option value="MEDIUM">中置信</option>
             <option value="LOW">低置信</option>
           </select>
-          <select id="fLogSource" class="filter-select" aria-label="日志源"><option value="">全部日志源</option></select>
-          <select id="fSource" class="filter-select" aria-label="采集源"><option value="">全部采集源</option></select>
-          <select id="fReporter" class="filter-select" aria-label="上报机构"><option value="">全部上报机构</option></select>
-          <select id="fFramework" class="filter-select" aria-label="攻击框架"><option value="">全部框架</option></select>
-          <select id="fRiskFlag" class="filter-select" aria-label="风险筛选">
-            <option value="">全部风险状态</option>
-            <option value="downgraded">仅已降级风险项</option>
-            <option value="clean">仅未降级项</option>
-            <option value="multisource">仅多源交叉项</option>
-            <option value="boundary">仅需词边界项</option>
+          <select id="fwSigSort" class="filter-select" aria-label="排序">
+            <option value="default">排序：默认优先级</option>
+            <option value="reported_desc">排序：上报时间新到旧</option>
+            <option value="srcs_desc">排序：来源数多到少</option>
+            <option value="len_asc">排序：特征长度短到长</option>
           </select>
-          <button class="btn btn-sm" id="btnExportAllCsv" type="button">导出 CSV</button>
-          <button class="btn btn-sm" id="btnExportAllJson" type="button">导出 JSON</button>
+          <label class="chk-label">
+            <input type="checkbox" id="fwSigHideDg" checked>
+            隐藏已降级风险项
+          </label>
         </div>
-        <div class="chip-row hidden" id="dateFilterBar">
-          <span class="badge b-accent" id="dateFilterTag"></span>
-          <button class="btn btn-sm" id="btnClearDateFilter" type="button">清除日期筛选</button>
+        <div class="chip-row hidden" id="fwSigDateBar">
+          <span class="badge b-accent" id="fwSigDateTag"></span>
+          <button class="btn btn-sm" id="btnClearDate1" type="button">清除日期筛选</button>
         </div>
       </div>
 
@@ -1210,32 +1153,233 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>编号</th>
-                <th>名称与分类</th>
+                <th>攻击框架与名称</th>
                 <th>特征值与风险标记</th>
-                <th>子类型与匹配</th>
-                <th>意图</th>
+                <th>特征类型</th>
+                <th>意图等级</th>
                 <th>处置建议</th>
                 <th>置信度</th>
                 <th>上报日期</th>
                 <th>来源</th>
               </tr>
             </thead>
-            <tbody id="fpTbody"></tbody>
+            <tbody id="fwSigTbody"></tbody>
           </table>
         </div>
-        <div id="fpEmpty" class="empty-state hidden">没有符合当前筛选条件的指纹。</div>
+        <div id="fwSigEmpty" class="empty-state hidden">没有符合当前条件的框架流量指纹。</div>
         <div class="pagination">
-          <span id="pageMeta">第 0 / 0 页</span>
+          <span id="fwSigPageMeta">第 0 / 0 页</span>
           <div class="page-controls">
-            <button class="btn btn-sm" id="btnPrevPage" type="button">上一页</button>
-            <button class="btn btn-sm" id="btnNextPage" type="button">下一页</button>
+            <button class="btn btn-sm" id="btnFwSigPrev" type="button">上一页</button>
+            <button class="btn btn-sm" id="btnFwSigNext" type="button">下一页</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Sub 3: Frameworks -->
+    <!-- Sub 2: Historical AI Attack Exit IPs & Infrastructure -->
+    <div id="sub-exit_ip" class="hidden">
+      <div class="ioc-panel-bar">
+        <div>
+          <div style="font-weight:700;font-size:15px;">历史明确使用 AI 攻击工具的出口 IP 与基础设施</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">汇总 FBI PSA、安全厂商与实战事件响应报告中观测到的 AI 攻击源 IP、CIDR、关联域名与载荷 URL</div>
+        </div>
+        <div class="ioc-actions">
+          <button class="btn btn-primary btn-sm" data-batch="exit_ip:raw" type="button">复制纯值</button>
+          <button class="btn btn-sm" data-batch="exit_ip:spl" type="button">复制 SPL</button>
+          <button class="btn btn-sm" data-batch="exit_ip:kql" type="button">复制 KQL</button>
+          <button class="btn btn-sm" data-batch="exit_ip:graylog" type="button">复制 Graylog</button>
+          <button class="btn btn-sm" data-export="exit_ip:csv" type="button">导出 CSV</button>
+          <button class="btn btn-sm" data-export="exit_ip:json" type="button">导出 JSON</button>
+        </div>
+      </div>
+
+      <div class="ioc-stat-grid" id="exitIpStatGrid"></div>
+
+      <div class="toolbar">
+        <div class="chip-row" id="exitIpChips">
+          <button class="quick-chip active" data-exitip="ip_only" type="button">历史攻击出口 IP</button>
+          <button class="quick-chip" data-exitip="ip_high" type="button">高置信阻断 IP</button>
+          <button class="quick-chip" data-exitip="domain" type="button">关联攻击域名</button>
+          <button class="quick-chip" data-exitip="url" type="button">恶意载荷 URL</button>
+          <button class="quick-chip" data-exitip="all" type="button">全部网络设施</button>
+          <span class="result-info" id="exitIpResultInfo">共 0 条</span>
+        </div>
+        <div class="toolbar-row">
+          <input id="exitIpQ" class="search-input" type="search" placeholder="搜索 IP、网段、域名、URL、攻击框架或上下文说明..." autocomplete="off">
+          <select id="exitIpFw" class="filter-select" aria-label="攻击框架"><option value="">全部框架</option></select>
+          <select id="exitIpRep" class="filter-select" aria-label="披露机构"><option value="">全部披露机构</option></select>
+          <select id="exitIpConf" class="filter-select" aria-label="置信度">
+            <option value="">全部置信度</option>
+            <option value="HIGH">高置信</option>
+            <option value="MEDIUM">中置信</option>
+            <option value="LOW">低置信</option>
+          </select>
+          <select id="exitIpSort" class="filter-select" aria-label="排序">
+            <option value="default">排序：置信与处置优先</option>
+            <option value="reported_desc">排序：上报时间新到旧</option>
+            <option value="srcs_desc">排序：来源数多到少</option>
+          </select>
+        </div>
+        <div class="chip-row hidden" id="exitIpDateBar">
+          <span class="badge b-accent" id="exitIpDateTag"></span>
+          <button class="btn btn-sm" id="btnClearDate2" type="button">清除日期筛选</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>IP / 域名 / URL</th>
+                <th>关联框架与类型</th>
+                <th>披露机构与上下文</th>
+                <th>意图等级</th>
+                <th>处置建议</th>
+                <th>置信度</th>
+                <th>上报日期</th>
+              </tr>
+            </thead>
+            <tbody id="exitIpTbody"></tbody>
+          </table>
+        </div>
+        <div id="exitIpEmpty" class="empty-state hidden">没有符合当前条件的出口 IP 或攻击基础设施记录。</div>
+        <div class="pagination">
+          <span id="exitIpPageMeta">第 0 / 0 页</span>
+          <div class="page-controls">
+            <button class="btn btn-sm" id="btnExitIpPrev" type="button">上一页</button>
+            <button class="btn btn-sm" id="btnExitIpNext" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 3: AI Access Sources & Official Crawler Verification -->
+    <div id="sub-access_src" class="hidden">
+      <div class="ioc-panel-bar">
+        <div>
+          <div style="font-weight:700;font-size:15px;">AI 访问源指纹与官方爬虫出口核验</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">用于区分真实官方 AI 爬虫、合法 AI 页面阅读器与伪造官方 UA 的恶意扫描流量</div>
+        </div>
+        <div class="ioc-actions">
+          <button class="btn btn-primary btn-sm" data-batch="access_src:raw" type="button">复制纯值</button>
+          <button class="btn btn-sm" data-batch="access_src:spl" type="button">复制 SPL</button>
+          <button class="btn btn-sm" data-batch="access_src:graylog" type="button">复制 Graylog</button>
+          <button class="btn btn-sm" data-export="access_src:csv" type="button">导出 CSV</button>
+          <button class="btn btn-sm" data-export="access_src:json" type="button">导出 JSON</button>
+        </div>
+      </div>
+
+      <div class="ioc-stat-grid" id="accessSrcStatGrid"></div>
+
+      <div class="toolbar">
+        <div class="chip-row" id="accessSrcChips">
+          <button class="quick-chip active" data-asrc="all" type="button">全部访问源</button>
+          <button class="quick-chip" data-asrc="openai" type="button">OpenAI 官方网段</button>
+          <button class="quick-chip" data-asrc="anthropic" type="button">Anthropic 官方网段</button>
+          <button class="quick-chip" data-asrc="perplexity" type="button">Perplexity 官方网段</button>
+          <button class="quick-chip" data-asrc="ua_verify" type="button">官方爬虫与阅读器 UA</button>
+          <span class="result-info" id="accessSrcResultInfo">共 0 条</span>
+        </div>
+        <div class="toolbar-row">
+          <input id="accessSrcQ" class="search-input" type="search" placeholder="搜索 CIDR 网段、Bot 名称、运营商或 User-Agent..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>网段 / UA 特征</th>
+                <th>实体与用途</th>
+                <th>类型</th>
+                <th>意图等级</th>
+                <th>核验说明</th>
+                <th>最近核验</th>
+              </tr>
+            </thead>
+            <tbody id="accessSrcTbody"></tbody>
+          </table>
+        </div>
+        <div id="accessSrcEmpty" class="empty-state hidden">没有符合当前条件的 AI 访问源记录。</div>
+        <div class="pagination">
+          <span id="accessSrcPageMeta">第 0 / 0 页</span>
+          <div class="page-controls">
+            <button class="btn btn-sm" id="btnAccessPrev" type="button">上一页</button>
+            <button class="btn btn-sm" id="btnAccessNext" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 4: Host Artifacts & Forensics Auxiliary -->
+    <div id="sub-forensics" class="hidden">
+      <div class="ioc-panel-bar">
+        <div>
+          <div style="font-weight:700;font-size:15px;">主机产物、载荷串与深度取证辅助库</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">独立收纳 EDR 进程命令行、文件路径、容器镜像、账号名、载荷特征串、Favicon 哈希与端口特征，不干扰网络侧主清单</div>
+        </div>
+        <div class="ioc-actions">
+          <button class="btn btn-primary btn-sm" data-batch="forensics:raw" type="button">复制纯值</button>
+          <button class="btn btn-sm" data-batch="forensics:spl" type="button">复制 SPL</button>
+          <button class="btn btn-sm" data-batch="forensics:kql" type="button">复制 KQL</button>
+          <button class="btn btn-sm" data-batch="forensics:graylog" type="button">复制 Graylog</button>
+          <button class="btn btn-sm" data-export="forensics:csv" type="button">导出 CSV</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chip-row" id="forensicsChips">
+          <button class="quick-chip active" data-for="edr_file" type="button">EDR 进程与文件产物</button>
+          <button class="quick-chip" data-for="container_acct" type="button">容器镜像与账号</button>
+          <button class="quick-chip" data-for="payload_str" type="button">载荷特征串</button>
+          <button class="quick-chip" data-for="recon_fp" type="button">Favicon 与端口测绘</button>
+          <button class="quick-chip" data-for="all" type="button">全部辅助特征</button>
+          <span class="result-info" id="forensicsResultInfo">共 0 条</span>
+        </div>
+        <div class="toolbar-row">
+          <input id="forQ" class="search-input" type="search" placeholder="搜索进程、文件路径、镜像名、载荷串、框架或描述..." autocomplete="off">
+          <select id="forFw" class="filter-select" aria-label="攻击框架"><option value="">全部框架</option></select>
+          <select id="forSub" class="filter-select" aria-label="子类型"><option value="">全部子类型</option></select>
+          <select id="forRisk" class="filter-select" aria-label="风险状态">
+            <option value="">全部风险状态</option>
+            <option value="clean">仅未降级项</option>
+            <option value="downgraded">仅已降级风险项</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>名称与框架</th>
+                <th>特征值与风险标记</th>
+                <th>子类型</th>
+                <th>意图等级</th>
+                <th>处置建议</th>
+                <th>置信度</th>
+                <th>上报日期</th>
+              </tr>
+            </thead>
+            <tbody id="forTbody"></tbody>
+          </table>
+        </div>
+        <div id="forEmpty" class="empty-state hidden">没有符合当前条件的取证辅助特征。</div>
+        <div class="pagination">
+          <span id="forPageMeta">第 0 / 0 页</span>
+          <div class="page-controls">
+            <button class="btn btn-sm" id="btnForPrev" type="button">上一页</button>
+            <button class="btn btn-sm" id="btnForNext" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 5: By Attack Framework -->
     <div id="sub-frameworks" class="hidden">
       <div class="toolbar">
         <div class="toolbar-row">
@@ -1246,7 +1390,7 @@
       <div class="cards-grid" id="fwGrid"></div>
     </div>
 
-    <!-- Sub 4: Recipes & Sigma -->
+    <!-- Sub 6: Recipes & Sigma Rules -->
     <div id="sub-recipes" class="hidden">
       <div class="section-stack">
         <div>
@@ -1285,37 +1429,7 @@
       </div>
     </div>
 
-    <!-- Sub 5: Isolated Candidate Leads -->
-    <div id="sub-candidates" class="hidden">
-      <div class="toolbar">
-        <div class="toolbar-row">
-          <input id="candQ" class="search-input" type="search" placeholder="搜索候选仓库名、描述或语言..." autocomplete="off">
-          <select id="candSource" class="filter-select" aria-label="线索源"><option value="">全部线索源</option></select>
-          <span class="result-info" id="candResultInfo">0 条线索</span>
-        </div>
-        <div class="detail-text" style="font-size:12px;color:var(--text-muted);">以下线索仅用于人工研判与新框架发现，未混入任何 WAF、代理、API 网关或 EDR 检测规则文件。</div>
-      </div>
-      <div class="panel">
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>仓库名称</th>
-                <th>说明</th>
-                <th>星标</th>
-                <th>语言</th>
-                <th>最近推送</th>
-                <th>来源</th>
-                <th>链接</th>
-              </tr>
-            </thead>
-            <tbody id="candTbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sub 6: Sources & Changes -->
+    <!-- Sub 7: Source Health, Changes & Isolated Candidate Leads -->
     <div id="sub-sources" class="hidden">
       <div class="section-stack">
         <div class="panel">
@@ -1368,6 +1482,36 @@
             </table>
           </div>
         </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">隔离候选线索</h3>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">GitHub 攻击工具雷达线索，严格隔离不进入任何检测规则文件</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="candQ" class="search-input" style="min-width:190px;flex:0 1 220px;padding:5px 9px;" type="search" placeholder="搜索仓库名、描述或语言..." autocomplete="off">
+              <select id="candSource" class="filter-select" style="padding:5px 8px;" aria-label="线索源"><option value="">全部线索源</option></select>
+              <span class="result-info" id="candResultInfo">0 条</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>仓库名称</th>
+                  <th>说明</th>
+                  <th>星标</th>
+                  <th>语言</th>
+                  <th>最近推送</th>
+                  <th>来源</th>
+                  <th>链接</th>
+                </tr>
+              </thead>
+              <tbody id="candTbody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1387,7 +1531,7 @@
   </aside>
 </div>
 
-<!-- Data API Modal (aligned with incident-tracker & vuln-tracker) -->
+<!-- Data API Modal -->
 <div class="api-modal-backdrop hidden" id="apiModalBackdrop" aria-hidden="true">
   <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
     <div class="api-modal-head">
@@ -1440,7 +1584,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     LOCAL_INFERENCE_SVC: "推理服务漏洞",
     LLM_API_INFRA: "API 滥用向量",
     AI_SDK_CLIENT: "SDK 客户端",
-    AI_BOT_AGENT: "伪造校验基线",
+    AI_BOT_AGENT: "官方访问源基线",
     AI_ATTACK_CANDIDATE: "候选线索",
   };
   const FTYPE_LABEL = {
@@ -1480,21 +1624,13 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     account_name: "账号名",
     favicon_mmh3: "Favicon 哈希",
     port: "端口号",
-    string: "特征串",
+    string: "载荷串",
     body: "请求体特征",
-  };
-  const LOG_LABEL = {
-    WAF_ACCESS: "WAF 访问日志",
-    NDR_HTTP: "NDR 网络流量",
-    PROXY_DNS: "代理与 DNS",
-    API_GATEWAY: "API 网关",
-    EDR_PROCESS: "EDR 终端进程",
-    SIEM_RULE: "SIEM 规则索引",
   };
   const INTENT_LABEL = {
     MALICIOUS: "恶意攻击",
-    DUAL_USE: "双刃工具",
-    NEUTRAL_INFRA: "校验基线",
+    DUAL_USE: "攻防两用 / 待核验",
+    NEUTRAL_INFRA: "官方访问源基线",
     CANDIDATE: "候选线索",
   };
   const ACTION_LABEL = {
@@ -1521,15 +1657,15 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     favicon_hash: "图标哈希",
     waf_opt_in: "可选规则",
   };
+
+  // Focused 6 network-side columns for the Hero Matrix (excludes noisy payload strings & host files)
   const MATRIX_COLS = [
-    { key: "USER_AGENT", label: "UA 标识" },
-    { key: "IP_ADDR", label: "攻击 IP" },
-    { key: "API_PATH", label: "请求路径" },
+    { key: "USER_AGENT", label: "攻击 UA" },
+    { key: "IP_ADDR", label: "历史出口 IP" },
+    { key: "API_PATH", label: "探测/利用路径" },
     { key: "HTTP_HEADER", label: "HTTP 头" },
-    { key: "DOMAIN_SNI", label: "域名" },
-    { key: "URL", label: "URL" },
-    { key: "FILE_ARTIFACT", label: "文件产物" },
-    { key: "PAYLOAD_STRING", label: "载荷串" },
+    { key: "DOMAIN_SNI", label: "关联域名" },
+    { key: "URL", label: "载荷 URL" },
   ];
   const METRIC_PALETTES = {
     total: ["#1d4ed8", "#2563eb", "#60a5fa"],
@@ -1538,35 +1674,74 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     multi: ["#6d28d9", "#7c3aed", "#c084fc"],
   };
 
+  // Domain classification: cleanly separate core network signals from noisy forensic strings
+  function classifyDomain(it) {
+    if (it.ft === "REPO_LEAD" || it.it === "CANDIDATE") return "candidate";
+    if (it.ft === "SIGMA_REF") return "sigma";
+    if (it.cat === "AI_BOT_AGENT") return "access_src";
+    if (it.ex && it.ex.waf_group === "ai-agent-readers") return "access_src";
+    if (it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA")) return "exit_ip";
+    if ((it.ft === "DOMAIN_SNI" || it.ft === "URL") && ["AI_ATTACK_INFRA", "LLM_API_INFRA"].includes(it.cat)) return "exit_ip";
+    if (
+      ["USER_AGENT", "API_PATH", "HTTP_HEADER"].includes(it.ft) ||
+      (it.ft === "PORT_BANNER" && it.mm === "port_path") ||
+      (it.ft === "PAYLOAD_STRING" && it.sub === "body")
+    ) {
+      return "fw_sig";
+    }
+    return "forensics";
+  }
+
+  function isNetworkCore(it) {
+    return it._dom === "fw_sig" || it._dom === "exit_ip";
+  }
+
+  function isActionable(it) {
+    return it._dom !== "candidate" && it._dom !== "sigma";
+  }
+
   const state = {
     main: "overview",
-    sub: "feeds",
+    sub: "fw_sig",
     scope: "all",
     matrixMetric: "total",
     trendGran: "day",
+    spotTab: "fw",
     dateFilter: "",
-    feedPreset: "waf_block",
-    feedQ: "",
-    feedFw: "",
-    feedHideDowngraded: true,
-    feedPage: 1,
-    feedFiltered: [],
-    q: "",
-    category: "",
-    featureType: "",
-    subType: "",
-    intent: "",
-    confidence: "",
-    action: "",
-    logSource: "",
-    source: "",
-    reporter: "",
-    framework: "",
-    riskFlag: "",
-    sortBy: "default",
     trackerKpi: "",
-    page: 1,
-    filtered: [],
+    // Sub 1: fw_sig
+    fwSigChip: "all",
+    fwSigQ: "",
+    fwSigFw: "",
+    fwSigAction: "",
+    fwSigConf: "",
+    fwSigSort: "default",
+    fwSigHideDg: true,
+    fwSigPage: 1,
+    fwSigList: [],
+    // Sub 2: exit_ip
+    exitIpChip: "ip_only",
+    exitIpQ: "",
+    exitIpFw: "",
+    exitIpRep: "",
+    exitIpConf: "",
+    exitIpSort: "default",
+    exitIpPage: 1,
+    exitIpList: [],
+    // Sub 3: access_src
+    accessChip: "all",
+    accessQ: "",
+    accessPage: 1,
+    accessList: [],
+    // Sub 4: forensics
+    forChip: "edr_file",
+    forQ: "",
+    forFw: "",
+    forSub: "",
+    forRisk: "",
+    forPage: 1,
+    forList: [],
+    // Sub 7 & API
     chgMode: "batch",
     apiFmt: "json",
   };
@@ -1594,17 +1769,9 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     return v + " B";
   }
 
-  function escapeRegex(s) {
-    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
-  function escapeLucene(s) {
-    return String(s).replace(/([+\-&|!(){}\[\]^"~*?:\\/])/g, "\\$1");
-  }
-
-  function escapeQuoted(s) {
-    return String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  }
+  function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function escapeLucene(s) { return String(s).replace(/([+\-&|!(){}\[\]^"~*?:\\/])/g, "\\$1"); }
+  function escapeQuoted(s) { return String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"'); }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -1621,10 +1788,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         const prev = btn.textContent;
         btn.textContent = "已复制";
         btn.classList.add("copied");
-        setTimeout(() => {
-          btn.textContent = prev;
-          btn.classList.remove("copied");
-        }, 1200);
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove("copied"); }, 1200);
       } else {
         showToast(toastMsg || "已复制到剪贴板");
       }
@@ -1646,15 +1810,6 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     try { document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta);
     if (cb) cb();
-  }
-
-  function isActionable(it) {
-    return it.it !== "CANDIDATE" && it.ft !== "REPO_LEAD" && it.ft !== "SIGMA_REF";
-  }
-
-  function isAttackCore(it) {
-    return ["AI_PENTEST_TOOL", "AI_ATTACK_INFRA", "AI_MALWARE", "LOCAL_INFERENCE_SVC"].includes(it.cat)
-      && it.ft !== "REPO_LEAD" && it.ft !== "SIGMA_REF";
   }
 
   function getAnchorDate() {
@@ -1726,10 +1881,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     let cur = "auto";
     try { cur = localStorage.getItem("as_theme_mode") || "auto"; } catch (e) {}
     apply(cur);
-    btn.addEventListener("click", () => {
-      cur = modes[(modes.indexOf(cur) + 1) % modes.length];
-      apply(cur);
-    });
+    btn.addEventListener("click", () => { cur = modes[(modes.indexOf(cur) + 1) % modes.length]; apply(cur); });
   }
 
   function initHeader() {
@@ -1737,85 +1889,142 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const okCnt = health.filter((h) => h.status === "OK").length;
     const ts = String(MANIFEST.generated_at || "").replace("T", " ").slice(0, 16);
     $("metaUpdated").textContent = "数据更新：" + (ts || "--");
+    const fwCnt = ALL_FPS.filter((x) => x._dom === "fw_sig").length;
+    const ipCnt = ALL_FPS.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR")).length;
+    const accCnt = ALL_FPS.filter((x) => x._dom === "access_src").length;
     $("brandSub").textContent =
-      "有效指纹 " + (MANIFEST.active_fingerprints || ALL_FPS.length) +
-      " 条 · 数据源 " + okCnt + "/" + health.length + " 正常 · 已自动降级 " + (MANIFEST.downgraded_count || 0) + " 条";
+      "框架指纹 " + fwCnt + " · 历史出口 IP " + ipCnt + " · 访问源核验 " + accCnt + " · 数据源 " + okCnt + "/" + health.length + " 正常";
   }
 
   function syncUrl() {
     const p = new URLSearchParams();
     if (state.main !== "overview") p.set("main", state.main);
-    if (state.main === "tracker" && state.sub !== "feeds") p.set("sub", state.sub);
+    if (state.main === "tracker" && state.sub !== "fw_sig") p.set("sub", state.sub);
     if (state.scope !== "all") p.set("scope", state.scope);
     if (state.dateFilter) p.set("date", state.dateFilter);
-    if (state.main === "tracker" && state.sub === "feeds") {
-      if (state.feedPreset !== "waf_block") p.set("feed", state.feedPreset);
-      if (state.feedFw) p.set("fw", state.feedFw);
-      if (state.feedQ) p.set("fq", state.feedQ);
-    }
-    if (state.main === "tracker" && state.sub === "all") {
-      const map = {
-        q: state.q, cat: state.category, ft: state.featureType, st: state.subType,
-        it: state.intent, conf: state.confidence, act: state.action, ls: state.logSource, src: state.source,
-        rep: state.reporter, fw: state.framework, rf: state.riskFlag,
-      };
-      Object.keys(map).forEach((k) => { if (map[k]) p.set(k, map[k]); });
-      if (state.sortBy !== "default") p.set("sort", state.sortBy);
+    if (state.main === "tracker" && state.sub === "fw_sig") {
+      if (state.fwSigChip !== "all") p.set("chip", state.fwSigChip);
+      if (state.fwSigFw) p.set("fw", state.fwSigFw);
+      if (state.fwSigAction) p.set("act", state.fwSigAction);
+      if (state.fwSigConf) p.set("conf", state.fwSigConf);
+      if (state.fwSigQ) p.set("q", state.fwSigQ);
+    } else if (state.main === "tracker" && state.sub === "exit_ip") {
+      if (state.exitIpChip !== "ip_only") p.set("chip", state.exitIpChip);
+      if (state.exitIpFw) p.set("fw", state.exitIpFw);
+      if (state.exitIpRep) p.set("rep", state.exitIpRep);
+      if (state.exitIpConf) p.set("conf", state.exitIpConf);
+      if (state.exitIpQ) p.set("q", state.exitIpQ);
+    } else if (state.main === "tracker" && state.sub === "access_src") {
+      if (state.accessChip !== "all") p.set("chip", state.accessChip);
+      if (state.accessQ) p.set("q", state.accessQ);
+    } else if (state.main === "tracker" && state.sub === "forensics") {
+      if (state.forChip !== "edr_file") p.set("chip", state.forChip);
+      if (state.forFw) p.set("fw", state.forFw);
+      if (state.forSub) p.set("st", state.forSub);
+      if (state.forQ) p.set("q", state.forQ);
     }
     const qs = p.toString();
-    const target = window.location.pathname + (qs ? "?" + qs : "");
-    try { window.history.replaceState(null, "", target); } catch (e) {}
+    try { window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "")); } catch (e) {}
   }
 
   function loadFromUrl() {
     const p = new URLSearchParams(window.location.search || "");
     const main = p.get("main");
     if (main === "overview" || main === "tracker") state.main = main;
-    else if (main === "rules") state.main = "tracker";
     const sub = p.get("sub");
-    if (["feeds", "all", "frameworks", "recipes", "candidates", "sources"].includes(sub)) state.sub = sub;
+    if (["fw_sig", "exit_ip", "access_src", "forensics", "frameworks", "recipes", "sources"].includes(sub)) state.sub = sub;
     const scope = p.get("scope");
     if (scope === "all" || scope === "30d") state.scope = scope;
-    state.dateFilter = p.get("date") || p.get("month") || "";
-    state.feedPreset = p.get("feed") || "waf_block";
-    state.feedFw = p.get("fw") || "";
-    state.feedQ = p.get("fq") || "";
-    state.q = p.get("q") || "";
-    state.category = p.get("cat") || "";
-    state.featureType = p.get("ft") || "";
-    state.subType = p.get("st") || "";
-    state.intent = p.get("it") || "";
-    state.confidence = p.get("conf") || "";
-    state.action = p.get("act") || "";
-    state.logSource = p.get("ls") || "";
-    state.source = p.get("src") || "";
-    state.reporter = p.get("rep") || "";
-    if (state.sub === "all") state.framework = p.get("fw") || "";
-    state.riskFlag = p.get("rf") || "";
-    state.sortBy = p.get("sort") || "default";
+    state.dateFilter = p.get("date") || "";
+    const chip = p.get("chip") || "";
+    const q = p.get("q") || "";
+    const fw = p.get("fw") || "";
+    if (state.sub === "fw_sig") {
+      if (chip) state.fwSigChip = chip;
+      state.fwSigFw = fw;
+      state.fwSigAction = p.get("act") || "";
+      state.fwSigConf = p.get("conf") || "";
+      state.fwSigQ = q;
+    } else if (state.sub === "exit_ip") {
+      if (chip) state.exitIpChip = chip;
+      state.exitIpFw = fw;
+      state.exitIpRep = p.get("rep") || "";
+      state.exitIpConf = p.get("conf") || "";
+      state.exitIpQ = q;
+    } else if (state.sub === "access_src") {
+      if (chip) state.accessChip = chip;
+      state.accessQ = q;
+    } else if (state.sub === "forensics") {
+      if (chip) state.forChip = chip;
+      state.forFw = fw;
+      state.forSub = p.get("st") || "";
+      state.forQ = q;
+    }
+  }
+
+  function resetAllFilters() {
+    state.dateFilter = "";
+    state.trackerKpi = "";
+    state.fwSigChip = "all"; state.fwSigQ = ""; state.fwSigFw = ""; state.fwSigAction = ""; state.fwSigConf = ""; state.fwSigSort = "default"; state.fwSigHideDg = true; state.fwSigPage = 1;
+    state.exitIpChip = "ip_only"; state.exitIpQ = ""; state.exitIpFw = ""; state.exitIpRep = ""; state.exitIpConf = ""; state.exitIpSort = "default"; state.exitIpPage = 1;
+    state.accessChip = "all"; state.accessQ = ""; state.accessPage = 1;
+    state.forChip = "edr_file"; state.forQ = ""; state.forFw = ""; state.forSub = ""; state.forRisk = ""; state.forPage = 1;
+  }
+
+  function syncInputs() {
+    $("fwSigQ").value = state.fwSigQ;
+    $("fwSigFw").value = state.fwSigFw;
+    $("fwSigAction").value = state.fwSigAction;
+    $("fwSigConf").value = state.fwSigConf;
+    $("fwSigSort").value = state.fwSigSort;
+    $("fwSigHideDg").checked = state.fwSigHideDg;
+    document.querySelectorAll("#fwSigChips .quick-chip").forEach((b) => b.classList.toggle("active", b.dataset.fwsig === state.fwSigChip));
+
+    $("exitIpQ").value = state.exitIpQ;
+    $("exitIpFw").value = state.exitIpFw;
+    $("exitIpRep").value = state.exitIpRep;
+    $("exitIpConf").value = state.exitIpConf;
+    $("exitIpSort").value = state.exitIpSort;
+    document.querySelectorAll("#exitIpChips .quick-chip").forEach((b) => b.classList.toggle("active", b.dataset.exitip === state.exitIpChip));
+
+    $("accessSrcQ").value = state.accessQ;
+    document.querySelectorAll("#accessSrcChips .quick-chip").forEach((b) => b.classList.toggle("active", b.dataset.asrc === state.accessChip));
+
+    $("forQ").value = state.forQ;
+    $("forFw").value = state.forFw;
+    $("forSub").value = state.forSub;
+    $("forRisk").value = state.forRisk;
+    document.querySelectorAll("#forensicsChips .quick-chip").forEach((b) => b.classList.toggle("active", b.dataset.for === state.forChip));
   }
 
   function goTracker(opts) {
     const o = opts || {};
     resetAllFilters();
-    state.trackerKpi = "";
     if (o.scope) { state.scope = o.scope; syncScopeButtons(); }
     if (o.dateFilter) state.dateFilter = o.dateFilter;
-    if (o.feedPreset) state.feedPreset = o.feedPreset;
-    if (o.category) state.category = o.category;
-    if (o.featureType) state.featureType = o.featureType;
-    if (o.subType) state.subType = o.subType;
-    if (o.intent) state.intent = o.intent;
-    if (o.confidence) state.confidence = o.confidence;
-    if (o.action) state.action = o.action;
-    if (o.logSource) state.logSource = o.logSource;
-    if (o.source) state.source = o.source;
-    if (o.reporter) state.reporter = o.reporter;
-    if (o.framework) state.framework = o.framework;
-    if (o.riskFlag) state.riskFlag = o.riskFlag;
-    syncAllInputs();
+    const sub = o.sub || "fw_sig";
+    if (sub === "fw_sig") {
+      if (o.chip) state.fwSigChip = o.chip;
+      if (o.fw) state.fwSigFw = o.fw;
+      if (o.action) state.fwSigAction = o.action;
+      if (o.conf) state.fwSigConf = o.conf;
+      if (o.hideDg === false) state.fwSigHideDg = false;
+    } else if (sub === "exit_ip") {
+      if (o.chip) state.exitIpChip = o.chip;
+      if (o.fw) state.exitIpFw = o.fw;
+      if (o.rep) state.exitIpRep = o.rep;
+      if (o.conf) state.exitIpConf = o.conf;
+    } else if (sub === "access_src") {
+      if (o.chip) state.accessChip = o.chip;
+    } else if (sub === "forensics") {
+      if (o.chip) state.forChip = o.chip;
+      if (o.fw) state.forFw = o.fw;
+      if (o.subType) state.forSub = o.subType;
+      if (o.risk) state.forRisk = o.risk;
+    }
+    syncInputs();
     switchMain("tracker");
-    switchSub(o.sub || "all");
+    switchSub(sub);
   }
 
   function switchMain(main) {
@@ -1831,15 +2040,16 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
   function switchSub(sub) {
     state.sub = sub;
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.sub === sub));
-    ["feeds", "all", "frameworks", "recipes", "candidates", "sources"].forEach((s) => {
+    ["fw_sig", "exit_ip", "access_src", "forensics", "frameworks", "recipes", "sources"].forEach((s) => {
       $("sub-" + s).classList.toggle("hidden", s !== sub);
     });
-    if (sub === "feeds") applyFeedFilters();
-    else if (sub === "all") applyAllFilters();
+    if (sub === "fw_sig") applyFwSig();
+    else if (sub === "exit_ip") applyExitIp();
+    else if (sub === "access_src") applyAccessSrc();
+    else if (sub === "forensics") applyForensics();
     else if (sub === "frameworks") { renderFrameworks(); $("trackerCountPill").textContent = $("fwResultInfo").textContent; }
     else if (sub === "recipes") { renderSigmaIndex(); $("trackerCountPill").textContent = RECIPES.length + " 套模板 · " + $("sigmaResultInfo").textContent; }
-    else if (sub === "candidates") { renderCandidates(); $("trackerCountPill").textContent = $("candResultInfo").textContent; }
-    else if (sub === "sources") { renderSourcesAndChanges(); $("trackerCountPill").textContent = $("srcHealthMeta").textContent; }
+    else if (sub === "sources") { renderSourcesAndChanges(); renderCandidates(); $("trackerCountPill").textContent = $("srcHealthMeta").textContent; }
     syncUrl();
   }
 
@@ -1854,12 +2064,8 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     tip.style.left = left + "px";
     tip.style.top = top + "px";
   }
+  function hideTooltip() { $("hoverTooltip").style.display = "none"; }
 
-  function hideTooltip() {
-    $("hoverTooltip").style.display = "none";
-  }
-
-  /* ==================== OVERVIEW ==================== */
   function renderBarList(elId, rows, color, onClick) {
     const el = $(elId);
     if (!rows.length) {
@@ -1876,12 +2082,11 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         '<div class="bar-track"><div class="bar-fill" style="width:' + (r.count / maxV * 100).toFixed(1) + '%;background:' + (r.color || color) + ';"></div></div>' +
       '</div>'
     )).join("");
-    el.querySelectorAll(".bar-row").forEach((node) => {
-      node.onclick = () => onClick(rows[Number(node.dataset.idx)]);
-    });
+    el.querySelectorAll(".bar-row").forEach((node) => { node.onclick = () => onClick(rows[Number(node.dataset.idx)]); });
   }
 
-  function renderHeroMatrix(scopedCore) {
+  /* ==================== OVERVIEW ==================== */
+  function renderHeroMatrix(scopedNet) {
     const metric = state.matrixMetric;
     const pal = METRIC_PALETTES[metric] || METRIC_PALETTES.total;
     $("leg1").style.background = pal[0];
@@ -1897,15 +2102,16 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
 
     const fwTotals = new Map();
     const cellMap = new Map();
-    scopedCore.forEach((x) => {
+    scopedNet.forEach((x) => {
       if (!matchMetric(x)) return;
+      const colKey = x.ft === "IP_CIDR" ? "IP_ADDR" : x.ft;
       (x.fw || []).forEach((fw) => {
-        if (!fwTotals.has(fw)) fwTotals.set(fw, { fw, total: 0, blk: 0, multi: 0 });
+        if (!fwTotals.has(fw)) fwTotals.set(fw, { fw, total: 0, blk: 0, ip: 0 });
         const st = fwTotals.get(fw);
         st.total++;
         if (x.act === "BLOCK_CANDIDATE" && !x.dg) st.blk++;
-        if ((x.srcs || []).length >= 2) st.multi++;
-        const ck = fw + "|" + x.ft;
+        if (colKey === "IP_ADDR") st.ip++;
+        const ck = fw + "|" + colKey;
         if (!cellMap.has(ck)) cellMap.set(ck, { count: 0, blk: 0, samples: [] });
         const c = cellMap.get(ck);
         c.count++;
@@ -1917,11 +2123,10 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const rankedAll = [...fwTotals.values()].sort((a, b) => b.total - a.total || a.fw.localeCompare(b.fw));
     const topRows = rankedAll.slice(0, 12);
 
-    // Hero side banner & ranking
-    const cleanBlock = scopedCore.filter((x) => x.act === "BLOCK_CANDIDATE" && !x.dg).length;
-    const multiCnt = scopedCore.filter((x) => (x.srcs || []).length >= 2).length;
-    $("heroBannerCount").textContent = cleanBlock + " / " + multiCnt;
-    $("heroBannerSub").textContent = "建议阻断 " + cleanBlock + " 条 · 多源交叉 " + multiCnt + " 条，点击进入防护清单 →";
+    const cleanBlockFw = scopedNet.filter((x) => x._dom === "fw_sig" && x.act === "BLOCK_CANDIDATE" && !x.dg).length;
+    const exitIpCnt = scopedNet.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR")).length;
+    $("heroBannerCount").textContent = cleanBlockFw + " / " + exitIpCnt;
+    $("heroBannerSub").textContent = "建议阻断框架指纹 " + cleanBlockFw + " 条 · 历史出口 IP " + exitIpCnt + " 条 →";
     $("fwRankMeta").textContent = rankedAll.length + " 个框架";
 
     renderBarList(
@@ -1930,52 +2135,37 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         key: r.fw,
         label: r.fw,
         count: r.total,
-        extra: r.blk ? '<span class="badge b-crit">阻断 ' + r.blk + '</span>' : '',
+        extra: (r.blk ? '<span class="badge b-crit">阻断 ' + r.blk + '</span>' : '') + (r.ip ? '<span class="badge b-cyan">IP ' + r.ip + '</span>' : ''),
       })),
       pal[1],
-      (r) => goTracker({ sub: "all", framework: r.key })
+      (r) => goTracker({ sub: "fw_sig", fw: r.key })
     );
 
     if (!topRows.length) {
-      $("matrixCanvas").innerHTML = '<div class="empty-state" style="width:100%;">当前筛选指标下暂无框架分布数据</div>';
+      $("matrixCanvas").innerHTML = '<div class="empty-state" style="width:100%;">当前指标下暂无攻击框架网络特征</div>';
       return;
     }
 
-    const labelW = 148;
-    const colW = 74;
-    const rowH = 29;
-    const padT = 30;
-    const padR = 14;
-    const padB = 10;
+    const labelW = 146, colW = 92, rowH = 29, padT = 30, padR = 14, padB = 10;
     const W = labelW + MATRIX_COLS.length * colW + padR;
     const H = padT + topRows.length * rowH + padB;
 
     let svg = '<svg class="matrix-svg" viewBox="0 0 ' + W + ' ' + H + '">';
     MATRIX_COLS.forEach((col, ci) => {
-      const cx = labelW + ci * colW + colW / 2;
-      svg += '<text class="mx-col-lbl" x="' + cx + '" y="18">' + esc(col.label) + '</text>';
+      svg += '<text class="mx-col-lbl" x="' + (labelW + ci * colW + colW / 2) + '" y="18">' + esc(col.label) + '</text>';
     });
     topRows.forEach((row, ri) => {
       const y = padT + ri * rowH;
       const lbl = row.fw.length > 18 ? row.fw.slice(0, 17) + "…" : row.fw;
       svg += '<text class="mx-row-lbl" data-fw="' + esc(row.fw) + '" x="' + (labelW - 10) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end">' + esc(lbl) + '</text>';
       MATRIX_COLS.forEach((col, ci) => {
-        const x = labelW + ci * colW + 3;
-        const cw = colW - 6;
-        const ch = rowH - 5;
+        const x = labelW + ci * colW + 4, cw = colW - 8, ch = rowH - 5;
         const info = cellMap.get(row.fw + "|" + col.key);
         const cnt = info ? info.count : 0;
-        let fill = "var(--cell-empty)";
-        let txtColor = "var(--text-dim)";
-        if (cnt > 0) {
-          fill = cnt >= 16 ? pal[2] : (cnt >= 4 ? pal[1] : pal[0]);
-          txtColor = "#ffffff";
-        }
-        svg += '<g class="mx-cell" data-fw="' + esc(row.fw) + '" data-ft="' + esc(col.key) + '" data-cnt="' + cnt + '">';
+        const fill = cnt > 0 ? (cnt >= 16 ? pal[2] : (cnt >= 4 ? pal[1] : pal[0])) : "var(--cell-empty)";
+        svg += '<g class="mx-cell" data-fw="' + esc(row.fw) + '" data-ft="' + esc(col.key) + '">';
         svg += '<rect x="' + x + '" y="' + (y + 2) + '" width="' + cw + '" height="' + ch + '" rx="5" fill="' + fill + '"></rect>';
-        if (cnt > 0) {
-          svg += '<text class="mx-val" x="' + (x + cw / 2) + '" y="' + (y + 2 + ch / 2) + '" fill="' + txtColor + '">' + cnt + '</text>';
-        }
+        if (cnt > 0) svg += '<text class="mx-val" x="' + (x + cw / 2) + '" y="' + (y + 2 + ch / 2) + '" fill="#ffffff">' + cnt + '</text>';
         svg += '</g>';
       });
     });
@@ -1987,8 +2177,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       svgEl.addEventListener("mousemove", (e) => {
         const cell = e.target.closest(".mx-cell");
         if (!cell) { hideTooltip(); return; }
-        const fw = cell.dataset.fw;
-        const ft = cell.dataset.ft;
+        const fw = cell.dataset.fw, ft = cell.dataset.ft;
         const info = cellMap.get(fw + "|" + ft);
         const cnt = info ? info.count : 0;
         const samplesHtml = info && info.samples.length
@@ -2008,45 +2197,44 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         const cell = e.target.closest(".mx-cell");
         if (cell) {
           hideTooltip();
-          const opts = { sub: "all", framework: cell.dataset.fw, featureType: cell.dataset.ft };
-          if (metric === "block") { opts.action = "BLOCK_CANDIDATE"; opts.riskFlag = "clean"; }
-          else if (metric === "high") { opts.confidence = "HIGH"; opts.riskFlag = "clean"; }
-          else if (metric === "multi") { opts.riskFlag = "multisource"; }
-          goTracker(opts);
+          const fw = cell.dataset.fw, ft = cell.dataset.ft;
+          if (ft === "IP_ADDR" || ft === "DOMAIN_SNI" || ft === "URL") {
+            const chip = ft === "IP_ADDR" ? (metric === "block" ? "ip_high" : "ip_only") : (ft === "DOMAIN_SNI" ? "domain" : "url");
+            goTracker({ sub: "exit_ip", chip, fw, conf: metric === "high" ? "HIGH" : "" });
+          } else {
+            const chip = ft === "USER_AGENT" ? "ua" : (ft === "API_PATH" ? "path" : (ft === "HTTP_HEADER" ? "header" : "all"));
+            goTracker({ sub: "fw_sig", chip, fw, action: metric === "block" ? "BLOCK_CANDIDATE" : "", conf: metric === "high" ? "HIGH" : "" });
+          }
           return;
         }
         const lbl = e.target.closest(".mx-row-lbl");
-        if (lbl) {
-          hideTooltip();
-          goTracker({ sub: "all", framework: lbl.dataset.fw });
-        }
+        if (lbl) { hideTooltip(); goTracker({ sub: "fw_sig", fw: lbl.dataset.fw }); }
       });
     }
   }
 
-  function renderTrendChart(list) {
+  function renderTrendChart(scopedNet) {
     const isMonth = state.trendGran === "month";
     $("trendSub").textContent = isMonth
-      ? "按上报月份统计趋势（红色叠层为恶意与建议阻断特征）"
-      : "按上报日期统计趋势（红色叠层为恶意与建议阻断特征）";
+      ? "按上报月份统计核心网络指纹与出口 IP（红色叠层为恶意与建议阻断）"
+      : "按上报日期统计核心网络指纹与出口 IP（红色叠层为恶意与建议阻断）";
 
     const buckets = {};
-    list.forEach((x) => {
-      if (!isActionable(x) || x.cat === "AI_BOT_AGENT") return;
+    scopedNet.forEach((x) => {
       const raw = String(x.rd || "").slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return;
       const key = isMonth ? raw.slice(0, 7) : raw;
-      if (!buckets[key]) buckets[key] = { total: 0, mal: 0, fts: {} };
+      if (!buckets[key]) buckets[key] = { total: 0, mal: 0, fw: 0, ip: 0 };
       buckets[key].total++;
       if ((x.act === "BLOCK_CANDIDATE" || x.it === "MALICIOUS") && !x.dg) buckets[key].mal++;
-      buckets[key].fts[x.ft] = (buckets[key].fts[x.ft] || 0) + 1;
+      if (x._dom === "fw_sig") buckets[key].fw++;
+      else buckets[key].ip++;
     });
     const keys = Object.keys(buckets).sort().slice(isMonth ? -12 : -14);
     if (!keys.length) {
       $("trendChart").innerHTML = '<div class="empty-state">当前范围暂无带上报日期的数据</div>';
       return;
     }
-
     const maxV = Math.max(1, ...keys.map((k) => buckets[k].total));
     const W = 560, H = 195, padL = 28, padR = 12, padT = 18, padB = 32;
     const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -2083,20 +2271,14 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       svg.onmousemove = (e) => {
         const g = e.target.closest("[data-key]");
         if (!g) { hideTooltip(); return; }
-        const k = g.dataset.key;
-        const b = buckets[k];
+        const b = buckets[g.dataset.key];
         if (!b) { hideTooltip(); return; }
-        const ftRows = Object.entries(b.fts)
-          .sort((a, c) => c[1] - a[1])
-          .slice(0, 6)
-          .map(([fk, cnt]) => '<div class="tt-row"><span>' + esc(FTYPE_LABEL[fk] || fk) + '</span><strong>' + cnt + '</strong></div>')
-          .join("");
         positionTooltip(e,
-          '<h5>' + esc(k) + '</h5>' +
-          '<div class="tt-row"><span>上报总数</span><strong>' + b.total + '</strong></div>' +
+          '<h5>' + esc(g.dataset.key) + '</h5>' +
+          '<div class="tt-row"><span>核心网络特征合计</span><strong>' + b.total + '</strong></div>' +
+          '<div class="tt-row"><span>框架流量指纹</span><strong>' + b.fw + '</strong></div>' +
+          '<div class="tt-row"><span>出口 IP 与设施</span><strong>' + b.ip + '</strong></div>' +
           (b.mal > 0 ? '<div class="tt-row"><span>恶意与建议阻断</span><strong>' + b.mal + '</strong></div>' : '') +
-          '<div style="border-top:1px solid var(--border);margin:5px 0;"></div>' +
-          ftRows +
           '<div class="tt-hint">点击下钻查看该时段特征</div>'
         );
       };
@@ -2105,28 +2287,63 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         const g = e.target.closest("[data-key]");
         if (!g) return;
         hideTooltip();
-        goTracker({ sub: "all", dateFilter: g.dataset.key });
+        const b = buckets[g.dataset.key];
+        goTracker({ sub: (b && b.ip > b.fw) ? "exit_ip" : "fw_sig", chip: (b && b.ip > b.fw) ? "all" : "all", dateFilter: g.dataset.key });
       };
     }
   }
 
+  function renderSpotlight(scopedNet) {
+    const isIp = state.spotTab === "ip";
+    const pool = isIp
+      ? scopedNet.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR"))
+      : scopedNet.filter((x) => x._dom === "fw_sig" && !x.dg);
+    const spots = [...pool].sort((a, b) => {
+      const aBlk = a.act === "BLOCK_CANDIDATE" ? 1 : 0;
+      const bBlk = b.act === "BLOCK_CANDIDATE" ? 1 : 0;
+      if (bBlk !== aBlk) return bBlk - aBlk;
+      const scDiff = (b.srcs || []).length - (a.srcs || []).length;
+      if (scDiff !== 0) return scDiff;
+      return String(b.rd || "").localeCompare(String(a.rd || ""));
+    }).slice(0, 8);
+
+    $("spotlightList").innerHTML = spots.map((it) => {
+      const sc = (it.srcs || [it.src]).length;
+      const fwBadge = (it.fw || []).slice(0, 2).map((f) => '<span class="badge b-accent mono">' + esc(f) + '</span>').join("");
+      return (
+        '<div class="spot-item" data-spot-id="' + esc(it.id) + '">' +
+          '<div class="spot-pat">' + esc(it.pat) + '</div>' +
+          '<div class="spot-title">' + esc(it.rep ? it.rep + " · " + it.name : it.name) + '</div>' +
+          '<div class="spot-meta">' +
+            '<span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span>' +
+            '<span class="badge b-muted">' + esc(subTypeText(it)) + '</span>' +
+            (sc >= 2 ? '<span class="badge b-low">' + sc + ' 源确认</span>' : '') +
+            fwBadge +
+            '<span>· ' + esc(it.rd || (it.lv || "").slice(0, 10)) + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("") || '<div class="empty-state">当前范围暂无重点条目</div>';
+    $("spotlightList").querySelectorAll("[data-spot-id]").forEach((el) => { el.onclick = () => openDrawer(el.dataset.spotId); });
+  }
+
   function renderOverview() {
     const scopedAll = ALL_FPS.filter(inScope);
-    const scopedCore = scopedAll.filter(isAttackCore);
-    const scopedBlock = scopedAll.filter((x) => isActionable(x) && x.act === "BLOCK_CANDIDATE" && !x.dg);
-    const scopedIp = scopedAll.filter((x) => x.ft === "IP_ADDR" || (x.ft === "IP_CIDR" && x.cat === "AI_ATTACK_INFRA"));
-    const recent30 = ALL_FPS.filter((x) => isActionable(x) && x.cat !== "AI_BOT_AGENT" && /^\d{4}-\d{2}-\d{2}$/.test(String(x.rd || "").slice(0, 10)) && String(x.rd).slice(0, 10) >= cutoffDateStr(30)).length;
-    const sigmaCnt = ALL_FPS.filter((x) => x.ft === "SIGMA_REF").length;
-    const candCnt = ALL_FPS.filter((x) => x.ft === "REPO_LEAD" || x.it === "CANDIDATE").length;
-    const dgCnt = scopedAll.filter((x) => Boolean(x.dg)).length;
+    const scopedNet = scopedAll.filter(isNetworkCore);
+    const fwSigCnt = scopedAll.filter((x) => x._dom === "fw_sig").length;
+    const exitIpOnly = scopedAll.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR"));
+    const exitDomUrl = scopedAll.filter((x) => x._dom === "exit_ip" && (x.ft === "DOMAIN_SNI" || x.ft === "URL"));
+    const cleanBlock = scopedNet.filter((x) => x.act === "BLOCK_CANDIDATE" && !x.dg).length;
+    const accessCnt = ALL_FPS.filter((x) => x._dom === "access_src").length;
+    const forensicsCnt = scopedAll.filter((x) => x._dom === "forensics").length;
 
     const kpis = [
-      { key: "core", label: "核心攻击指纹", val: scopedCore.length, sub: "不含规则索引与候选", cls: "" },
-      { key: "block", label: "建议阻断", val: scopedBlock.length, sub: "已剔除 " + dgCnt + " 条降级风险项", cls: "c-crit" },
-      { key: "ip", label: "攻击源 IP", val: scopedIp.length, sub: "已观测攻击基础设施", cls: "c-cyan" },
-      { key: "30d", label: "近 30 天上报", val: recent30, sub: "按上游报告日期统计", cls: "c-low" },
-      { key: "sigma", label: "Sigma 规则索引", val: sigmaCnt, sub: "社区 AI 攻击行为规则", cls: "c-ai" },
-      { key: "cand", label: "隔离候选线索", val: candCnt, sub: "仅作研判，不进检测规则", cls: "c-loss" },
+      { key: "fw_sig", label: "AI 攻击框架指纹", val: fwSigCnt, sub: "UA / 路径 / HTTP 头 / 推理漏洞", cls: "" },
+      { key: "exit_ip", label: "历史 AI 攻击出口 IP", val: exitIpOnly.length, sub: "实战报告披露攻击源 IP", cls: "c-cyan" },
+      { key: "dom_url", label: "攻击设施域名与 URL", val: exitDomUrl.length, sub: "关联 C2 域名与载荷 URL", cls: "c-ai" },
+      { key: "block", label: "建议直接阻断", val: cleanBlock, sub: "高信噪且未降级网络特征", cls: "c-crit" },
+      { key: "access_src", label: "AI 访问源核验", val: accessCnt, sub: "官方爬虫网段与阅读器 UA", cls: "c-low" },
+      { key: "forensics", label: "主机与取证辅助", val: forensicsCnt, sub: "EDR / 镜像 / 载荷串（独立收纳）", cls: "c-loss" },
     ];
     $("ovKpiGrid").innerHTML = kpis.map((k) => (
       '<div class="kpi-card" data-kpi="' + k.key + '">' +
@@ -2138,132 +2355,94 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     $("ovKpiGrid").querySelectorAll(".kpi-card").forEach((c) => {
       c.onclick = () => {
         const key = c.dataset.kpi;
-        if (key === "block") goTracker({ sub: "feeds", feedPreset: "waf_block" });
-        else if (key === "ip") goTracker({ sub: "feeds", feedPreset: "attack_ip" });
-        else if (key === "sigma") goTracker({ sub: "recipes" });
-        else if (key === "cand") goTracker({ sub: "candidates" });
-        else if (key === "30d") goTracker({ sub: "all", scope: "30d" });
-        else goTracker({ sub: "all" });
+        if (key === "fw_sig") goTracker({ sub: "fw_sig", chip: "all" });
+        else if (key === "exit_ip") goTracker({ sub: "exit_ip", chip: "ip_only" });
+        else if (key === "dom_url") goTracker({ sub: "exit_ip", chip: "dom_url" });
+        else if (key === "block") goTracker({ sub: "fw_sig", chip: "waf_block" });
+        else if (key === "access_src") goTracker({ sub: "access_src", chip: "all" });
+        else goTracker({ sub: "forensics", chip: "edr_file" });
       };
     });
 
-    renderHeroMatrix(scopedCore);
-    renderTrendChart(scopedAll);
+    renderHeroMatrix(scopedNet);
+    renderTrendChart(scopedNet);
+    renderSpotlight(scopedNet);
 
-    // Subtype distribution
-    const subMap = {};
-    scopedCore.forEach((x) => {
-      const k = x.sub || x.ft;
-      if (!subMap[k]) subMap[k] = { key: k, label: SUB_LABEL[k] || FTYPE_LABEL[k] || k, count: 0, blk: 0, dg: 0 };
-      subMap[k].count++;
-      if (x.act === "BLOCK_CANDIDATE" && !x.dg) subMap[k].blk++;
-      if (x.dg) subMap[k].dg++;
-    });
-    const subRows = Object.values(subMap).sort((a, b) => b.count - a.count).slice(0, 8).map((r) => ({
-      ...r,
-      extra: (r.blk ? '<span class="badge b-crit">阻断 ' + r.blk + '</span>' : '') + (r.dg ? '<span class="badge b-med">降级 ' + r.dg + '</span>' : ''),
-    }));
-    renderBarList("subtypeChart", subRows, "var(--cyan)", (r) => {
-      if (FTYPE_LABEL[r.key]) goTracker({ sub: "all", featureType: r.key });
-      else goTracker({ sub: "all", subType: r.key });
-    });
-
-    // Log source coverage
-    const lsMap = {};
-    scopedAll.filter(isActionable).forEach((x) => {
-      (x.ls || []).forEach((l) => { lsMap[l] = (lsMap[l] || 0) + 1; });
-    });
-    const lsRows = Object.entries(lsMap).map(([k, count]) => ({ key: k, label: LOG_LABEL[k] || k, count })).sort((a, b) => b.count - a.count);
-    renderBarList("logSourceChart", lsRows, "var(--low)", (r) => goTracker({ sub: "all", logSource: r.key }));
-
-    // Action & risk tiers
-    const actSpec = [
-      { key: "BLOCK_CANDIDATE", label: "建议阻断", color: "var(--crit)" },
-      { key: "ALERT", label: "告警", color: "var(--high)" },
-      { key: "HUNT", label: "狩猎", color: "var(--accent)" },
-      { key: "ENRICH", label: "富化", color: "var(--text-dim)" },
-    ];
-    const actRows = actSpec.map((a) => ({
-      key: a.key,
-      label: a.label,
-      color: a.color,
-      count: scopedCore.filter((x) => x.act === a.key && !x.dg).length,
-    }));
-    actRows.push({ key: "__dg__", label: "已降级风险项", color: "var(--med)", count: scopedCore.filter((x) => Boolean(x.dg)).length });
-    renderBarList("actionChart", actRows, "var(--accent)", (r) => {
-      if (r.key === "__dg__") goTracker({ sub: "all", riskFlag: "downgraded" });
-      else goTracker({ sub: "all", action: r.key, riskFlag: "clean" });
-    });
-
-    // Category distribution
-    const catMap = {};
-    scopedCore.forEach((x) => { catMap[x.cat] = (catMap[x.cat] || 0) + 1; });
-    const catRows = Object.entries(catMap).map(([k, count]) => ({ key: k, label: CAT_LABEL[k] || k, count })).sort((a, b) => b.count - a.count);
-    renderBarList("categoryChart", catRows, "var(--accent)", (r) => goTracker({ sub: "all", category: r.key }));
-
-    // Reporters
-    const repMap = {};
-    scopedCore.forEach((x) => {
+    // Chart 2: Exit IP Reporters
+    const ipRepMap = {};
+    exitIpOnly.forEach((x) => {
       const k = x.rep || x.src;
-      if (!repMap[k]) repMap[k] = { key: k, label: k, count: 0, blk: 0 };
-      repMap[k].count++;
-      if (x.act === "BLOCK_CANDIDATE" && !x.dg) repMap[k].blk++;
+      if (!ipRepMap[k]) ipRepMap[k] = { key: k, label: k, count: 0, blk: 0 };
+      ipRepMap[k].count++;
+      if (x.act === "BLOCK_CANDIDATE") ipRepMap[k].blk++;
     });
-    const repRows = Object.values(repMap).sort((a, b) => b.count - a.count).slice(0, 8).map((r) => ({
-      ...r,
-      extra: r.blk ? '<span class="badge b-crit">阻断 ' + r.blk + '</span>' : '',
-    }));
-    renderBarList("reporterChart", repRows, "var(--ai)", (r) => {
-      if (ALL_FPS.some((x) => x.rep === r.key)) goTracker({ sub: "all", reporter: r.key });
-      else goTracker({ sub: "all", source: r.key });
+    renderBarList(
+      "exitIpSourceChart",
+      Object.values(ipRepMap).sort((a, b) => b.count - a.count).slice(0, 8).map((r) => ({
+        ...r,
+        extra: r.blk ? '<span class="badge b-crit">阻断 ' + r.blk + '</span>' : '',
+      })),
+      "var(--cyan)",
+      (r) => goTracker({ sub: "exit_ip", chip: "ip_only", rep: r.key })
+    );
+
+    // Chart 3: Framework Traffic Breakdown
+    const fwRows = [
+      { key: "ua", label: "攻击框架 User-Agent", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "USER_AGENT").length, color: "var(--crit)" },
+      { key: "path", label: "探测与利用路径", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "API_PATH").length, color: "var(--high)" },
+      { key: "header", label: "自定义 HTTP 请求头", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "HTTP_HEADER").length, color: "var(--accent)" },
+      { key: "infra_vuln", label: "推理服务暴露与 MCP/A2A", count: scopedAll.filter((x) => x._dom === "fw_sig" && (x.cat === "LOCAL_INFERENCE_SVC" || x.src === "seed-curated-baseline")).length, color: "var(--ai)" },
+    ].filter((x) => x.count > 0);
+    renderBarList("fwFeatureChart", fwRows, "var(--accent)", (r) => goTracker({ sub: "fw_sig", chip: r.key }));
+
+    // Chart 4: AI Official Access Sources
+    const accRows = [
+      { key: "openai", label: "OpenAI 官方出口网段", count: ALL_FPS.filter((x) => x.src === "openai-bot-ips").length, color: "var(--low)" },
+      { key: "perplexity", label: "Perplexity 官方出口网段", count: ALL_FPS.filter((x) => x.src === "perplexity-bot-ips").length, color: "var(--cyan)" },
+      { key: "anthropic", label: "Anthropic 官方出口网段", count: ALL_FPS.filter((x) => x.src === "anthropic-bot-ips").length, color: "var(--accent)" },
+      { key: "ua_verify", label: "官方爬虫与 AI 阅读器 UA", count: ALL_FPS.filter((x) => x._dom === "access_src" && x.ft === "USER_AGENT").length, color: "var(--ai)" },
+    ].filter((x) => x.count > 0);
+    renderBarList("accessSrcChart", accRows, "var(--low)", (r) => goTracker({ sub: "access_src", chip: r.key }));
+
+    // Chart 5: Action tiers on framework traffic signatures (100% consistent with drill-down)
+    const scopedFw = scopedAll.filter((x) => x._dom === "fw_sig");
+    const actRows = [
+      { key: "BLOCK_CANDIDATE", label: "建议阻断", color: "var(--crit)", count: scopedFw.filter((x) => x.act === "BLOCK_CANDIDATE" && !x.dg).length },
+      { key: "ALERT", label: "告警", color: "var(--high)", count: scopedFw.filter((x) => x.act === "ALERT" && !x.dg).length },
+      { key: "HUNT", label: "狩猎", color: "var(--accent)", count: scopedFw.filter((x) => x.act === "HUNT" && !x.dg).length },
+      { key: "ENRICH", label: "富化", color: "var(--text-dim)", count: scopedFw.filter((x) => x.act === "ENRICH" && !x.dg).length },
+      { key: "__dg__", label: "已降级高误报风险项（取证库）", color: "var(--med)", count: scopedAll.filter((x) => x._dom === "forensics" && Boolean(x.dg)).length },
+    ];
+    renderBarList("actionChart", actRows, "var(--accent)", (r) => {
+      if (r.key === "__dg__") goTracker({ sub: "forensics", chip: "all", risk: "downgraded" });
+      else goTracker({ sub: "fw_sig", chip: "all", action: r.key });
     });
 
-    // Spotlight 2-col card grid (aligned with incident-tracker)
-    const spots = scopedCore
-      .filter((x) => (x.act === "BLOCK_CANDIDATE" && !x.dg) || (x.srcs || []).length >= 2)
-      .sort((a, b) => {
-        const scDiff = (b.srcs || []).length - (a.srcs || []).length;
-        if (scDiff !== 0) return scDiff;
-        return String(b.rd || "").localeCompare(String(a.rd || ""));
-      })
-      .slice(0, 8);
-    $("spotlightList").innerHTML = spots.map((it) => {
-      const sc = (it.srcs || [it.src]).length;
-      const fwBadge = (it.fw || []).slice(0, 2).map((f) => '<span class="badge b-accent mono">' + esc(f) + '</span>').join("");
-      return (
-        '<div class="spot-item" data-spot-id="' + esc(it.id) + '">' +
-          '<div class="spot-pat">' + esc(it.pat) + '</div>' +
-          '<div class="spot-title">' + esc(it.name) + '</div>' +
-          '<div class="spot-meta">' +
-            '<span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span>' +
-            '<span class="badge b-muted">' + esc(subTypeText(it)) + '</span>' +
-            (sc >= 2 ? '<span class="badge b-low">' + sc + ' 源确认</span>' : '') +
-            fwBadge +
-            '<span>· ' + esc(it.rd || (it.lv || "").slice(0, 10)) + '</span>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join("") || '<div class="empty-state">当前范围暂无重点条目</div>';
-    $("spotlightList").querySelectorAll("[data-spot-id]").forEach((el) => {
-      el.onclick = () => openDrawer(el.dataset.spotId);
-    });
+    // Chart 6: Host & Forensics Auxiliary Breakdown
+    const forRows = [
+      { key: "payload_str", label: "载荷特征串（深度取证）", count: scopedAll.filter((x) => x._dom === "forensics" && x.ft === "PAYLOAD_STRING" && x.sub !== "favicon_mmh3").length, color: "var(--text-dim)" },
+      { key: "edr_file", label: "EDR 进程与文件路径/文件名", count: scopedAll.filter((x) => x._dom === "forensics" && (["CLI_PATTERN", "PROCESS_NAME"].includes(x.ft) || (x.ft === "FILE_ARTIFACT" && !["docker_image", "account_name"].includes(x.sub)))).length, color: "var(--high)" },
+      { key: "container_acct", label: "容器镜像与攻击账号名", count: scopedAll.filter((x) => x._dom === "forensics" && ["docker_image", "account_name"].includes(x.sub)).length, color: "var(--ai)" },
+      { key: "recon_fp", label: "Favicon 哈希与端口测绘", count: scopedAll.filter((x) => x._dom === "forensics" && (x.sub === "favicon_mmh3" || x.ft === "PORT_BANNER")).length, color: "var(--med)" },
+    ].filter((x) => x.count > 0);
+    renderBarList("forensicsChart", forRows, "var(--loss-maj)", (r) => goTracker({ sub: "forensics", chip: r.key }));
   }
 
   /* ==================== TRACKER ==================== */
   function renderTrackerKpis() {
     const scopedAll = ALL_FPS.filter(inScope);
-    const scopedCore = scopedAll.filter(isAttackCore);
-    const cleanBlock = scopedAll.filter((x) => isActionable(x) && x.act === "BLOCK_CANDIDATE" && !x.dg).length;
-    const ipCnt = scopedAll.filter((x) => x.ft === "IP_ADDR" || (x.ft === "IP_CIDR" && x.cat === "AI_ATTACK_INFRA")).length;
-    const multiCnt = scopedCore.filter((x) => (x.srcs || []).length >= 2).length;
-    const dgCnt = scopedAll.filter((x) => Boolean(x.dg)).length;
+    const fwCnt = scopedAll.filter((x) => x._dom === "fw_sig").length;
+    const blkCnt = scopedAll.filter((x) => x._dom === "fw_sig" && x.act === "BLOCK_CANDIDATE" && !x.dg).length;
+    const ipCnt = scopedAll.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR")).length;
+    const accCnt = ALL_FPS.filter((x) => x._dom === "access_src").length;
+    const forCnt = scopedAll.filter((x) => x._dom === "forensics").length;
 
     const cards = [
-      { key: "core", label: "核心攻击指纹", val: scopedCore.length, sub: "当前范围攻击特征", cls: "" },
-      { key: "block", label: "建议阻断", val: cleanBlock, sub: "高信噪可直接拦截", cls: "c-crit" },
-      { key: "ip", label: "攻击源 IP", val: ipCnt, sub: "IPv4/IPv6 与网段", cls: "c-cyan" },
-      { key: "multi", label: "多源交叉确认", val: multiCnt, sub: "2 个及以上源命中", cls: "c-low" },
-      { key: "downgraded", label: "已降级风险项", val: dgCnt, sub: "短串/纯端口/可选规则", cls: "c-high" },
+      { key: "fw_sig", label: "框架流量指纹", val: fwCnt, sub: "UA / 路径 / HTTP 头", cls: "" },
+      { key: "waf_block", label: "建议阻断框架特征", val: blkCnt, sub: "高信噪可直接下发 WAF", cls: "c-crit" },
+      { key: "exit_ip", label: "历史 AI 攻击出口 IP", val: ipCnt, sub: "实战披露攻击源 IP", cls: "c-cyan" },
+      { key: "access_src", label: "AI 访问源核验", val: accCnt, sub: "官方网段与阅读器 UA", cls: "c-low" },
+      { key: "forensics", label: "主机与取证辅助", val: forCnt, sub: "EDR / 镜像 / 载荷串", cls: "c-high" },
     ];
     $("trKpiGrid").innerHTML = cards.map((k) => (
       '<div class="kpi-card ' + (state.trackerKpi === k.key ? "active" : "") + '" data-tkpi="' + k.key + '">' +
@@ -2275,37 +2454,13 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     $("trKpiGrid").querySelectorAll(".kpi-card").forEach((c) => {
       c.onclick = () => {
         const key = c.dataset.tkpi;
-        state.trackerKpi = state.trackerKpi === key ? "" : key;
-        if (!state.trackerKpi) {
-          resetAllFilters();
-          syncAllInputs();
-          switchSub("all");
-        } else if (key === "block") {
-          resetAllFilters();
-          state.feedPreset = "waf_block";
-          state.feedHideDowngraded = true;
-          syncAllInputs();
-          switchSub("feeds");
-        } else if (key === "ip") {
-          resetAllFilters();
-          state.feedPreset = "attack_ip";
-          syncAllInputs();
-          switchSub("feeds");
-        } else if (key === "multi") {
-          resetAllFilters();
-          state.riskFlag = "multisource";
-          syncAllInputs();
-          switchSub("all");
-        } else if (key === "downgraded") {
-          resetAllFilters();
-          state.riskFlag = "downgraded";
-          syncAllInputs();
-          switchSub("all");
-        } else {
-          resetAllFilters();
-          syncAllInputs();
-          switchSub("all");
-        }
+        resetAllFilters();
+        state.trackerKpi = key;
+        if (key === "waf_block") { state.fwSigChip = "waf_block"; syncInputs(); switchSub("fw_sig"); }
+        else if (key === "fw_sig") { syncInputs(); switchSub("fw_sig"); }
+        else if (key === "exit_ip") { state.exitIpChip = "ip_only"; syncInputs(); switchSub("exit_ip"); }
+        else if (key === "access_src") { syncInputs(); switchSub("access_src"); }
+        else { syncInputs(); switchSub("forensics"); }
         renderTrackerKpis();
       };
     });
@@ -2321,138 +2476,88 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         el.appendChild(o);
       });
     };
-    addOpts("fCategory", [...new Set(ALL_FPS.map((x) => x.cat))].sort(), CAT_LABEL);
-    addOpts("fFeatureType", [...new Set(ALL_FPS.map((x) => x.ft))].sort(), FTYPE_LABEL);
-    addOpts("fSubType", [...new Set(ALL_FPS.map((x) => x.sub).filter(Boolean))].sort(), SUB_LABEL);
-    addOpts("fLogSource", [...new Set(ALL_FPS.flatMap((x) => x.ls || []))].sort(), LOG_LABEL);
-    addOpts("fSource", [...new Set(ALL_FPS.flatMap((x) => x.srcs || [x.src]))].sort(), null);
-    addOpts("fReporter", [...new Set(ALL_FPS.map((x) => x.rep).filter(Boolean))].sort(), null);
-    const fws = [...new Set(ALL_FPS.flatMap((x) => x.fw || []))].sort();
-    addOpts("fFramework", fws, null);
-    addOpts("feedFw", fws, null);
-    addOpts("sigmaSource", [...new Set(ALL_FPS.filter((x) => x.ft === "SIGMA_REF").map((x) => x.src))].sort(), null);
-    addOpts("candSource", [...new Set(ALL_FPS.filter((x) => x.ft === "REPO_LEAD" || x.it === "CANDIDATE").map((x) => x.src))].sort(), null);
+    const fwSigFws = [...new Set(ALL_FPS.filter((x) => x._dom === "fw_sig").flatMap((x) => x.fw || []))].sort();
+    const exitIpFws = [...new Set(ALL_FPS.filter((x) => x._dom === "exit_ip").flatMap((x) => x.fw || []))].sort();
+    const forFws = [...new Set(ALL_FPS.filter((x) => x._dom === "forensics").flatMap((x) => x.fw || []))].sort();
+    const ipReps = [...new Set(ALL_FPS.filter((x) => x._dom === "exit_ip").map((x) => x.rep).filter(Boolean))].sort();
+    const forSubs = [...new Set(ALL_FPS.filter((x) => x._dom === "forensics").map((x) => x.sub).filter(Boolean))].sort();
+    addOpts("fwSigFw", fwSigFws, null);
+    addOpts("exitIpFw", exitIpFws, null);
+    addOpts("exitIpRep", ipReps, null);
+    addOpts("forFw", forFws, null);
+    addOpts("forSub", forSubs, SUB_LABEL);
+    addOpts("sigmaSource", [...new Set(ALL_FPS.filter((x) => x._dom === "sigma").map((x) => x.src))].sort(), null);
+    addOpts("candSource", [...new Set(ALL_FPS.filter((x) => x._dom === "candidate").map((x) => x.src))].sort(), null);
   }
 
   function syncScopeButtons() {
     document.querySelectorAll("#scopeSwitch .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.scope === state.scope));
   }
 
-  function resetAllFilters() {
-    state.q = "";
-    state.category = "";
-    state.featureType = "";
-    state.subType = "";
-    state.intent = "";
-    state.confidence = "";
-    state.action = "";
-    state.logSource = "";
-    state.source = "";
-    state.reporter = "";
-    state.framework = "";
-    state.riskFlag = "";
-    state.dateFilter = "";
-    state.sortBy = "default";
-    state.page = 1;
-    state.feedQ = "";
-    state.feedFw = "";
-    state.feedPage = 1;
+  function sortList(arr, mode) {
+    if (mode === "reported_desc") arr.sort((a, b) => String(b.rd || "").localeCompare(String(a.rd || "")));
+    else if (mode === "srcs_desc") arr.sort((a, b) => (b.srcs || []).length - (a.srcs || []).length);
+    else if (mode === "len_asc") arr.sort((a, b) => a.pat.length - b.pat.length);
   }
 
-  function syncAllInputs() {
-    $("qInput").value = state.q;
-    $("fCategory").value = state.category;
-    $("fFeatureType").value = state.featureType;
-    $("fSubType").value = state.subType;
-    $("fIntent").value = state.intent;
-    $("fConfidence").value = state.confidence;
-    $("fAction").value = state.action;
-    $("fLogSource").value = state.logSource;
-    $("fSource").value = state.source;
-    $("fReporter").value = state.reporter;
-    $("fFramework").value = state.framework;
-    $("fRiskFlag").value = state.riskFlag;
-    $("fSort").value = state.sortBy;
-    $("feedQ").value = state.feedQ;
-    $("feedFw").value = state.feedFw;
-    $("feedHideDowngraded").checked = state.feedHideDowngraded;
-    document.querySelectorAll("#feedPresetChips .quick-chip").forEach((b) => {
-      b.classList.toggle("active", b.dataset.feed === state.feedPreset);
-    });
-  }
-
-  function matchesFeedPreset(it, preset) {
-    if (preset === "waf_block") {
-      return isActionable(it) && it.act === "BLOCK_CANDIDATE" && (it.ls || []).includes("WAF_ACCESS") && ["USER_AGENT", "API_PATH", "HTTP_HEADER", "PAYLOAD_STRING"].includes(it.ft);
-    }
-    if (preset === "waf_challenge") {
-      return isActionable(it) && it.act === "ALERT" && (it.ls || []).includes("WAF_ACCESS") && ["USER_AGENT", "API_PATH", "HTTP_HEADER", "PAYLOAD_STRING"].includes(it.ft);
-    }
-    if (preset === "attack_ip") {
-      return isActionable(it) && (it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA"));
-    }
-    if (preset === "paths_headers") {
-      return isActionable(it) && ["API_PATH", "HTTP_HEADER", "URL", "PORT_BANNER"].includes(it.ft) && it.cat !== "AI_BOT_AGENT";
-    }
-    if (preset === "edr_core") {
-      return isActionable(it) && (["CLI_PATTERN", "PROCESS_NAME"].includes(it.ft) || (it.ft === "FILE_ARTIFACT" && !["docker_image", "account_name"].includes(it.sub)));
-    }
-    if (preset === "container_acct") {
-      return isActionable(it) && ["docker_image", "account_name"].includes(it.sub);
-    }
-    if (preset === "spoof_cidr") {
-      return it.cat === "AI_BOT_AGENT" && it.ft === "IP_CIDR";
-    }
-    return isActionable(it);
-  }
-
-  function applyFeedFilters() {
-    const q = state.feedQ.trim().toLowerCase();
-    const basePreset = ALL_FPS.filter((it) => inScope(it) && matchesFeedPreset(it, state.feedPreset));
-    const hiddenDg = state.feedHideDowngraded ? basePreset.filter((x) => Boolean(x.dg)).length : 0;
-    const out = basePreset.filter((it) => {
-      if (state.feedHideDowngraded && it.dg) return false;
-      if (state.feedFw && !(it.fw || []).includes(state.feedFw)) return false;
+  /* Sub 1: Framework Traffic Signatures */
+  function applyFwSig() {
+    const q = state.fwSigQ.trim().toLowerCase();
+    const base = ALL_FPS.filter((x) => x._dom === "fw_sig" && inScope(x));
+    const hiddenDg = state.fwSigHideDg ? base.filter((x) => Boolean(x.dg)).length : 0;
+    const out = base.filter((it) => {
+      if (state.dateFilter && !String(it.rd || "").startsWith(state.dateFilter)) return false;
+      if (state.fwSigHideDg && it.dg) return false;
+      if (state.fwSigChip === "waf_block" && it.act !== "BLOCK_CANDIDATE") return false;
+      if (state.fwSigChip === "ua" && it.ft !== "USER_AGENT") return false;
+      if (state.fwSigChip === "path" && it.ft !== "API_PATH") return false;
+      if (state.fwSigChip === "header" && it.ft !== "HTTP_HEADER") return false;
+      if (state.fwSigChip === "infra_vuln" && it.cat !== "LOCAL_INFERENCE_SVC" && it.src !== "seed-curated-baseline") return false;
+      if (state.fwSigFw && !(it.fw || []).includes(state.fwSigFw)) return false;
+      if (state.fwSigAction && it.act !== state.fwSigAction) return false;
+      if (state.fwSigConf && it.conf !== state.fwSigConf) return false;
       if (q && !it._q.includes(q)) return false;
       return true;
     });
-    state.feedFiltered = out;
+    sortList(out, state.fwSigSort);
+    state.fwSigList = out;
     const tp = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
-    if (state.feedPage > tp) state.feedPage = tp;
+    if (state.fwSigPage > tp) state.fwSigPage = tp;
 
-    const highCnt = out.filter((x) => x.conf === "HIGH").length;
-    const multiCnt = out.filter((x) => (x.srcs || []).length >= 2).length;
-    $("feedStatGrid").innerHTML = [
-      ["当前清单特征数", out.length],
-      ["高置信特征", highCnt],
-      ["多源交叉确认", multiCnt],
-      ["已隐藏降级风险项", hiddenDg],
+    $("fwSigStatGrid").innerHTML = [
+      ["当前匹配指纹", out.length],
+      ["建议阻断", out.filter((x) => x.act === "BLOCK_CANDIDATE").length],
+      ["高置信特征", out.filter((x) => x.conf === "HIGH").length],
+      ["已隐藏降级项", hiddenDg],
     ].map(([k, v]) => '<div class="ioc-stat-card"><div class="ioc-stat-k">' + esc(k) + '</div><div class="ioc-stat-v">' + v + '</div></div>').join("");
 
-    $("trackerCountPill").textContent = "清单 " + out.length + " 条";
-    renderFeedTable();
+    $("fwSigDateBar").classList.toggle("hidden", !state.dateFilter);
+    if (state.dateFilter) $("fwSigDateTag").textContent = "上报时段：" + state.dateFilter;
+    $("fwSigResultInfo").textContent = "共 " + out.length + " 条";
+    $("trackerCountPill").textContent = "框架指纹 " + out.length + " 条";
+    renderFwSigTable();
     syncUrl();
   }
 
-  function renderFeedTable() {
-    const total = state.feedFiltered.length;
+  function renderFwSigTable() {
+    const total = state.fwSigList.length;
     const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
-    $("feedResultInfo").textContent = "共 " + total + " 条";
-    $("feedPageMeta").textContent = "第 " + state.feedPage + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
-    $("btnFeedPrev").disabled = state.feedPage <= 1;
-    $("btnFeedNext").disabled = state.feedPage >= tp;
-    const tbody = $("feedTbody");
-    const empty = $("feedEmpty");
-    if (!total) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
-    empty.classList.add("hidden");
-    const slice = state.feedFiltered.slice((state.feedPage - 1) * PAGE_SIZE, state.feedPage * PAGE_SIZE);
+    $("fwSigPageMeta").textContent = "第 " + state.fwSigPage + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
+    $("btnFwSigPrev").disabled = state.fwSigPage <= 1;
+    $("btnFwSigNext").disabled = state.fwSigPage >= tp;
+    const tbody = $("fwSigTbody");
+    $("fwSigEmpty").classList.toggle("hidden", total > 0);
+    if (!total) { tbody.innerHTML = ""; return; }
+    const slice = state.fwSigList.slice((state.fwSigPage - 1) * PAGE_SIZE, state.fwSigPage * PAGE_SIZE);
     tbody.innerHTML = slice.map((it) => {
       const sc = (it.srcs || []).length;
+      const fwTxt = (it.fw || []).length ? it.fw.slice(0, 2).join(", ") : (CAT_LABEL[it.cat] || it.cat);
       return (
         '<tr class="clickable" data-id="' + esc(it.id) + '">' +
-          '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(it.id) + '</div></td>' +
+          '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub mono">' + esc(fwTxt) + '</div></td>' +
           '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div>' + riskTagsHtml(it) + '</div></td>' +
           '<td><span class="badge b-muted">' + esc(subTypeText(it)) + '</span> <span style="font-size:11.5px;color:var(--text-dim);">' + esc(MODE_LABEL[it.mm] || it.mm) + '</span></td>' +
+          '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
           '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
           '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
           '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(it.rd || "-") + '</td>' +
@@ -2463,86 +2568,181 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     bindRowClicks(tbody);
   }
 
-  function applyAllFilters() {
-    const q = state.q.trim().toLowerCase();
-    const out = ALL_FPS.filter((it) => {
-      if (!inScope(it)) return false;
+  /* Sub 2: Historical AI Attack Exit IPs & Infra */
+  function applyExitIp() {
+    const q = state.exitIpQ.trim().toLowerCase();
+    const base = ALL_FPS.filter((x) => x._dom === "exit_ip" && inScope(x));
+    const out = base.filter((it) => {
       if (state.dateFilter && !String(it.rd || "").startsWith(state.dateFilter)) return false;
-      if (state.category && it.cat !== state.category) return false;
-      if (state.featureType && it.ft !== state.featureType) return false;
-      if (state.subType && it.sub !== state.subType) return false;
-      if (state.intent && it.it !== state.intent) return false;
-      if (state.confidence && it.conf !== state.confidence) return false;
-      if (state.action && it.act !== state.action) return false;
-      if (state.logSource && !(it.ls || []).includes(state.logSource)) return false;
-      if (state.source && !(it.srcs || [it.src]).includes(state.source)) return false;
-      if (state.reporter && it.rep !== state.reporter) return false;
-      if (state.framework && !(it.fw || []).includes(state.framework)) return false;
-      if (state.riskFlag === "downgraded" && !it.dg) return false;
-      if (state.riskFlag === "clean" && it.dg) return false;
-      if (state.riskFlag === "multisource" && (it.srcs || []).length < 2) return false;
-      if (state.riskFlag === "boundary" && !it.bd) return false;
+      if (state.exitIpChip === "ip_only" && it.ft !== "IP_ADDR" && it.ft !== "IP_CIDR") return false;
+      if (state.exitIpChip === "ip_high" && !((it.ft === "IP_ADDR" || it.ft === "IP_CIDR") && it.act === "BLOCK_CANDIDATE")) return false;
+      if (state.exitIpChip === "domain" && it.ft !== "DOMAIN_SNI") return false;
+      if (state.exitIpChip === "url" && it.ft !== "URL") return false;
+      if (state.exitIpChip === "dom_url" && it.ft !== "DOMAIN_SNI" && it.ft !== "URL") return false;
+      if (state.exitIpFw && !(it.fw || []).includes(state.exitIpFw)) return false;
+      if (state.exitIpRep && it.rep !== state.exitIpRep) return false;
+      if (state.exitIpConf && it.conf !== state.exitIpConf) return false;
       if (q && !it._q.includes(q)) return false;
       return true;
     });
-
-    if (state.sortBy === "reported_desc") out.sort((a, b) => String(b.rd || "").localeCompare(String(a.rd || "")));
-    else if (state.sortBy === "srcs_desc") out.sort((a, b) => (b.srcs || []).length - (a.srcs || []).length);
-    else if (state.sortBy === "len_asc") out.sort((a, b) => a.pat.length - b.pat.length);
-    else if (state.sortBy === "verified_desc") out.sort((a, b) => String(b.lv || "").localeCompare(String(a.lv || "")));
-
-    state.filtered = out;
+    sortList(out, state.exitIpSort);
+    state.exitIpList = out;
     const tp = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
-    if (state.page > tp) state.page = tp;
-    $("dateFilterBar").classList.toggle("hidden", !state.dateFilter);
-    if (state.dateFilter) $("dateFilterTag").textContent = "上报时段：" + state.dateFilter;
-    $("trackerCountPill").textContent = "共 " + out.length + " / " + ALL_FPS.length + " 条";
-    renderAllTable();
+    if (state.exitIpPage > tp) state.exitIpPage = tp;
+
+    $("exitIpStatGrid").innerHTML = [
+      ["历史攻击出口 IP", base.filter((x) => x.ft === "IP_ADDR" || x.ft === "IP_CIDR").length],
+      ["高置信阻断 IP", base.filter((x) => (x.ft === "IP_ADDR" || x.ft === "IP_CIDR") && x.act === "BLOCK_CANDIDATE").length],
+      ["关联攻击域名", base.filter((x) => x.ft === "DOMAIN_SNI").length],
+      ["恶意载荷 URL", base.filter((x) => x.ft === "URL").length],
+    ].map(([k, v]) => '<div class="ioc-stat-card"><div class="ioc-stat-k">' + esc(k) + '</div><div class="ioc-stat-v">' + v + '</div></div>').join("");
+
+    $("exitIpDateBar").classList.toggle("hidden", !state.dateFilter);
+    if (state.dateFilter) $("exitIpDateTag").textContent = "上报时段：" + state.dateFilter;
+    $("exitIpResultInfo").textContent = "共 " + out.length + " 条";
+    $("trackerCountPill").textContent = "出口 IP / 设施 " + out.length + " 条";
+    renderExitIpTable();
     syncUrl();
   }
 
-  function renderAllTable() {
-    const total = state.filtered.length;
+  function renderExitIpTable() {
+    const total = state.exitIpList.length;
     const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
-    $("pageMeta").textContent = "第 " + state.page + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
-    $("btnPrevPage").disabled = state.page <= 1;
-    $("btnNextPage").disabled = state.page >= tp;
-    const tbody = $("fpTbody");
-    const empty = $("fpEmpty");
-    if (!total) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
-    empty.classList.add("hidden");
-    const slice = state.filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+    $("exitIpPageMeta").textContent = "第 " + state.exitIpPage + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
+    $("btnExitIpPrev").disabled = state.exitIpPage <= 1;
+    $("btnExitIpNext").disabled = state.exitIpPage >= tp;
+    const tbody = $("exitIpTbody");
+    $("exitIpEmpty").classList.toggle("hidden", total > 0);
+    if (!total) { tbody.innerHTML = ""; return; }
+    const slice = state.exitIpList.slice((state.exitIpPage - 1) * PAGE_SIZE, state.exitIpPage * PAGE_SIZE);
     tbody.innerHTML = slice.map((it) => {
-      const sc = (it.srcs || []).length;
+      const fwTxt = (it.fw || []).length ? it.fw.slice(0, 2).join(", ") : "-";
       return (
         '<tr class="clickable" data-id="' + esc(it.id) + '">' +
-          '<td class="mono" style="white-space:nowrap;color:var(--text-muted);font-size:11.5px;">' + esc(it.id) + '</td>' +
-          '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(CAT_LABEL[it.cat] || it.cat) + '</div></td>' +
-          '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div>' + riskTagsHtml(it) + '</div></td>' +
-          '<td><span class="badge b-muted">' + esc(subTypeText(it)) + '</span> <span style="font-size:11.5px;color:var(--text-dim);">' + esc(MODE_LABEL[it.mm] || it.mm) + '</span></td>' +
+          '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono" style="font-weight:600;">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div>' + riskTagsHtml(it) + '</div></td>' +
+          '<td><span class="badge b-accent mono">' + esc(fwTxt) + '</span> <span class="badge b-muted">' + esc(subTypeText(it)) + '</span></td>' +
+          '<td style="max-width:300px;"><div style="font-size:12px;font-weight:600;">' + esc(it.rep || it.src) + '</div><div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">' + esc((it.desc || "").slice(0, 90)) + '</div></td>' +
           '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
           '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
           '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
           '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(it.rd || "-") + '</td>' +
-          '<td class="mono" style="color:var(--text-muted);font-size:11.5px;white-space:nowrap;">' + esc(sc > 1 ? it.src + " +" + (sc - 1) : it.src) + '</td>' +
         '</tr>'
       );
     }).join("");
     bindRowClicks(tbody);
   }
 
+  /* Sub 3: AI Access Sources */
+  function applyAccessSrc() {
+    const q = state.accessQ.trim().toLowerCase();
+    const base = ALL_FPS.filter((x) => x._dom === "access_src");
+    const out = base.filter((it) => {
+      if (state.accessChip === "openai" && it.src !== "openai-bot-ips") return false;
+      if (state.accessChip === "anthropic" && it.src !== "anthropic-bot-ips") return false;
+      if (state.accessChip === "perplexity" && it.src !== "perplexity-bot-ips") return false;
+      if (state.accessChip === "ua_verify" && it.ft !== "USER_AGENT") return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
+    });
+    state.accessList = out;
+    const tp = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
+    if (state.accessPage > tp) state.accessPage = tp;
+
+    $("accessSrcStatGrid").innerHTML = [
+      ["OpenAI 官方网段", base.filter((x) => x.src === "openai-bot-ips").length],
+      ["Anthropic 官方网段", base.filter((x) => x.src === "anthropic-bot-ips").length],
+      ["Perplexity 官方网段", base.filter((x) => x.src === "perplexity-bot-ips").length],
+      ["爬虫与阅读器 UA", base.filter((x) => x.ft === "USER_AGENT").length],
+    ].map(([k, v]) => '<div class="ioc-stat-card"><div class="ioc-stat-k">' + esc(k) + '</div><div class="ioc-stat-v">' + v + '</div></div>').join("");
+
+    $("accessSrcResultInfo").textContent = "共 " + out.length + " 条";
+    $("trackerCountPill").textContent = "访问源核验 " + out.length + " 条";
+    renderAccessSrcTable();
+    syncUrl();
+  }
+
+  function renderAccessSrcTable() {
+    const total = state.accessList.length;
+    const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    $("accessSrcPageMeta").textContent = "第 " + state.accessPage + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
+    $("btnAccessPrev").disabled = state.accessPage <= 1;
+    $("btnAccessNext").disabled = state.accessPage >= tp;
+    const tbody = $("accessSrcTbody");
+    $("accessSrcEmpty").classList.toggle("hidden", total > 0);
+    if (!total) { tbody.innerHTML = ""; return; }
+    const slice = state.accessList.slice((state.accessPage - 1) * PAGE_SIZE, state.accessPage * PAGE_SIZE);
+    tbody.innerHTML = slice.map((it) => (
+      '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+        '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono" style="font-weight:600;">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div></div></td>' +
+        '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub mono">' + esc(it.src) + '</div></td>' +
+        '<td><span class="badge b-cyan">' + esc(FTYPE_LABEL[it.ft] || it.ft) + '</span></td>' +
+        '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
+        '<td style="max-width:320px;font-size:12px;color:var(--text-muted);">' + esc(it.guard || it.desc || "-") + '</td>' +
+        '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc((it.lv || "").slice(0, 10)) + '</td>' +
+      '</tr>'
+    )).join("");
+    bindRowClicks(tbody);
+  }
+
+  /* Sub 4: Host & Forensics Auxiliary */
+  function applyForensics() {
+    const q = state.forQ.trim().toLowerCase();
+    const base = ALL_FPS.filter((x) => x._dom === "forensics" && inScope(x));
+    const out = base.filter((it) => {
+      if (state.forChip === "edr_file" && !(["CLI_PATTERN", "PROCESS_NAME"].includes(it.ft) || (it.ft === "FILE_ARTIFACT" && !["docker_image", "account_name"].includes(it.sub)))) return false;
+      if (state.forChip === "container_acct" && !["docker_image", "account_name"].includes(it.sub)) return false;
+      if (state.forChip === "payload_str" && !(it.ft === "PAYLOAD_STRING" && it.sub !== "favicon_mmh3")) return false;
+      if (state.forChip === "recon_fp" && it.sub !== "favicon_mmh3" && it.ft !== "PORT_BANNER") return false;
+      if (state.forFw && !(it.fw || []).includes(state.forFw)) return false;
+      if (state.forSub && it.sub !== state.forSub) return false;
+      if (state.forRisk === "downgraded" && !it.dg) return false;
+      if (state.forRisk === "clean" && it.dg) return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
+    });
+    state.forList = out;
+    const tp = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
+    if (state.forPage > tp) state.forPage = tp;
+    $("forensicsResultInfo").textContent = "共 " + out.length + " 条";
+    $("trackerCountPill").textContent = "取证辅助 " + out.length + " 条";
+    renderForTable();
+    syncUrl();
+  }
+
+  function renderForTable() {
+    const total = state.forList.length;
+    const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    $("forPageMeta").textContent = "第 " + state.forPage + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
+    $("btnForPrev").disabled = state.forPage <= 1;
+    $("btnForNext").disabled = state.forPage >= tp;
+    const tbody = $("forTbody");
+    $("forEmpty").classList.toggle("hidden", total > 0);
+    if (!total) { tbody.innerHTML = ""; return; }
+    const slice = state.forList.slice((state.forPage - 1) * PAGE_SIZE, state.forPage * PAGE_SIZE);
+    tbody.innerHTML = slice.map((it) => (
+      '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+        '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub mono">' + esc((it.fw || []).slice(0, 2).join(", ") || CAT_LABEL[it.cat] || it.cat) + '</div></td>' +
+        '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div>' + riskTagsHtml(it) + '</div></td>' +
+        '<td><span class="badge b-muted">' + esc(subTypeText(it)) + '</span></td>' +
+        '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
+        '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
+        '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
+        '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(it.rd || "-") + '</td>' +
+      '</tr>'
+    )).join("");
+    bindRowClicks(tbody);
+  }
+
   function bindRowClicks(tbody) {
     tbody.querySelectorAll("button.copy-btn").forEach((b) => {
-      b.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        copyText(b.dataset.copy, b);
-      });
+      b.addEventListener("click", (ev) => { ev.stopPropagation(); copyText(b.dataset.copy, b); });
     });
     tbody.querySelectorAll("tr.clickable").forEach((tr) => {
       tr.addEventListener("click", () => openDrawer(tr.dataset.id));
     });
   }
 
+  /* ==================== DRAWER ==================== */
   function buildSingleQuery(it) {
     const p = String(it.pat || "");
     const pSpl = escapeQuoted(p);
@@ -2608,7 +2808,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     if (it.sub) metaPairs.push(["上游子类型", SUB_LABEL[it.sub] || it.sub]);
     if (it.wt) metaPairs.push(["WAF 分组等级", it.wt]);
     if (it.ua) metaPairs.push(["上游建议动作", it.ua]);
-    if (it.rep) metaPairs.push(["上报机构", it.rep]);
+    if (it.rep) metaPairs.push(["披露机构", it.rep]);
     if (it.rd) metaPairs.push(["上报日期", it.rd]);
     if (it.rb) metaPairs.push(["复核截止", it.rb]);
     if (it.bd) metaPairs.push(["词边界约束", "建议启用词边界"]);
@@ -2675,10 +2875,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     $("drawerCopyPat").addEventListener("click", (e) => copyText(it.pat, e.currentTarget));
     body.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.copy, b)));
     body.querySelectorAll("[data-jump-fw]").forEach((b) => {
-      b.addEventListener("click", () => {
-        closeDrawer();
-        goTracker({ sub: "all", framework: b.dataset.jumpFw });
-      });
+      b.addEventListener("click", () => { closeDrawer(); goTracker({ sub: "fw_sig", fw: b.dataset.jumpFw }); });
     });
     $("drawerBackdrop").classList.add("open");
     document.body.classList.add("drawer-open");
@@ -2689,45 +2886,49 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     document.body.classList.remove("drawer-open");
   }
 
+  /* Sub 5: Frameworks */
   function renderFrameworks() {
     const q = ($("fwSearch").value || "").trim().toLowerCase();
     const map = new Map();
     ALL_FPS.forEach((it) => {
-      if (!isAttackCore(it) || !inScope(it)) return;
+      if (!isNetworkCore(it) || !inScope(it)) return;
       (it.fw || []).forEach((key) => {
-        if (!map.has(key)) map.set(key, { name: key, total: 0, blk: 0, multi: 0, ua: 0, ip: 0, path: 0, last: "" });
+        if (!map.has(key)) map.set(key, { name: key, total: 0, blk: 0, fwSig: 0, ua: 0, ip: 0, path: 0, dom: 0, last: "" });
         const st = map.get(key);
         st.total++;
+        if (it._dom === "fw_sig") st.fwSig++;
         if (it.act === "BLOCK_CANDIDATE" && !it.dg) st.blk++;
-        if ((it.srcs || []).length >= 2) st.multi++;
         if (it.ft === "USER_AGENT") st.ua++;
         else if (it.ft === "IP_ADDR" || it.ft === "IP_CIDR") st.ip++;
         else if (it.ft === "API_PATH" || it.ft === "HTTP_HEADER") st.path++;
+        else if (it.ft === "DOMAIN_SNI" || it.ft === "URL") st.dom++;
         if (it.rd && it.rd > st.last) st.last = it.rd;
       });
     });
-    const list = [...map.values()]
-      .filter((x) => !q || x.name.includes(q))
-      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+    const list = [...map.values()].filter((x) => !q || x.name.includes(q)).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
     $("fwResultInfo").textContent = list.length + " 个框架";
     $("fwGrid").innerHTML = list.map((f) => (
-      '<div class="fw-card" data-fw="' + esc(f.name) + '">' +
+      '<div class="fw-card" data-fw="' + esc(f.name) + '" data-fwsig="' + f.fwSig + '">' +
         '<div class="fw-head"><span class="fw-title mono">' + esc(f.name) + '</span><span class="fw-count">' + f.total + '</span></div>' +
         '<div class="tag-list">' +
-          (f.blk ? '<span class="badge b-crit">可阻断 ' + f.blk + '</span>' : '') +
-          (f.multi ? '<span class="badge b-low">多源 ' + f.multi + '</span>' : '') +
+          (f.blk ? '<span class="badge b-crit">阻断 ' + f.blk + '</span>' : '') +
           (f.ua ? '<span class="badge b-accent">UA ' + f.ua + '</span>' : '') +
-          (f.ip ? '<span class="badge b-cyan">IP ' + f.ip + '</span>' : '') +
+          (f.ip ? '<span class="badge b-cyan">出口 IP ' + f.ip + '</span>' : '') +
           (f.path ? '<span class="badge b-high">路径/头 ' + f.path + '</span>' : '') +
+          (f.dom ? '<span class="badge b-ai">域名/URL ' + f.dom + '</span>' : '') +
         '</div>' +
         '<div class="fw-meta">最新上报 ' + esc(f.last || "-") + '</div>' +
       '</div>'
     )).join("") || '<div class="empty-state">无匹配框架。</div>';
     $("fwGrid").querySelectorAll(".fw-card").forEach((card) => {
-      card.onclick = () => goTracker({ sub: "all", framework: card.dataset.fw });
+      card.onclick = () => {
+        const hasFwTraffic = Number(card.dataset.fwsig) > 0;
+        goTracker({ sub: hasFwTraffic ? "fw_sig" : "exit_ip", chip: "all", fw: card.dataset.fw });
+      };
     });
   }
 
+  /* Sub 6: Recipes & Sigma */
   function renderRecipesAndSigma() {
     $("recipesList").innerHTML = RECIPES.map((r) => (
       '<div class="recipe-card">' +
@@ -2760,7 +2961,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const q = ($("sigmaQ").value || "").trim().toLowerCase();
     const src = $("sigmaSource").value;
     const rows = ALL_FPS.filter((it) => {
-      if (it.ft !== "SIGMA_REF") return false;
+      if (it._dom !== "sigma") return false;
       if (src && it.src !== src) return false;
       if (q && !it._q.includes(q)) return false;
       return true;
@@ -2785,34 +2986,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     bindRowClicks($("sigmaIdxTbody"));
   }
 
-  function renderCandidates() {
-    const q = ($("candQ").value || "").trim().toLowerCase();
-    const src = $("candSource").value;
-    const rows = ALL_FPS.filter((it) => {
-      if (it.ft !== "REPO_LEAD" && it.it !== "CANDIDATE") return false;
-      if (src && it.src !== src) return false;
-      if (q && !it._q.includes(q)) return false;
-      return true;
-    }).sort((a, b) => Number((b.ex && b.ex.stars) || 0) - Number((a.ex && a.ex.stars) || 0));
-    $("candResultInfo").textContent = rows.length + " 条线索";
-    $("candTbody").innerHTML = rows.map((it) => {
-      const ex = it.ex || {};
-      const u = safeUrl(it.url);
-      return (
-        '<tr class="clickable" data-id="' + esc(it.id) + '">' +
-          '<td class="mono" style="font-weight:600;white-space:nowrap;">' + esc(it.name) + '</td>' +
-          '<td style="max-width:360px;font-size:12.5px;color:var(--text-muted);">' + esc(String(it.desc || "").replace(/^\[GitHub Stars=\d+\]\s*/, "")) + '</td>' +
-          '<td class="mono">' + esc(ex.stars != null ? ex.stars : "-") + '</td>' +
-          '<td><span class="badge b-muted">' + esc(ex.language || "-") + '</span></td>' +
-          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(String(ex.pushed_at || "").slice(0, 10) || "-") + '</td>' +
-          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(it.src) + '</td>' +
-          '<td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">打开</a>' : '-') + '</td>' +
-        '</tr>'
-      );
-    }).join("") || '<tr><td colspan="7" class="empty-state">无匹配候选线索。</td></tr>';
-    bindRowClicks($("candTbody"));
-  }
-
+  /* Sub 7: Sources, Changes & Candidates */
   function renderSourcesAndChanges() {
     const health = Array.isArray(MANIFEST.source_health) ? MANIFEST.source_health : [];
     const okCnt = health.filter((h) => h.status === "OK").length;
@@ -2861,11 +3035,37 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     )).join("") || '<tr><td colspan="6" class="empty-state">暂无变更记录。</td></tr>';
   }
 
-  /* ==================== DATA API MODAL (aligned with incident-tracker & vuln-tracker) ==================== */
+  function renderCandidates() {
+    const q = ($("candQ").value || "").trim().toLowerCase();
+    const src = $("candSource").value;
+    const rows = ALL_FPS.filter((it) => {
+      if (it._dom !== "candidate") return false;
+      if (src && it.src !== src) return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
+    }).sort((a, b) => Number((b.ex && b.ex.stars) || 0) - Number((a.ex && a.ex.stars) || 0));
+    $("candResultInfo").textContent = rows.length + " 条线索";
+    $("candTbody").innerHTML = rows.map((it) => {
+      const ex = it.ex || {};
+      const u = safeUrl(it.url);
+      return (
+        '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+          '<td class="mono" style="font-weight:600;white-space:nowrap;">' + esc(it.name) + '</td>' +
+          '<td style="max-width:360px;font-size:12.5px;color:var(--text-muted);">' + esc(String(it.desc || "").replace(/^\[GitHub Stars=\d+\]\s*/, "")) + '</td>' +
+          '<td class="mono">' + esc(ex.stars != null ? ex.stars : "-") + '</td>' +
+          '<td><span class="badge b-muted">' + esc(ex.language || "-") + '</span></td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(String(ex.pushed_at || "").slice(0, 10) || "-") + '</td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(it.src) + '</td>' +
+          '<td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">打开</a>' : '-') + '</td>' +
+        '</tr>'
+      );
+    }).join("") || '<tr><td colspan="7" class="empty-state">无匹配候选线索。</td></tr>';
+    bindRowClicks($("candTbody"));
+  }
+
+  /* ==================== DATA API MODAL ==================== */
   function resolveApiBaseUrl() {
-    if (window.location && /^https?:$/i.test(window.location.protocol)) {
-      return window.location.origin;
-    }
+    if (window.location && /^https?:$/i.test(window.location.protocol)) return window.location.origin;
     return DEFAULT_PUBLIC_ORIGIN;
   }
 
@@ -2903,9 +3103,9 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
             fields: ["fp_id", "entity_name", "match_mode", "pattern", "intent_tier", "soc_action"],
           },
           {
-            title: "攻击源 IP 与基础设施网段",
+            title: "历史 AI 攻击出口 IP 与网段",
             file: "attack_iocs_ip." + fmt,
-            desc: "已观测的 AI 攻击框架来源 IPv4/IPv6 与 CIDR 网段，适合防火墙、边界网关与 SIEM 黑名单自动拉取封堵。",
+            desc: "实战报告中明确使用 AI 攻击工具的来源 IPv4/IPv6 与 CIDR 网段，适合防火墙、边界网关与 SIEM 黑名单自动拉取封堵。",
             fields: ["fp_id", "feature_type", "pattern", "confidence", "soc_action", "reported", "sources"],
           },
         ],
@@ -2944,7 +3144,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
             fields: ["fp_id", "entity_name", "pattern", "mitre_attack", "source_url"],
           },
           {
-            title: "SOC 日志排查模板（SPL / KQL / Graylog）",
+            title: "SOC 日志排查模板",
             file: "log_check_recipes.json",
             desc: "人工策展的 4 套典型场景排查模板，内置 Splunk SPL、Elastic KQL 与 Graylog Lucene 查询语句及字段说明。",
             fields: ["recipe_id", "log_source", "spl_template", "kql_template", "graylog_template"],
@@ -2955,13 +3155,13 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         label: "核验基线、隔离线索与全量元数据",
         cards: [
           {
-            title: "官方爬虫出口网段（伪造 UA 核验）",
+            title: "官方爬虫出口网段",
             file: "waf_bot_ip_ranges." + fmt,
             desc: "OpenAI、Anthropic、Perplexity 官方公布的爬虫出口 CIDR，仅用于与宣称官方爬虫的 UA 交叉比对识别伪造流量。",
             fields: ["fp_id", "entity_name", "pattern", "match_mode", "last_verified"],
           },
           {
-            title: "隔离候选线索（不进检测规则）",
+            title: "隔离候选线索",
             file: "candidate_leads." + fmt,
             desc: "GitHub 进攻性 LLM/MCP 工具雷达线索，严格与检测规则隔离，仅用于安全分析师日常研判与新框架发现。",
             fields: ["fp_id", "entity_name", "pattern", "description", "source_url"],
@@ -2988,7 +3188,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
         const fullUrl = base + "/feeds/" + c.file;
         const openHref = "./feeds/" + c.file;
         const recBadge = meta ? (meta.records + " 条 · " + formatBytes(meta.bytes)) : "静态文件";
-        const shaBadge = meta && meta.sha256 ? meta.sha256.slice(0, 12) : "";
+        const shaBadge = meta && meta.sha256 ? String(meta.sha256).slice(0, 12) : "";
         return (
           '<article class="api-card">' +
             '<div class="api-card-head">' +
@@ -3032,9 +3232,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       );
     }).join("");
 
-    const pollCmd =
-      'curl -fsSL "' + base + '/feeds/manifest.json" | jq -r \'.files[] | "\\(.sha256)  \\(.file)"\'';
-
+    const pollCmd = 'curl -fsSL "' + base + '/feeds/manifest.json" | jq -r \'.files[] | "\\(.sha256)  \\(.file)"\'';
     const body = $("apiModalBody");
     body.innerHTML =
       noteHtml +
@@ -3097,46 +3295,63 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     downloadBlob(JSON.stringify({ exported_at: new Date().toISOString(), count: items.length, items }, null, 2) + "\n", "application/json;charset=utf-8", filename);
   }
 
-  function copyBatch(mode) {
-    const vals = [...new Set(state.feedFiltered.map((x) => x.pat).filter(Boolean))];
+  function getDomainList(dom) {
+    if (dom === "fw_sig") return state.fwSigList;
+    if (dom === "exit_ip") return state.exitIpList;
+    if (dom === "access_src") return state.accessList;
+    return state.forList;
+  }
+
+  function handleBatchCopy(spec) {
+    const [dom, mode] = spec.split(":");
+    let items = getDomainList(dom);
+    let skippedNote = "";
+    if (mode !== "raw" && mode !== "regex") {
+      if (dom === "access_src" && state.accessChip === "all") {
+        items = items.filter((x) => x.ft === "IP_CIDR");
+        skippedNote = "（仅含官方网段，已跳过 UA）";
+      } else if (dom === "exit_ip" && state.exitIpChip === "all") {
+        items = items.filter((x) => x.ft === "IP_ADDR" || x.ft === "IP_CIDR");
+        skippedNote = "（仅含 IP 与网段）";
+      }
+    }
+    const vals = [...new Set(items.map((x) => x.pat).filter(Boolean))];
     if (!vals.length) { showToast("当前列表为空"); return; }
-    if (mode === "raw") {
-      copyText(vals.join("\n"), null, "已复制 " + vals.length + " 条特征值");
-    } else if (mode === "regex") {
-      copyText("(?:" + vals.map(escapeRegex).join("|") + ")", null, "已复制合并正则表达式");
-    } else if (mode === "spl") {
-      const f = state.feedPreset === "attack_ip" || state.feedPreset === "spoof_cidr" ? "src_ip"
-        : state.feedPreset === "waf_block" || state.feedPreset === "waf_challenge" ? "user_agent"
-        : state.feedPreset === "paths_headers" ? "uri"
-        : state.feedPreset === "container_acct" ? "image" : "CommandLine";
-      copyText(f + " IN (" + vals.slice(0, 200).map((v) => '"' + escapeQuoted(v) + '"').join(", ") + ")", null, "已复制 SPL 查询");
+    if (mode === "raw") { copyText(vals.join("\n"), null, "已复制 " + vals.length + " 条特征值"); return; }
+    if (mode === "regex") { copyText("(?:" + vals.map(escapeRegex).join("|") + ")", null, "已复制合并正则表达式"); return; }
+
+    let splF = "user_agent", kqlF = "user_agent.original", glF = "http_user_agent", exactIp = false;
+    if (dom === "exit_ip") {
+      if (state.exitIpChip === "domain") { splF = "query"; kqlF = "dns.question.name"; glF = "dns_query"; }
+      else if (state.exitIpChip === "url") { splF = "uri"; kqlF = "url.original"; glF = "http_request_uri"; }
+      else { splF = "src_ip"; kqlF = "source.ip"; glF = "src_ip"; exactIp = true; }
+    } else if (dom === "access_src") {
+      if (state.accessChip === "ua_verify") { splF = "user_agent"; kqlF = "user_agent.original"; glF = "http_user_agent"; }
+      else { splF = "src_ip"; kqlF = "source.ip"; glF = "src_ip"; exactIp = true; }
+    } else if (dom === "fw_sig") {
+      if (state.fwSigChip === "path" || state.fwSigChip === "infra_vuln") { splF = "uri"; kqlF = "url.original"; glF = "http_request_uri"; }
+      else if (state.fwSigChip === "header") { splF = "http_headers"; kqlF = "http.request.headers"; glF = "http_headers"; }
+    } else if (dom === "forensics") {
+      if (state.forChip === "container_acct") { splF = "image"; kqlF = "container.image.name"; glF = "container_image"; }
+      else { splF = "CommandLine"; kqlF = "process.command_line"; glF = "command_line"; }
+    }
+
+    if (mode === "spl") {
+      copyText(splF + " IN (" + vals.slice(0, 200).map((v) => '"' + escapeQuoted(v) + '"').join(", ") + ")", null, "已复制 SPL 查询" + skippedNote);
     } else if (mode === "kql") {
-      const f = state.feedPreset === "attack_ip" || state.feedPreset === "spoof_cidr" ? "source.ip"
-        : state.feedPreset === "waf_block" || state.feedPreset === "waf_challenge" ? "user_agent.original"
-        : state.feedPreset === "paths_headers" ? "url.original"
-        : state.feedPreset === "container_acct" ? "container.image.name" : "process.command_line";
-      copyText(f + " : (" + vals.slice(0, 100).map((v) => '"' + escapeQuoted(v) + '"').join(" OR ") + ")", null, "已复制 KQL 查询");
+      copyText(kqlF + " : (" + vals.slice(0, 100).map((v) => '"' + escapeQuoted(v) + '"').join(" OR ") + ")", null, "已复制 KQL 查询" + skippedNote);
     } else if (mode === "graylog") {
-      const isIp = state.feedPreset === "attack_ip" || state.feedPreset === "spoof_cidr";
-      const f = isIp ? "src_ip"
-        : state.feedPreset === "waf_block" || state.feedPreset === "waf_challenge" ? "http_user_agent"
-        : state.feedPreset === "paths_headers" ? "http_request_uri"
-        : state.feedPreset === "container_acct" ? "container_image" : "command_line";
-      const terms = vals.slice(0, 100).map((v) => isIp ? '"' + escapeQuoted(v) + '"' : "*" + escapeLucene(v) + "*");
-      copyText(f + ":(" + terms.join(" OR ") + ")", null, "已复制 Graylog 查询");
+      const terms = vals.slice(0, 100).map((v) => exactIp ? '"' + escapeQuoted(v) + '"' : "*" + escapeLucene(v) + "*");
+      copyText(glF + ":(" + terms.join(" OR ") + ")", null, "已复制 Graylog 查询" + skippedNote);
     }
   }
 
   /* ==================== EVENTS ==================== */
   function bindEvents() {
-    document.querySelectorAll("#mainTabSwitch .page-link").forEach((b) => {
-      b.addEventListener("click", () => switchMain(b.dataset.main));
-    });
+    document.querySelectorAll("#mainTabSwitch .page-link").forEach((b) => b.addEventListener("click", () => switchMain(b.dataset.main)));
     document.querySelectorAll("#scopeSwitch .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.scope = b.dataset.scope;
-        state.page = 1;
-        state.feedPage = 1;
         syncScopeButtons();
         if (state.main === "overview") renderOverview();
         else { renderTrackerKpis(); switchSub(state.sub); }
@@ -3144,29 +3359,36 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       });
     });
 
-    // Overview switches & quick links
     document.querySelectorAll("#matrixMetricSwitch .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.matrixMetric = b.dataset.metric;
         document.querySelectorAll("#matrixMetricSwitch .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.metric === state.matrixMetric));
-        renderHeroMatrix(ALL_FPS.filter(inScope).filter(isAttackCore));
+        renderHeroMatrix(ALL_FPS.filter(inScope).filter(isNetworkCore));
       });
     });
     document.querySelectorAll("#trendGranSwitch .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.trendGran = b.dataset.gran;
         document.querySelectorAll("#trendGranSwitch .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.gran === state.trendGran));
-        renderTrendChart(ALL_FPS.filter(inScope));
+        renderTrendChart(ALL_FPS.filter(inScope).filter(isNetworkCore));
       });
     });
-    $("heroBanner").onclick = () => goTracker({ sub: "all", action: "BLOCK_CANDIDATE", riskFlag: "clean" });
+    document.querySelectorAll("#spotTabSwitch .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.spotTab = b.dataset.spot;
+        document.querySelectorAll("#spotTabSwitch .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.spot === state.spotTab));
+        renderSpotlight(ALL_FPS.filter(inScope).filter(isNetworkCore));
+      });
+    });
+
+    $("heroBanner").onclick = () => goTracker({ sub: "fw_sig", chip: "waf_block" });
     $("lnkSources").onclick = (e) => { e.preventDefault(); goTracker({ sub: "sources" }); };
-    $("lnkFeeds").onclick = (e) => { e.preventDefault(); goTracker({ sub: "feeds", feedPreset: "waf_block" }); };
-    $("lnkAll").onclick = (e) => { e.preventDefault(); goTracker({ sub: "all" }); };
-    $("lnkBlock").onclick = (e) => { e.preventDefault(); goTracker({ sub: "all", action: "BLOCK_CANDIDATE", riskFlag: "clean" }); };
-    $("lnkFrameworks").onclick = (e) => { e.preventDefault(); goTracker({ sub: "frameworks" }); };
-    $("lnkRecipes").onclick = (e) => { e.preventDefault(); goTracker({ sub: "recipes" }); };
-    $("lnkAllBottom").onclick = (e) => { e.preventDefault(); goTracker({ sub: "all" }); };
+    $("lnkExitIps").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "ip_only" }); };
+    $("lnkFwTraffic").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", chip: "all" }); };
+    $("lnkAccessSrc").onclick = (e) => { e.preventDefault(); goTracker({ sub: "access_src", chip: "all" }); };
+    $("lnkBlock").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", chip: "waf_block" }); };
+    $("lnkForensics").onclick = (e) => { e.preventDefault(); goTracker({ sub: "forensics", chip: "edr_file" }); };
+    $("lnkAllBottom").onclick = (e) => { e.preventDefault(); goTracker({ sub: state.spotTab === "ip" ? "exit_ip" : "fw_sig" }); };
 
     // API Modal
     $("btnApiFeeds").addEventListener("click", openApiModal);
@@ -3180,77 +3402,78 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       });
     });
 
-    // Tracker sub-tabs & controls
-    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchSub(b.dataset.sub)));
+    // Tracker nav
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => { state.trackerKpi = ""; renderTrackerKpis(); switchSub(b.dataset.sub); }));
     $("btnCopyShareUrl").addEventListener("click", () => copyText(window.location.href, null, "已复制当前视图链接"));
     $("btnResetFilters").addEventListener("click", () => {
       resetAllFilters();
-      state.trackerKpi = "";
       state.scope = "all";
       syncScopeButtons();
-      syncAllInputs();
+      syncInputs();
       renderTrackerKpis();
       switchSub(state.sub);
     });
-    $("btnClearDateFilter").addEventListener("click", () => { state.dateFilter = ""; applyAllFilters(); });
+    $("btnClearDate1").addEventListener("click", () => { state.dateFilter = ""; applyFwSig(); });
+    $("btnClearDate2").addEventListener("click", () => { state.dateFilter = ""; applyExitIp(); });
 
-    // Feeds sub-tab
-    document.querySelectorAll("#feedPresetChips .quick-chip").forEach((c) => {
-      c.addEventListener("click", () => {
-        state.feedPreset = c.dataset.feed;
-        state.feedPage = 1;
-        syncAllInputs();
-        applyFeedFilters();
+    // Batch copy & export
+    document.querySelectorAll("[data-batch]").forEach((b) => b.addEventListener("click", () => handleBatchCopy(b.dataset.batch)));
+    document.querySelectorAll("[data-export]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const [dom, fmt] = b.dataset.export.split(":");
+        const list = getDomainList(dom);
+        if (fmt === "csv") exportItemsCsv(list, "ai_attack_" + dom + ".csv");
+        else exportItemsJson(list, "ai_attack_" + dom + ".json");
       });
     });
-    let feedTimer = null;
-    $("feedQ").addEventListener("input", (e) => {
-      state.feedQ = e.target.value; state.feedPage = 1;
-      clearTimeout(feedTimer); feedTimer = setTimeout(applyFeedFilters, 120);
-    });
-    $("feedFw").addEventListener("change", (e) => { state.feedFw = e.target.value; state.feedPage = 1; applyFeedFilters(); });
-    $("feedHideDowngraded").addEventListener("change", (e) => { state.feedHideDowngraded = e.target.checked; state.feedPage = 1; applyFeedFilters(); });
-    $("btnCopyFeedRaw").addEventListener("click", () => copyBatch("raw"));
-    $("btnCopyFeedRegex").addEventListener("click", () => copyBatch("regex"));
-    $("btnCopyFeedSpl").addEventListener("click", () => copyBatch("spl"));
-    $("btnCopyFeedKql").addEventListener("click", () => copyBatch("kql"));
-    $("btnCopyFeedGraylog").addEventListener("click", () => copyBatch("graylog"));
-    $("btnExportFeedCsv").addEventListener("click", () => exportItemsCsv(state.feedFiltered, "ai_attack_" + state.feedPreset + ".csv"));
-    $("btnExportFeedJson").addEventListener("click", () => exportItemsJson(state.feedFiltered, "ai_attack_" + state.feedPreset + ".json"));
-    $("btnFeedPrev").addEventListener("click", () => { if (state.feedPage > 1) { state.feedPage--; renderFeedTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-    $("btnFeedNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.feedFiltered.length / PAGE_SIZE)); if (state.feedPage < tp) { state.feedPage++; renderFeedTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
-    // All search sub-tab
-    let searchTimer = null;
-    $("qInput").addEventListener("input", (e) => {
-      state.q = e.target.value; state.page = 1;
-      clearTimeout(searchTimer); searchTimer = setTimeout(applyAllFilters, 120);
+    // Sub 1: fw_sig
+    document.querySelectorAll("#fwSigChips .quick-chip").forEach((c) => {
+      c.addEventListener("click", () => { state.fwSigChip = c.dataset.fwsig; state.fwSigPage = 1; syncInputs(); applyFwSig(); });
     });
-    const bindSel = (id, key) => {
-      $(id).addEventListener("change", (e) => {
-        state[key] = e.target.value;
-        state.trackerKpi = "";
-        state.page = 1;
-        renderTrackerKpis();
-        applyAllFilters();
-      });
-    };
-    bindSel("fCategory", "category");
-    bindSel("fFeatureType", "featureType");
-    bindSel("fSubType", "subType");
-    bindSel("fIntent", "intent");
-    bindSel("fConfidence", "confidence");
-    bindSel("fAction", "action");
-    bindSel("fLogSource", "logSource");
-    bindSel("fSource", "source");
-    bindSel("fReporter", "reporter");
-    bindSel("fFramework", "framework");
-    bindSel("fRiskFlag", "riskFlag");
-    bindSel("fSort", "sortBy");
-    $("btnExportAllCsv").addEventListener("click", () => exportItemsCsv(state.filtered, "ai_attack_filtered.csv"));
-    $("btnExportAllJson").addEventListener("click", () => exportItemsJson(state.filtered, "ai_attack_filtered.json"));
-    $("btnPrevPage").addEventListener("click", () => { if (state.page > 1) { state.page--; renderAllTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-    $("btnNextPage").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE)); if (state.page < tp) { state.page++; renderAllTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    let t1 = null;
+    $("fwSigQ").addEventListener("input", (e) => { state.fwSigQ = e.target.value; state.fwSigPage = 1; clearTimeout(t1); t1 = setTimeout(applyFwSig, 120); });
+    $("fwSigFw").addEventListener("change", (e) => { state.fwSigFw = e.target.value; state.fwSigPage = 1; applyFwSig(); });
+    $("fwSigAction").addEventListener("change", (e) => { state.fwSigAction = e.target.value; state.fwSigPage = 1; applyFwSig(); });
+    $("fwSigConf").addEventListener("change", (e) => { state.fwSigConf = e.target.value; state.fwSigPage = 1; applyFwSig(); });
+    $("fwSigSort").addEventListener("change", (e) => { state.fwSigSort = e.target.value; state.fwSigPage = 1; applyFwSig(); });
+    $("fwSigHideDg").addEventListener("change", (e) => { state.fwSigHideDg = e.target.checked; state.fwSigPage = 1; applyFwSig(); });
+    $("btnFwSigPrev").addEventListener("click", () => { if (state.fwSigPage > 1) { state.fwSigPage--; renderFwSigTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnFwSigNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.fwSigList.length / PAGE_SIZE)); if (state.fwSigPage < tp) { state.fwSigPage++; renderFwSigTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+
+    // Sub 2: exit_ip
+    document.querySelectorAll("#exitIpChips .quick-chip").forEach((c) => {
+      c.addEventListener("click", () => { state.exitIpChip = c.dataset.exitip; state.exitIpPage = 1; syncInputs(); applyExitIp(); });
+    });
+    let t2 = null;
+    $("exitIpQ").addEventListener("input", (e) => { state.exitIpQ = e.target.value; state.exitIpPage = 1; clearTimeout(t2); t2 = setTimeout(applyExitIp, 120); });
+    $("exitIpFw").addEventListener("change", (e) => { state.exitIpFw = e.target.value; state.exitIpPage = 1; applyExitIp(); });
+    $("exitIpRep").addEventListener("change", (e) => { state.exitIpRep = e.target.value; state.exitIpPage = 1; applyExitIp(); });
+    $("exitIpConf").addEventListener("change", (e) => { state.exitIpConf = e.target.value; state.exitIpPage = 1; applyExitIp(); });
+    $("exitIpSort").addEventListener("change", (e) => { state.exitIpSort = e.target.value; state.exitIpPage = 1; applyExitIp(); });
+    $("btnExitIpPrev").addEventListener("click", () => { if (state.exitIpPage > 1) { state.exitIpPage--; renderExitIpTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnExitIpNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.exitIpList.length / PAGE_SIZE)); if (state.exitIpPage < tp) { state.exitIpPage++; renderExitIpTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+
+    // Sub 3: access_src
+    document.querySelectorAll("#accessSrcChips .quick-chip").forEach((c) => {
+      c.addEventListener("click", () => { state.accessChip = c.dataset.asrc; state.accessPage = 1; syncInputs(); applyAccessSrc(); });
+    });
+    let t3 = null;
+    $("accessSrcQ").addEventListener("input", (e) => { state.accessQ = e.target.value; state.accessPage = 1; clearTimeout(t3); t3 = setTimeout(applyAccessSrc, 120); });
+    $("btnAccessPrev").addEventListener("click", () => { if (state.accessPage > 1) { state.accessPage--; renderAccessSrcTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnAccessNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.accessList.length / PAGE_SIZE)); if (state.accessPage < tp) { state.accessPage++; renderAccessSrcTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+
+    // Sub 4: forensics
+    document.querySelectorAll("#forensicsChips .quick-chip").forEach((c) => {
+      c.addEventListener("click", () => { state.forChip = c.dataset.for; state.forPage = 1; syncInputs(); applyForensics(); });
+    });
+    let t4 = null;
+    $("forQ").addEventListener("input", (e) => { state.forQ = e.target.value; state.forPage = 1; clearTimeout(t4); t4 = setTimeout(applyForensics, 120); });
+    $("forFw").addEventListener("change", (e) => { state.forFw = e.target.value; state.forPage = 1; applyForensics(); });
+    $("forSub").addEventListener("change", (e) => { state.forSub = e.target.value; state.forPage = 1; applyForensics(); });
+    $("forRisk").addEventListener("change", (e) => { state.forRisk = e.target.value; state.forPage = 1; applyForensics(); });
+    $("btnForPrev").addEventListener("click", () => { if (state.forPage > 1) { state.forPage--; renderForTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnForNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.forList.length / PAGE_SIZE)); if (state.forPage < tp) { state.forPage++; renderForTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
     // Other sub-tabs
     $("fwSearch").addEventListener("input", renderFrameworks);
@@ -3270,15 +3493,13 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     $("btnCloseDrawer").addEventListener("click", closeDrawer);
     $("drawerBackdrop").addEventListener("click", (e) => { if (e.target.id === "drawerBackdrop") closeDrawer(); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeApiModal();
-        closeDrawer();
-      }
+      if (e.key === "Escape") { closeApiModal(); closeDrawer(); }
     });
   }
 
-  // Precompute search blob
+  // Precompute domain & search blob once
   ALL_FPS.forEach((it) => {
+    it._dom = classifyDomain(it);
     it._q = [
       it.id, it.name, it.pat, it.cat, it.ft, it.sub || "", it.src,
       (it.srcs || []).join(" "),
@@ -3298,7 +3519,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
   initHeader();
   populateSelects();
   syncScopeButtons();
-  syncAllInputs();
+  syncInputs();
   renderRecipesAndSigma();
   renderCandidates();
   renderSourcesAndChanges();
