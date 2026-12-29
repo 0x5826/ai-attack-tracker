@@ -1669,6 +1669,8 @@
     spotTab: "fw",
     dateFilter: "",
     trackerKpi: "",
+    selectedId: "",
+    apiModalOpen: false,
     // Sub 1: fw_sig
     fwSigChip: "all",
     fwSigQ: "",
@@ -1846,7 +1848,11 @@
       "框架指纹 " + fwCnt + " · 历史出口 IP " + ipCnt + " · 访问源核验 " + accCnt + " · 数据源 " + okCnt + "/" + health.length + " 正常";
   }
 
-  function syncUrl() {
+  let isRestoringHistory = false;
+  let pushedDrawer = false;
+  let pushedApiModal = false;
+
+  function buildUrl() {
     const p = new URLSearchParams();
     if (state.main !== "overview") p.set("main", state.main);
     if (state.main === "tracker" && state.sub !== "fw_sig") p.set("sub", state.sub);
@@ -1868,18 +1874,49 @@
       if (state.accessChip !== "all") p.set("chip", state.accessChip);
       if (state.accessQ) p.set("q", state.accessQ);
     }
+    if (state.selectedId) p.set("id", state.selectedId);
+    if (state.apiModalOpen) p.set("api", "1");
     const qs = p.toString();
-    try { window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "")); } catch (e) {}
+    return window.location.pathname + (qs ? "?" + qs : "");
+  }
+
+  function syncUrl(opts) {
+    if (isRestoringHistory) return;
+    const o = opts || {};
+    const targetUrl = buildUrl();
+    const curFull = window.location.pathname + window.location.search;
+    const prev = (window.history.state && typeof window.history.state === "object") ? window.history.state : {};
+    const curDepth = typeof prev.appDepth === "number" ? prev.appDepth : 0;
+    const nextMeta = {
+      appDepth: o.push && targetUrl !== curFull ? curDepth + 1 : curDepth,
+      pushedDrawer: "pushedDrawer" in o ? Boolean(o.pushedDrawer) : Boolean(pushedDrawer),
+      pushedApiModal: "pushedApiModal" in o ? Boolean(o.pushedApiModal) : Boolean(pushedApiModal),
+      ui: {
+        fwSigPage: state.fwSigPage,
+        exitIpPage: state.exitIpPage,
+        accessPage: state.accessPage,
+        fwSigSort: state.fwSigSort,
+        exitIpSort: state.exitIpSort,
+        fwSigHideDg: state.fwSigHideDg,
+      },
+    };
+    try {
+      if (o.push && targetUrl !== curFull) {
+        window.history.pushState(nextMeta, "", targetUrl);
+      } else {
+        window.history.replaceState(nextMeta, "", targetUrl);
+      }
+    } catch (e) {}
   }
 
   function loadFromUrl() {
     const p = new URLSearchParams(window.location.search || "");
     const main = p.get("main");
-    if (main === "overview" || main === "tracker") state.main = main;
+    state.main = (main === "tracker" || main === "overview") ? main : "overview";
     const sub = p.get("sub");
-    if (["fw_sig", "exit_ip", "access_src", "frameworks", "recipes", "sources"].includes(sub)) state.sub = sub;
+    state.sub = ["fw_sig", "exit_ip", "access_src", "frameworks", "recipes", "sources"].includes(sub) ? sub : "fw_sig";
     const scope = p.get("scope");
-    if (scope === "all" || scope === "30d") state.scope = scope;
+    state.scope = (scope === "30d" || scope === "all") ? scope : "all";
     state.dateFilter = p.get("date") || "";
     const chip = p.get("chip") || "";
     const q = p.get("q") || "";
@@ -1900,6 +1937,8 @@
       if (chip) state.accessChip = chip;
       state.accessQ = q;
     }
+    state.selectedId = p.get("id") || "";
+    state.apiModalOpen = p.get("api") === "1";
   }
 
   function resetAllFilters() {
@@ -1933,6 +1972,10 @@
   function goTracker(opts) {
     const o = opts || {};
     resetAllFilters();
+    state.selectedId = "";
+    state.apiModalOpen = false;
+    pushedDrawer = false;
+    pushedApiModal = false;
     if (o.scope) { state.scope = o.scope; syncScopeButtons(); }
     if (o.dateFilter) state.dateFilter = o.dateFilter;
     const sub = o.sub || "fw_sig";
@@ -1951,33 +1994,43 @@
       if (o.chip) state.accessChip = o.chip;
     }
     syncInputs();
-    switchMain("tracker");
-    switchSub(sub);
+    state.main = "tracker";
+    state.sub = sub;
+    document.querySelectorAll("#mainTabSwitch .page-link").forEach((b) => b.classList.toggle("active", b.dataset.main === "tracker"));
+    $("paneOverview").classList.toggle("hidden", true);
+    $("paneTracker").classList.toggle("hidden", false);
+    renderTrackerKpis();
+    switchSub(sub, { skipUrl: true });
+    syncUrl({ push: !o.skipHistory, pushedDrawer: false, pushedApiModal: false });
+    window.scrollTo({ top: 0 });
   }
 
-  function switchMain(main) {
+  function switchMain(main, opts) {
+    const o = opts || {};
     state.main = main;
     document.querySelectorAll("#mainTabSwitch .page-link").forEach((b) => b.classList.toggle("active", b.dataset.main === main));
     $("paneOverview").classList.toggle("hidden", main !== "overview");
     $("paneTracker").classList.toggle("hidden", main !== "tracker");
     if (main === "overview") renderOverview();
-    else { renderTrackerKpis(); switchSub(state.sub); }
-    syncUrl();
+    else { renderTrackerKpis(); switchSub(state.sub, { skipUrl: true }); }
+    if (!o.skipUrl) syncUrl({ push: Boolean(o.push) });
+    if (o.push) window.scrollTo({ top: 0 });
   }
 
-  function switchSub(sub) {
+  function switchSub(sub, opts) {
+    const o = opts || {};
     state.sub = sub;
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.sub === sub));
     ["fw_sig", "exit_ip", "access_src", "frameworks", "recipes", "sources"].forEach((s) => {
       $("sub-" + s).classList.toggle("hidden", s !== sub);
     });
-    if (sub === "fw_sig") applyFwSig();
-    else if (sub === "exit_ip") applyExitIp();
-    else if (sub === "access_src") applyAccessSrc();
+    if (sub === "fw_sig") applyFwSig({ skipUrl: true });
+    else if (sub === "exit_ip") applyExitIp({ skipUrl: true });
+    else if (sub === "access_src") applyAccessSrc({ skipUrl: true });
     else if (sub === "frameworks") { renderFrameworks(); $("trackerCountPill").textContent = $("fwResultInfo").textContent; }
     else if (sub === "recipes") { renderSigmaIndex(); $("trackerCountPill").textContent = RECIPES.length + " 套模板 · " + $("sigmaResultInfo").textContent; }
     else if (sub === "sources") { renderSourcesAndChanges(); $("trackerCountPill").textContent = $("srcHealthMeta").textContent; }
-    syncUrl();
+    if (!o.skipUrl) syncUrl({ push: Boolean(o.push) });
   }
 
   function positionTooltip(e, html) {
@@ -2493,11 +2546,11 @@
         const key = c.dataset.tkpi;
         resetAllFilters();
         state.trackerKpi = key;
-        if (key === "waf_block") { state.fwSigAction = "BLOCK_CANDIDATE"; syncInputs(); switchSub("fw_sig"); }
-        else if (key === "fw_sig") { syncInputs(); switchSub("fw_sig"); }
-        else if (key === "exit_ip") { state.exitIpChip = "ip_only"; syncInputs(); switchSub("exit_ip"); }
-        else if (key === "dom_url") { state.exitIpChip = "dom_url"; syncInputs(); switchSub("exit_ip"); }
-        else { syncInputs(); switchSub("access_src"); }
+        if (key === "waf_block") { state.fwSigAction = "BLOCK_CANDIDATE"; syncInputs(); switchSub("fw_sig", { push: true }); }
+        else if (key === "fw_sig") { syncInputs(); switchSub("fw_sig", { push: true }); }
+        else if (key === "exit_ip") { state.exitIpChip = "ip_only"; syncInputs(); switchSub("exit_ip", { push: true }); }
+        else if (key === "dom_url") { state.exitIpChip = "dom_url"; syncInputs(); switchSub("exit_ip", { push: true }); }
+        else { syncInputs(); switchSub("access_src", { push: true }); }
         renderTrackerKpis();
       };
     });
@@ -2785,14 +2838,15 @@
     const clearBtn = el.querySelector("[data-fw-clear]");
     if (clearBtn) {
       clearBtn.onclick = () => {
-        if (currentSub === "fw_sig") { state.fwSigFw = ""; state.fwSigPage = 1; syncInputs(); applyFwSig(); }
-        else { state.exitIpFw = ""; state.exitIpPage = 1; syncInputs(); applyExitIp(); }
+        if (currentSub === "fw_sig") { state.fwSigFw = ""; state.fwSigPage = 1; syncInputs(); applyFwSig({ push: true }); }
+        else { state.exitIpFw = ""; state.exitIpPage = 1; syncInputs(); applyExitIp({ push: true }); }
       };
     }
   }
 
   /* Sub 1: Framework Traffic Signatures */
-  function applyFwSig() {
+  function applyFwSig(opts) {
+    const o = opts || {};
     const q = state.fwSigQ.trim().toLowerCase();
     const base = ALL_FPS.filter((x) => x._dom === "fw_sig" && inScope(x));
     const hiddenDg = state.fwSigHideDg ? base.filter((x) => Boolean(x.dg)).length : 0;
@@ -2827,7 +2881,7 @@
     $("fwSigResultInfo").textContent = "共 " + out.length + " 条";
     $("trackerCountPill").textContent = "框架指纹 " + out.length + " 条";
     renderFwSigTable();
-    syncUrl();
+    if (!o.skipUrl) syncUrl({ push: Boolean(o.push) });
   }
 
   function renderFwSigTable() {
@@ -2860,7 +2914,8 @@
   }
 
   /* Sub 2: Historical AI Attack Exit IPs & Infra */
-  function applyExitIp() {
+  function applyExitIp(opts) {
+    const o = opts || {};
     const q = state.exitIpQ.trim().toLowerCase();
     const qIpv4 = parseIpv4(q);
     const base = ALL_FPS.filter((x) => x._dom === "exit_ip" && inScope(x));
@@ -2894,7 +2949,7 @@
     $("exitIpResultInfo").textContent = "共 " + out.length + " 条";
     $("trackerCountPill").textContent = "AI 攻击源 " + out.length + " 条";
     renderExitIpTable();
-    syncUrl();
+    if (!o.skipUrl) syncUrl({ push: Boolean(o.push) });
   }
 
   function renderExitIpTable() {
@@ -2925,7 +2980,8 @@
   }
 
   /* Sub 3: AI Access Sources */
-  function applyAccessSrc() {
+  function applyAccessSrc(opts) {
+    const o = opts || {};
     const q = state.accessQ.trim().toLowerCase();
     const qIpv4 = parseIpv4(q);
     const base = ALL_FPS.filter((x) => x._dom === "access_src");
@@ -2951,7 +3007,7 @@
     $("accessSrcResultInfo").textContent = "共 " + out.length + " 条";
     $("trackerCountPill").textContent = "访问源核验 " + out.length + " 条";
     renderAccessSrcTable();
-    syncUrl();
+    if (!o.skipUrl) syncUrl({ push: Boolean(o.push) });
   }
 
   function renderAccessSrcTable() {
@@ -3033,9 +3089,20 @@
     return { spl, kql, graylog };
   }
 
-  function openDrawer(fpId) {
+  function openDrawer(fpId, opts) {
+    const o = opts || {};
     const it = ALL_FPS.find((x) => x.id === fpId);
-    if (!it) return;
+    if (!it) {
+      state.selectedId = "";
+      if ($("drawerBackdrop").classList.contains("open")) {
+        $("drawerBackdrop").classList.remove("open");
+        document.body.classList.remove("drawer-open");
+      }
+      pushedDrawer = false;
+      if (!o.fromHistory && !isRestoringHistory) syncUrl({ pushedDrawer: false });
+      return;
+    }
+    const wasOpen = $("drawerBackdrop").classList.contains("open");
     $("dTitle").textContent = it.name;
     $("dId").textContent = it.id;
 
@@ -3124,15 +3191,36 @@
     $("drawerCopyPat").addEventListener("click", (e) => copyText(it.pat, e.currentTarget));
     body.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.copy, b)));
     body.querySelectorAll("[data-jump-fw]").forEach((b) => {
-      b.addEventListener("click", () => { closeDrawer(); goTracker({ sub: "fw_sig", fw: b.dataset.jumpFw }); });
+      b.addEventListener("click", () => {
+        const fw = b.dataset.jumpFw;
+        closeDrawer({ skipHistory: true });
+        goTracker({ sub: "fw_sig", fw });
+      });
     });
     $("drawerBackdrop").classList.add("open");
     document.body.classList.add("drawer-open");
+    state.selectedId = it.id;
+    if (!o.fromHistory && !isRestoringHistory) {
+      const shouldPush = !wasOpen;
+      if (shouldPush) pushedDrawer = true;
+      syncUrl({ push: shouldPush, pushedDrawer });
+    }
   }
 
-  function closeDrawer() {
+  function closeDrawer(opts) {
+    const o = opts || {};
+    const wasOpen = $("drawerBackdrop").classList.contains("open") || Boolean(state.selectedId);
+    if (!wasOpen) return;
     $("drawerBackdrop").classList.remove("open");
     document.body.classList.remove("drawer-open");
+    state.selectedId = "";
+    const hadPush = pushedDrawer && window.history.state && window.history.state.pushedDrawer;
+    pushedDrawer = false;
+    if (o.fromHistory || o.skipHistory || isRestoringHistory) return;
+    if (hadPush) {
+      try { window.history.back(); return; } catch (e) {}
+    }
+    syncUrl({ pushedDrawer: false });
   }
 
   /* Sub 5: Frameworks */
@@ -3468,18 +3556,35 @@
     });
   }
 
-  function openApiModal() {
+  function openApiModal(opts) {
+    const o = opts || {};
+    const wasOpen = !$("apiModalBackdrop").classList.contains("hidden");
     renderApiModalContent();
     document.body.classList.add("modal-open");
     $("apiModalBackdrop").classList.remove("hidden");
     $("apiModalBackdrop").setAttribute("aria-hidden", "false");
+    state.apiModalOpen = true;
+    if (!o.fromHistory && !isRestoringHistory) {
+      const shouldPush = !wasOpen;
+      if (shouldPush) pushedApiModal = true;
+      syncUrl({ push: shouldPush, pushedApiModal });
+    }
   }
 
-  function closeApiModal() {
-    if ($("apiModalBackdrop").classList.contains("hidden")) return;
+  function closeApiModal(opts) {
+    const o = opts || {};
+    if ($("apiModalBackdrop").classList.contains("hidden") && !state.apiModalOpen) return;
     $("apiModalBackdrop").classList.add("hidden");
     $("apiModalBackdrop").setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    state.apiModalOpen = false;
+    const hadPush = pushedApiModal && window.history.state && window.history.state.pushedApiModal;
+    pushedApiModal = false;
+    if (o.fromHistory || o.skipHistory || isRestoringHistory) return;
+    if (hadPush) {
+      try { window.history.back(); return; } catch (e) {}
+    }
+    syncUrl({ pushedApiModal: false });
   }
 
   /* ==================== BATCH COPY & EXPORT ==================== */
@@ -3565,14 +3670,14 @@
 
   /* ==================== EVENTS ==================== */
   function bindEvents() {
-    document.querySelectorAll("#mainTabSwitch .page-link").forEach((b) => b.addEventListener("click", () => switchMain(b.dataset.main)));
+    document.querySelectorAll("#mainTabSwitch .page-link").forEach((b) => b.addEventListener("click", () => switchMain(b.dataset.main, { push: true })));
     document.querySelectorAll("#scopeSwitch .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.scope = b.dataset.scope;
         syncScopeButtons();
         if (state.main === "overview") renderOverview();
-        else { renderTrackerKpis(); switchSub(state.sub); }
-        syncUrl();
+        else { renderTrackerKpis(); switchSub(state.sub, { skipUrl: true }); }
+        syncUrl({ push: true });
       });
     });
 
@@ -3607,8 +3712,8 @@
     $("lnkAllBottom").onclick = (e) => { e.preventDefault(); goTracker({ sub: state.spotTab === "ip" ? "exit_ip" : "fw_sig" }); };
 
     // API Modal
-    $("btnApiFeeds").addEventListener("click", openApiModal);
-    $("btnCloseApiModal").addEventListener("click", closeApiModal);
+    $("btnApiFeeds").addEventListener("click", () => openApiModal());
+    $("btnCloseApiModal").addEventListener("click", () => closeApiModal());
     $("apiModalBackdrop").addEventListener("click", (e) => { if (e.target.id === "apiModalBackdrop") closeApiModal(); });
     document.querySelectorAll("#apiFmtSwitch .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
@@ -3619,7 +3724,7 @@
     });
 
     // Tracker nav
-    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => { state.trackerKpi = ""; renderTrackerKpis(); switchSub(b.dataset.sub); }));
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => { state.trackerKpi = ""; renderTrackerKpis(); switchSub(b.dataset.sub, { push: true }); }));
     $("btnCopyShareUrl").addEventListener("click", () => copyText(window.location.href, null, "已复制当前视图链接"));
     $("btnResetFilters").addEventListener("click", () => {
       resetAllFilters();
@@ -3627,10 +3732,10 @@
       syncScopeButtons();
       syncInputs();
       renderTrackerKpis();
-      switchSub(state.sub);
+      switchSub(state.sub, { push: true });
     });
-    $("btnClearDate1").addEventListener("click", () => { state.dateFilter = ""; applyFwSig(); });
-    $("btnClearDate2").addEventListener("click", () => { state.dateFilter = ""; applyExitIp(); });
+    $("btnClearDate1").addEventListener("click", () => { state.dateFilter = ""; applyFwSig({ push: true }); });
+    $("btnClearDate2").addEventListener("click", () => { state.dateFilter = ""; applyExitIp({ push: true }); });
 
     // Batch copy & export
     document.querySelectorAll("[data-batch]").forEach((b) => b.addEventListener("click", () => handleBatchCopy(b.dataset.batch)));
@@ -3645,39 +3750,39 @@
 
     // Sub 1: fw_sig
     document.querySelectorAll("#fwSigChips .quick-chip").forEach((c) => {
-      c.addEventListener("click", () => { state.fwSigChip = c.dataset.fwsig; state.fwSigPage = 1; syncInputs(); applyFwSig(); });
+      c.addEventListener("click", () => { state.fwSigChip = c.dataset.fwsig; state.fwSigPage = 1; syncInputs(); applyFwSig({ push: true }); });
     });
     let t1 = null;
     $("fwSigQ").addEventListener("input", (e) => { state.fwSigQ = e.target.value; state.fwSigPage = 1; clearTimeout(t1); t1 = setTimeout(applyFwSig, 120); });
-    $("fwSigFw").addEventListener("change", (e) => { state.fwSigFw = e.target.value; state.fwSigPage = 1; applyFwSig(); });
-    $("fwSigAction").addEventListener("change", (e) => { state.fwSigAction = e.target.value; state.fwSigPage = 1; applyFwSig(); });
-    $("fwSigConf").addEventListener("change", (e) => { state.fwSigConf = e.target.value; state.fwSigPage = 1; applyFwSig(); });
+    $("fwSigFw").addEventListener("change", (e) => { state.fwSigFw = e.target.value; state.fwSigPage = 1; applyFwSig({ push: true }); });
+    $("fwSigAction").addEventListener("change", (e) => { state.fwSigAction = e.target.value; state.fwSigPage = 1; applyFwSig({ push: true }); });
+    $("fwSigConf").addEventListener("change", (e) => { state.fwSigConf = e.target.value; state.fwSigPage = 1; applyFwSig({ push: true }); });
     $("fwSigSort").addEventListener("change", (e) => { state.fwSigSort = e.target.value; state.fwSigPage = 1; applyFwSig(); });
     $("fwSigHideDg").addEventListener("change", (e) => { state.fwSigHideDg = e.target.checked; state.fwSigPage = 1; applyFwSig(); });
-    $("btnFwSigPrev").addEventListener("click", () => { if (state.fwSigPage > 1) { state.fwSigPage--; renderFwSigTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-    $("btnFwSigNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.fwSigList.length / PAGE_SIZE)); if (state.fwSigPage < tp) { state.fwSigPage++; renderFwSigTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnFwSigPrev").addEventListener("click", () => { if (state.fwSigPage > 1) { state.fwSigPage--; renderFwSigTable(); syncUrl(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnFwSigNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.fwSigList.length / PAGE_SIZE)); if (state.fwSigPage < tp) { state.fwSigPage++; renderFwSigTable(); syncUrl(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
     // Sub 2: exit_ip
     document.querySelectorAll("#exitIpChips .quick-chip").forEach((c) => {
-      c.addEventListener("click", () => { state.exitIpChip = c.dataset.exitip; state.exitIpPage = 1; syncInputs(); applyExitIp(); });
+      c.addEventListener("click", () => { state.exitIpChip = c.dataset.exitip; state.exitIpPage = 1; syncInputs(); applyExitIp({ push: true }); });
     });
     let t2 = null;
     $("exitIpQ").addEventListener("input", (e) => { state.exitIpQ = e.target.value; state.exitIpPage = 1; clearTimeout(t2); t2 = setTimeout(applyExitIp, 120); });
-    $("exitIpFw").addEventListener("change", (e) => { state.exitIpFw = e.target.value; state.exitIpPage = 1; applyExitIp(); });
-    $("exitIpRep").addEventListener("change", (e) => { state.exitIpRep = e.target.value; state.exitIpPage = 1; applyExitIp(); });
-    $("exitIpConf").addEventListener("change", (e) => { state.exitIpConf = e.target.value; state.exitIpPage = 1; applyExitIp(); });
+    $("exitIpFw").addEventListener("change", (e) => { state.exitIpFw = e.target.value; state.exitIpPage = 1; applyExitIp({ push: true }); });
+    $("exitIpRep").addEventListener("change", (e) => { state.exitIpRep = e.target.value; state.exitIpPage = 1; applyExitIp({ push: true }); });
+    $("exitIpConf").addEventListener("change", (e) => { state.exitIpConf = e.target.value; state.exitIpPage = 1; applyExitIp({ push: true }); });
     $("exitIpSort").addEventListener("change", (e) => { state.exitIpSort = e.target.value; state.exitIpPage = 1; applyExitIp(); });
-    $("btnExitIpPrev").addEventListener("click", () => { if (state.exitIpPage > 1) { state.exitIpPage--; renderExitIpTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-    $("btnExitIpNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.exitIpList.length / PAGE_SIZE)); if (state.exitIpPage < tp) { state.exitIpPage++; renderExitIpTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnExitIpPrev").addEventListener("click", () => { if (state.exitIpPage > 1) { state.exitIpPage--; renderExitIpTable(); syncUrl(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnExitIpNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.exitIpList.length / PAGE_SIZE)); if (state.exitIpPage < tp) { state.exitIpPage++; renderExitIpTable(); syncUrl(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
     // Sub 3: access_src
     document.querySelectorAll("#accessSrcChips .quick-chip").forEach((c) => {
-      c.addEventListener("click", () => { state.accessChip = c.dataset.asrc; state.accessPage = 1; syncInputs(); applyAccessSrc(); });
+      c.addEventListener("click", () => { state.accessChip = c.dataset.asrc; state.accessPage = 1; syncInputs(); applyAccessSrc({ push: true }); });
     });
     let t3 = null;
     $("accessSrcQ").addEventListener("input", (e) => { state.accessQ = e.target.value; state.accessPage = 1; clearTimeout(t3); t3 = setTimeout(applyAccessSrc, 120); });
-    $("btnAccessPrev").addEventListener("click", () => { if (state.accessPage > 1) { state.accessPage--; renderAccessSrcTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
-    $("btnAccessNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.accessList.length / PAGE_SIZE)); if (state.accessPage < tp) { state.accessPage++; renderAccessSrcTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnAccessPrev").addEventListener("click", () => { if (state.accessPage > 1) { state.accessPage--; renderAccessSrcTable(); syncUrl(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    $("btnAccessNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.accessList.length / PAGE_SIZE)); if (state.accessPage < tp) { state.accessPage++; renderAccessSrcTable(); syncUrl(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
     // Other sub-tabs
     $("fwSearch").addEventListener("input", renderFrameworks);
@@ -3691,11 +3796,42 @@
       });
     });
 
-    // Drawer & Escape
-    $("btnCloseDrawer").addEventListener("click", closeDrawer);
+    // Drawer, Modal & Escape
+    $("btnCloseDrawer").addEventListener("click", () => closeDrawer());
     $("drawerBackdrop").addEventListener("click", (e) => { if (e.target.id === "drawerBackdrop") closeDrawer(); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeApiModal(); closeDrawer(); }
+      if (e.key === "Escape") {
+        if (!$("apiModalBackdrop").classList.contains("hidden")) closeApiModal();
+        else closeDrawer();
+      }
+    });
+
+    window.addEventListener("popstate", (ev) => {
+      isRestoringHistory = true;
+      try {
+        resetAllFilters();
+        loadFromUrl();
+        const hs = (ev && ev.state && typeof ev.state === "object") ? ev.state : {};
+        if (hs.ui && typeof hs.ui === "object") {
+          if (typeof hs.ui.fwSigPage === "number" && hs.ui.fwSigPage >= 1) state.fwSigPage = hs.ui.fwSigPage;
+          if (typeof hs.ui.exitIpPage === "number" && hs.ui.exitIpPage >= 1) state.exitIpPage = hs.ui.exitIpPage;
+          if (typeof hs.ui.accessPage === "number" && hs.ui.accessPage >= 1) state.accessPage = hs.ui.accessPage;
+          if (typeof hs.ui.fwSigSort === "string") state.fwSigSort = hs.ui.fwSigSort;
+          if (typeof hs.ui.exitIpSort === "string") state.exitIpSort = hs.ui.exitIpSort;
+          if (typeof hs.ui.fwSigHideDg === "boolean") state.fwSigHideDg = hs.ui.fwSigHideDg;
+        }
+        pushedDrawer = Boolean(hs.pushedDrawer);
+        pushedApiModal = Boolean(hs.pushedApiModal);
+        syncScopeButtons();
+        syncInputs();
+        switchMain(state.main, { skipUrl: true });
+        if (state.selectedId) openDrawer(state.selectedId, { fromHistory: true });
+        else closeDrawer({ fromHistory: true });
+        if (state.apiModalOpen) openApiModal({ fromHistory: true });
+        else closeApiModal({ fromHistory: true });
+      } finally {
+        isRestoringHistory = false;
+      }
     });
   }
 
@@ -3726,7 +3862,10 @@
   renderSourcesAndChanges();
   renderFrameworks();
   bindEvents();
-  switchMain(state.main);
+  switchMain(state.main, { skipUrl: true });
+  if (state.selectedId) openDrawer(state.selectedId, { fromHistory: true });
+  if (state.apiModalOpen) openApiModal({ fromHistory: true });
+  syncUrl({ pushedDrawer: false, pushedApiModal: false });
 })();
 </script>
 </body>
