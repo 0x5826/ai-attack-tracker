@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-29T12:06:52+08:00",
+  "batch_id": "batch-20261229T032332Z-4ae5ed",
+  "runs": [
+    {
+      "id": 12,
+      "batch_id": "batch-20261229T032332Z-4ae5ed",
+      "run_at": "2026-12-29T11:23:32+08:00",
+      "source_id": "seed-curated-baseline",
+      "fetched_count": 19,
+      "added_count": 0,
+      "updated_count": 0,
+      "deprecated_count": 0,
+      "status": "OK",
+      "notes": "recipes_changed=1"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "deprecated": []
+}

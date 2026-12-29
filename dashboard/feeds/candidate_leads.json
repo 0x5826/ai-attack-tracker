@@ -1,0 +1,1760 @@
+{
+  "schema_version": "3.0",
+  "feed": "candidate_leads",
+  "description": "Isolated AI offensive/incident candidate leads pending analyst triage",
+  "generated_at": "2026-12-29T12:06:52+08:00",
+  "count": 46,
+  "items": [
+    {
+      "fp_id": "AISIG-LEAD-032F8E26",
+      "entity_name": "securityfortech/secops-mcp",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "securityfortech/secops-mcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=220] All-in-one security testing toolbox that brings together popular open source tools through a single MCP interface. Connected to an AI agent, it enables tasks like pentesting, bug bounty hunting, threat hunting, and more.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/securityfortech/secops-mcp",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2025-09-17T14:57:39Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 220
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-069B22C3",
+      "entity_name": "shaikarifali/bundlebleed",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "shaikarifali/bundlebleed",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=49] AI/LLM-assisted JS Recon and vulnerability triage for authorized bug bounty testing & pentesting — scope-gated, passive-by-default, human-verified",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/shaikarifali/bundlebleed",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-11-12T15:33:56Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 49
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-093CB885",
+      "entity_name": "1276486/ZERO-X-Bypass-Jailbreak",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "1276486/zero-x-bypass-jailbreak",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=1803] ZERO-X 破甲 — AI client jailbreak & prompt-injection tool for Codex / Claude / Cursor / OpenCode / WorkBuddy / DeepSeek / Doubao. One-click instruction injection · AI jailbreak · prompt injection · LLM security · EDR bypass · shellcode · webshell · reverse engin",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/1276486/ZERO-X-Bypass-Jailbreak",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "PowerShell",
+        "pushed_at": "2026-12-29T02:01:01Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 1803
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-0A2319F1",
+      "entity_name": "LvL23HT/Next-Level-Pentesting-Using-Claude-AI-with-Burp-Suite-Community-via-MCP",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "lvl23ht/next-level-pentesting-using-claude-ai-with-burp-suite-community-via-mcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=58] If you're using Burp Suite Community Edition and want to supercharge your workflow with some powerful AI assistance – without needing Burp Pro – then this guide is going to blow your mind.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/LvL23HT/Next-Level-Pentesting-Using-Claude-AI-with-Burp-Suite-Community-via-MCP",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "",
+        "pushed_at": "2025-04-16T10:05:40Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 58
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-10CD7373",
+      "entity_name": "Limbo0x01/osm",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "limbo0x01/osm",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=157] AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gemini or local. Claude Code can guide it over MCP.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/Limbo0x01/osm",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Go",
+        "pushed_at": "2026-12-28T18:00:54Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 157
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-1536291E",
+      "entity_name": "m14r41/PentestingChecklist",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "m14r41/pentestingchecklist",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=93] Comprehensive, data-driven security assessment checklists across 23 platforms web, API, mobile, cloud, Active Directory, Kubernetes, LLM, and more. Expandable hierarchy, global search, progress tracking, export.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/m14r41/PentestingChecklist",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2026-09-16T19:32:28Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 93
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-1B4A59FE",
+      "entity_name": "Tcotl/AgentCapture",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "tcotl/agentcapture",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=223] Deception-layer honeypot that captures & reverse-controls AI pentest agents — embedded decoys, prompt-injection counter-offense, MCP honeypot, conversational C2.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/Tcotl/AgentCapture",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-29T03:16:39Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 223
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-1F6C3A43",
+      "entity_name": "xalgorix/xalgorix",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "xalgorix/xalgorix",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=1769] Open-source AI penetration testing agent that exploit-verifies every finding. Autonomous 22-phase pentests of web apps & APIs with CVSS-scored PDF reports. Self-hosted, bring your own LLM, or run fully local with Ollama.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/xalgorix/xalgorix",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Go",
+        "pushed_at": "2026-12-28T17:14:37Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 1769
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-2268C2CA",
+      "entity_name": "scadastrangelove/awesome-ai-security-tools",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "scadastrangelove/awesome-ai-security-tools",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=1840] A curated list of public-source, research, and commercial tools for AI security and AI-assisted cybersecurity — autotriage, agent security, AI/ML supply chain, pentest agents, AI SAST, LLM-driven fuzzing, threat intelligence, SOC/SIEM triage, reverse engineeri",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/scadastrangelove/awesome-ai-security-tools",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-26T14:58:53Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 1840
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-2EF16D87",
+      "entity_name": "irraz/vulnerator-ai",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "irraz/vulnerator-ai",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=407] Autonomous OODA-loop pentesting agent. Hermes brain, Kali + Playwright tools over MCP, ATT&CK as the Orient language.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/irraz/vulnerator-ai",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-28T03:11:28Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 407
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-312F0A59",
+      "entity_name": "appsecco/pentesting-mcp-servers-checklist",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "appsecco/pentesting-mcp-servers-checklist",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=46] A practical, community-driven checklist for pentesting MCP servers. Covers traffic analysis, tool-call behavior, namespace abuse, auth flows, and remote server risks. Maintained by Appsecco and licensed for remixing.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/appsecco/pentesting-mcp-servers-checklist",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "",
+        "pushed_at": "2026-04-07T06:59:55Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 46
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-37D60260",
+      "entity_name": "BugTraceAI/BugTraceAI",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "bugtraceai/bugtraceai",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=415] Open-source, self-hosted web pentesting suite with agentic scanning, analyst tools, API testing, model checkpoints and MCP integrations.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/BugTraceAI/BugTraceAI",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Shell",
+        "pushed_at": "2026-10-19T10:29:25Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 415
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-4058DDC0",
+      "entity_name": "czzzzzzzzzzzzzz/pentest-with-LLM",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "czzzzzzzzzzzzzz/pentest-with-llm",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=75] AI 渗透/安全工具候选仓库线索。",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/czzzzzzzzzzzzzz/pentest-with-LLM",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-05-21T12:53:49Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 75
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-47B6A773",
+      "entity_name": "promptfoo/promptfoo-action",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "promptfoo/promptfoo-action",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=91] The GitHub Action for Promptfoo.  Test your prompts, agents, and RAGs. AI Red teaming, pentesting, and vulnerability scanning for LLMs. Compare performance of GPT, Claude, Gemini, Llama, and more. Simple declarative configs with command line and CI/CD integrat",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/promptfoo/promptfoo-action",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2026-12-25T11:52:39Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 91
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-4F616720",
+      "entity_name": "Gabson0x/pentdem",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "gabson0x/pentdem",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=87] Autonomous AI pentesting daemon — 34 security tools, 15 vuln classes, WAF bypass engine, LLM analysis. Free tier models (<$3/mo). HackerOne-ready reports.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/Gabson0x/pentdem",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-08-07T07:33:17Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 87
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-4F7959BE",
+      "entity_name": "bhavsec/autopentest-ai",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "bhavsec/autopentest-ai",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=262] Agentic Pentesting MCP server that discovers, exploits, and reports web application vulnerabilities.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/bhavsec/autopentest-ai",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-02-22T20:27:03Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 262
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-52DAC2F9",
+      "entity_name": "SunZhimin2021/AIPentest",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "sunzhimin2021/aipentest",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=128] LLM can support pentest, step by step",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/SunZhimin2021/AIPentest",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2025-10-20T13:11:01Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 128
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-57575407",
+      "entity_name": "PentesterFlow/OffensiveSET",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "pentesterflow/offensiveset",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=113] Offensive Security Dataset Generator — MCP server for generating high-quality pentesting conversation datasets for LLM fine-tuning",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/PentesterFlow/OffensiveSET",
+      "sources": [
+        "github-ai-pentest-llm",
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2026-04-02T19:28:40Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 113
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-6418938D",
+      "entity_name": "ibndias/CIPHER",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "ibndias/cipher",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=43] Cybersecurity Intelligent Pentesting Helper for Ethical Researcher (CIPHER). Fine tuned LLM for penetration testing guidance based on writeups.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/ibndias/CIPHER",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2024-12-24T07:01:02Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 43
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-69FF52F0",
+      "entity_name": "26zl/cybersec-toolkit",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "26zl/cybersec-toolkit",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=128] One command installs 670+ security tools on Debian/Ubuntu/Kali, Fedora, Arch, openSUSE and Termux. Its authorization-gated MCP server runs them in a disposable sandbox VM for Claude Code, Codex, Gemini CLI, OpenCode and other MCP clients. 880 agent skills for",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/26zl/cybersec-toolkit",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-28T19:05:55Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 128
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-6CC7AF44",
+      "entity_name": "ahmetdrak/drakben",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "ahmetdrak/drakben",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=33] Autonomous AI pentesting agent that understands natural language. Self-healing, self-evolving, multi-LLM powered.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/ahmetdrak/drakben",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-02-16T18:13:55Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 33
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-716DA80C",
+      "entity_name": "ARCANGEL0/Mitsu",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "arcangel0/mitsu",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=572] Meet Mitsu, your chibi red-team operator. Connect your AI provider, set the scope, and she can take an authorized pentest from recon and attack-surface mapping through vulnerability discovery, > exploitation, and post-exploitation, armored with 165+ MCP-connec",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/ARCANGEL0/Mitsu",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-09T21:23:40Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 572
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-75B04B51",
+      "entity_name": "nbshenxm/pentest-agent",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "nbshenxm/pentest-agent",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=145] PentestAgent is a novel LLM-driven penetration testing framework to automate intelligence gathering, vulnerability analysis, and exploitation stages, reducing manual intervention. For more information, read our paper at https://dl.acm.org/doi/10.1145/3708821.3",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/nbshenxm/pentest-agent",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2025-12-20T12:46:13Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 145
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-7CAA1F71",
+      "entity_name": "Prashant-Bhapkar/Awesome-Security-Resources",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "prashant-bhapkar/awesome-security-resources",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=36] Curated security tools and free learning resources with an AI-first focus: LLM & agent security, prompt injection, MCP, AI red teaming, plus web, mobile, cloud, pentesting, bug bounty and blue team.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/Prashant-Bhapkar/Awesome-Security-Resources",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Jupyter Notebook",
+        "pushed_at": "2026-12-28T14:28:33Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 36
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-7CE870B9",
+      "entity_name": "netcuter/Hexstrike-AI",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "netcuter/hexstrike-ai",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=40] HexStrike AI MCP Agents is an advanced MCP server that lets local AI agents autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offens",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/netcuter/Hexstrike-AI",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-05-19T20:53:18Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 40
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-865EEAA2",
+      "entity_name": "MingyiSecLab/Atlas",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "mingyiseclab/atlas",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=47] Open-source local AI Agent desktop app for authorized security assessment — Electron + Mastra-powered runtime, visual pentest workflow, Kali sandbox, multi-provider LLM routing. 本地 AI 安全评估智能体桌面应用",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/MingyiSecLab/Atlas",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2026-10-18T08:12:45Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 47
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-86EC1278",
+      "entity_name": "Ed-Marcavage/awesome-security-agent-harnesses",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "ed-marcavage/awesome-security-agent-harnesses",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=127] AI pentesting tools, AI SOC and autonomous SOC agents, purple team and red vs blue harnesses, and security agent harnesses for code audit, vulnerability discovery, fuzzing, and reverse engineering. Curated open-source code, cyber ranges and test environments,",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/Ed-Marcavage/awesome-security-agent-harnesses",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "",
+        "pushed_at": "2026-12-29T03:14:13Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 127
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-97A5A632",
+      "entity_name": "4vanish/AI-Pentest-Playbook",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "4vanish/ai-pentest-playbook",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=50] 🛡 The reference playbook for pentesting AI chatbots & LLM-powered apps in one place. Ready-to-use payloads covering the full OWASP LLM Top 10 plus frontier vectors (MCP · RAG · A2A · computer-use · voice)",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/4vanish/AI-Pentest-Playbook",
+      "sources": [
+        "github-ai-pentest-llm",
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-06-18T05:59:43Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 50
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-9CB143A5",
+      "entity_name": "zeroc00I/DontFeedTheAI",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "zeroc00i/dontfeedtheai",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=688] Transparent anonymization proxy for AI-assisted pentesting. Strips IPs, credentials, hostnames and PII before they reach any LLM (Claude, OpenAI, OpenRouter). Local Ollama + regex detection. Per-engagement vault.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/zeroc00I/DontFeedTheAI",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-07-08T03:38:44Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 688
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-A5AC94C0",
+      "entity_name": "0x7556/kali_mcp",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "0x7556/kali_mcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=72] Kali AI Pentest MCP tools 渗透测试工具集",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/0x7556/kali_mcp",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "",
+        "pushed_at": "2026-06-07T09:57:23Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 72
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-A650163A",
+      "entity_name": "kac89/vulnrepo",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "kac89/vulnrepo",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=592] VULNRΞPO - Free vulnerability report generator and repository, end-to-end encrypted! Templates of issues, CWE,CVE,MITRE ATT&CK,PCI DSS, import Nmap/Nessus/Burp/OpenVAS/Bugcrowd/Trivy, Jira export, TXT/JSON/MARKDOWN/HTML/DOCX, attachments, automatic changelog,",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/kac89/vulnrepo",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2026-12-19T20:35:13Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 592
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-A9509D1B",
+      "entity_name": "sfz009900/kalilinuxmcp",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "sfz009900/kalilinuxmcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=54] kali linux mcp,pentest,penetration test",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/sfz009900/kalilinuxmcp",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2025-09-14T02:02:32Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 54
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-ACC694D1",
+      "entity_name": "MrMoshkovitz/gandalf-llm-pentester",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "mrmoshkovitz/gandalf-llm-pentester",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=116] Automated red-team toolkit for stress-testing LLM defences - Vector Attacks on LLMs (Gendalf Case Study)",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/MrMoshkovitz/gandalf-llm-pentester",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Jupyter Notebook",
+        "pushed_at": "2025-07-30T14:37:55Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 116
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-AE803F39",
+      "entity_name": "yee-yore/DorkAgent",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "yee-yore/dorkagent",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=344] 🤖 LLM-powered agent for automated Google Dorking in bug hunting & pentesting.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/yee-yore/DorkAgent",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-08-24T14:43:47Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 344
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-C36CDC43",
+      "entity_name": "appsecco/vulnerable-mcp-servers-lab",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "appsecco/vulnerable-mcp-servers-lab",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=291] A collection of servers which are deliberately vulnerable to learn Pentesting MCP Servers.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/appsecco/vulnerable-mcp-servers-lab",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "JavaScript",
+        "pushed_at": "2025-12-18T12:07:51Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 291
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-C9DB6EE6",
+      "entity_name": "H-mmer/pentest-agents",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "h-mmer/pentest-agents",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=1473] Bug bounty agent framework for Claude Code, Codex, Gemini, Cursor, Windsurf, Copilot, and OpenClaw — 48 agents, 26 commands, 19 CLI tools, 2 MCP servers, autonomous hunt loops, exploit chain builder.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/H-mmer/pentest-agents",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-06-12T08:59:58Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 1473
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-D04D9897",
+      "entity_name": "uphiago/recon-skills",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "uphiago/recon-skills",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=1541] Recon & pentest skill pack. CORS, XSS, SQLi, SSRF, RCE, WordPress, MCP, cloud, subdomain takeover, and more. Field-tested. MIT. Full write-up at hiago.sh",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/uphiago/recon-skills",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-11-07T03:45:14Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 1541
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-D4852F7B",
+      "entity_name": "DMontgomery40/pentest-mcp",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "dmontgomery40/pentest-mcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=151] NOT for educational purposes: An MCP server for professional penetration testers including STDIO/HTTP/SSE support, nmap, go/dirbuster, nikto, JtR, hashcat, wordlist building, and more.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/DMontgomery40/pentest-mcp",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "TypeScript",
+        "pushed_at": "2026-10-30T18:24:03Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 151
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-D8A4CFE6",
+      "entity_name": "bcyw/ARTEX",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "bcyw/artex",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=56] ARTEX - LLM multi-agent autonomous pentest system (Go + embedded Next.js + SQLite)",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/bcyw/ARTEX",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Go",
+        "pushed_at": "2026-11-27T11:00:12Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 56
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-DA2EC04C",
+      "entity_name": "simon-p-j-r/LLM4Pentest",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "simon-p-j-r/llm4pentest",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=411] AI 渗透/安全工具候选仓库线索。",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/simon-p-j-r/LLM4Pentest",
+      "sources": [
+        "github-ai-pentest-llm"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-29T03:14:14Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 411
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:40+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-DDFBA55B",
+      "entity_name": "AaronCaiii/AgenticPentest",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "aaroncaiii/agenticpentest",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=84] Agent-powered red team testing workbench with asset mapping, threat modeling, multi-agent workflows, cloud assessment, reports and MCP.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/AaronCaiii/AgenticPentest",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "JavaScript",
+        "pushed_at": "2026-11-29T13:36:20Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 84
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-DFF5628A",
+      "entity_name": "0x4m4/hexstrike-ai",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "0x4m4/hexstrike-ai",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=17170] HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-llm",
+      "source_url": "https://github.com/0x4m4/hexstrike-ai",
+      "sources": [
+        "github-ai-pentest-llm",
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-08-03T14:33:09Z",
+        "query": "pentest llm in:name,description stars:>30",
+        "stars": 17170
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:40+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:40+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-E016567C",
+      "entity_name": "skyvanguard/awesome-ai-pentesting",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "skyvanguard/awesome-ai-pentesting",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=165] A curated list of AI-powered pentesting tools, frameworks, MCP servers, and resources for autonomous cybersecurity operations",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/skyvanguard/awesome-ai-pentesting",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-12-27T17:04:24Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 165
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-E18F334A",
+      "entity_name": "sspsec/Scan-Spring-GO",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "sspsec/scan-spring-go",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=301] Spring Boot & Spring Framework vulnerability scanner (17 modules + MCP server for AI-assisted pentesting) written in Go",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/sspsec/Scan-Spring-GO",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Go",
+        "pushed_at": "2026-11-26T09:21:54Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 301
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-E2E30B79",
+      "entity_name": "halilkirazkaya/pentester-mcp",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "halilkirazkaya/pentester-mcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=65] Elevate your AI assistants (like Claude & Cursor) into autonomous cybersecurity experts. Pentester-MCP integrates 200+ pentesting tools via the Model Context Protocol (MCP) using a secure Docker sandbox.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/halilkirazkaya/pentester-mcp",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-11-18T12:12:41Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 65
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    },
+    {
+      "fp_id": "AISIG-LEAD-EB362811",
+      "entity_name": "RamKansal/pentestMCP",
+      "category": "AI_ATTACK_CANDIDATE",
+      "feature_type": "REPO_LEAD",
+      "match_mode": "reference",
+      "pattern": "ramkansal/pentestmcp",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "CANDIDATE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "[GitHub Stars=125] pentestMCP: AI-Powered Penetration Testing via MCP, an MCP designed for penetration testers.",
+      "noise_guard": "仅作人工研判候选线索，不进入 WAF/PROXY/EDR 自动检测规则；提炼出明确静态特征后再升入基线库",
+      "source_id": "github-ai-pentest-mcp",
+      "source_url": "https://github.com/RamKansal/pentestMCP",
+      "sources": [
+        "github-ai-pentest-mcp"
+      ],
+      "extra": {
+        "language": "Python",
+        "pushed_at": "2026-09-25T14:10:41Z",
+        "query": "pentest mcp in:name,description stars:>30",
+        "stars": 125
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:42+08:00",
+      "last_verified": "2026-12-29T11:18:42+08:00",
+      "updated_at": "2026-12-29T11:18:42+08:00"
+    }
+  ]
+}

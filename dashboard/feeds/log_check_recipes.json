@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-29T12:06:52+08:00",
+  "count": 4,
+  "recipes": [
+    {
+      "recipe_id": "RCP-EDR-AI-MALWARE-AND-TOOLS",
+      "title": "EDR 排查 AI 渗透工具、AI 驱动恶意软件与本地推理滥用",
+      "target_categories": [
+        "AI_PENTEST_TOOL",
+        "AI_MALWARE",
+        "LOCAL_INFERENCE_SVC"
+      ],
+      "log_source": "EDR_PROCESS",
+      "static_fields": [
+        "process.name",
+        "process.command_line",
+        "file.name"
+      ],
+      "behavior_hint": "结合 edr_ai_tools.csv 检出已知 AI 攻击工具与恶意软件产物；对非研发/非浏览器进程访问 11434 或 huggingface.co 推理端点重点调查。",
+      "spl_template": "index=edr EventCode=1 | search CommandLine=\"*pentestgpt*\" OR CommandLine=\"*hexstrike*\" OR Image=\"*llama-server*\" OR FileName=\"target_file_list.log\" | stats values(CommandLine) AS cmds, count by host, user, ParentImage",
+      "kql_template": "process.command_line : (*pentestgpt* OR *hexstrike*) OR file.name : (target_file_list.log OR AI_generator*.exe OR AI_image_generator*.pif)",
+      "sigma_hint": "logsource: category=process_creation; condition: selection_ai_attack_tool or selection_ai_malware_artifact",
+      "updated_at": "2026-12-29T11:23:32+08:00"
+    },
+    {
+      "recipe_id": "RCP-NDR-AI-INFRA-EXPLOIT",
+      "title": "NDR / WAF 排查 AI 推理设施漏洞利用与横向扫描（Langflow / Ray / Ollama / ComfyUI）",
+      "target_categories": [
+        "LOCAL_INFERENCE_SVC"
+      ],
+      "log_source": "NDR_HTTP",
+      "static_fields": [
+        "dst_port",
+        "http.uri",
+        "src_ip",
+        "dst_ip",
+        "http.method"
+      ],
+      "behavior_hint": "重点监测 CVE-2025-3248 (/api/v1/validate/code)、Ray 8265 (/api/jobs/)、Ollama 11434 (/api/pull / /api/tags) 与 ComfyUI 8188 (/prompt)；非管理网段访问立即告警。",
+      "spl_template": "index=ndr (like(uri_path, \"%/api/v1/validate/code%\") OR like(uri_path, \"%/api/jobs/%\") OR like(uri_path, \"%/api/pull%\") OR (dest_port IN (11434, 8188, 8265) AND src_ip!=dest_ip)) | stats count, dc(dest_ip) AS target_hosts by src_ip, dest_port, uri_path",
+      "kql_template": "(url.path : (*/api/v1/validate/code* OR */api/jobs/* OR */api/pull* OR */prompt*) OR destination.port : (11434 OR 8188 OR 8265)) AND NOT source.ip : 127.0.0.1",
+      "sigma_hint": "logsource: category=webserver; condition: selection_ai_exploit_paths",
+      "updated_at": "2026-12-29T11:16:47+08:00"
+    },
+    {
+      "recipe_id": "RCP-WAF-AGENTIC-FRAMEWORK",
+      "title": "WAF / CDN 拦截与排查 AI 攻击框架入站流量（ARTEX / HexStrike / CyberStrikeAI）",
+      "target_categories": [
+        "AI_PENTEST_TOOL",
+        "AI_ATTACK_INFRA"
+      ],
+      "log_source": "WAF_ACCESS",
+      "static_fields": [
+        "http.user_agent",
+        "http.uri",
+        "http.request.headers",
+        "src_ip"
+      ],
+      "behavior_hint": "将 waf_ai_agents.csv 中 intent_tier=MALICIOUS 的攻击框架 UA 与 threatdefence-waf-signatures 规则接入 WAF；对命中 block 级特征或攻击源 IP 的请求直接拦截并留痕。",
+      "spl_template": "index=waf_access | lookup waf_ai_agents.csv pattern AS user_agent OUTPUT entity_name intent_tier soc_action | where intent_tier=\"MALICIOUS\" OR soc_action=\"BLOCK_CANDIDATE\" | stats count, dc(uri) AS uniq_uri by src_ip, entity_name, user_agent",
+      "kql_template": "user_agent.original : (*artex-readonly* OR *artex-pentest* OR *HexStrike* OR *CyberStrikeAI/* OR *CLPZ-*)",
+      "sigma_hint": "logsource: category=webserver; condition: selection_agentic_ua or selection_attack_uri",
+      "updated_at": "2026-12-29T11:16:47+08:00"
+    },
+    {
+      "recipe_id": "RCP-WAF-AI-BOT-SPOOF",
+      "title": "WAF 核验伪造 AI 爬虫 UA 绕过攻击",
+      "target_categories": [
+        "AI_BOT_AGENT"
+      ],
+      "log_source": "WAF_ACCESS",
+      "static_fields": [
+        "http.user_agent",
+        "src_ip",
+        "http.uri",
+        "http.status"
+      ],
+      "behavior_hint": "匹配 GPTBot / ClaudeBot / PerplexityBot UA 后，用 waf_bot_ip_ranges.csv 比对 src_ip；若不在官方网段内则判定为伪造 UA 绕过扫描。",
+      "spl_template": "index=waf_access (user_agent=\"*GPTBot*\" OR user_agent=\"*ClaudeBot*\" OR user_agent=\"*PerplexityBot*\") | lookup waf_bot_ip_ranges.csv pattern AS src_ip OUTPUT entity_name AS verified_bot | where isnull(verified_bot) | stats count, dc(uri) AS uniq_uri, count(eval(status==404)) AS cnt_404 by src_ip, user_agent",
+      "kql_template": "user_agent.original : (*GPTBot* OR *ClaudeBot* OR *PerplexityBot*) AND (http.response.status_code : 404 OR url.path : (*admin* OR *.env*))",
+      "sigma_hint": "logsource: category=webserver; condition: selection_ai_ua and not verified_official_ip",
+      "updated_at": "2026-12-29T11:16:47+08:00"
+    }
+  ]
+}

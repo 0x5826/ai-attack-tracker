@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+dev-test/
+tmp_*.json
+outbox/sent/
+outbox/telegram_msg.txt
+data/sigfeed.db-wal
+data/sigfeed.db-shm
+data/raw/
+data/evidence/
+data/staging/
+dist/
+venv/
+.venv/

@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 攻击指纹追踪看板</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f8cff'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='30' font-weight='800' letter-spacing='-1' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
+<script>
+(function(){try{var p=localStorage.getItem("as_theme_mode")||"auto";var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");var t=p==="auto"?(m&&!m.matches?"light":"dark"):p;document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #182032;
+    --surface-hover: #1d273d;
+    --border: #243047;
+    --border-strong: #32415f;
+    --text: #e6edf7;
+    --text-muted: #93a4bd;
+    --text-dim: #6c7e99;
+    --accent: #4f8cff;
+    --accent-soft: rgba(79, 140, 255, 0.14);
+    --crit: #ff4d5a;
+    --crit-bg: rgba(255, 77, 90, 0.14);
+    --high: #ff9442;
+    --high-bg: rgba(255, 148, 66, 0.14);
+    --med: #f2c94c;
+    --med-bg: rgba(242, 201, 76, 0.14);
+    --low: #3ec985;
+    --low-bg: rgba(62, 201, 133, 0.14);
+    --ai: #b678ff;
+    --ai-bg: rgba(182, 120, 255, 0.16);
+    --cyan: #38bdf8;
+    --cyan-bg: rgba(56, 189, 248, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #f1f5fb;
+    --border: #dfe5f0;
+    --border-strong: #c7d2e3;
+    --text: #141c2c;
+    --text-muted: #526178;
+    --text-dim: #7b8aa2;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --crit: #dc2626;
+    --crit-bg: rgba(220, 38, 38, 0.10);
+    --high: #c2410c;
+    --high-bg: rgba(194, 65, 12, 0.10);
+    --med: #a16207;
+    --med-bg: rgba(161, 98, 7, 0.10);
+    --low: #15803d;
+    --low-bg: rgba(21, 128, 61, 0.10);
+    --ai: #7c3aed;
+    --ai-bg: rgba(124, 58, 237, 0.11);
+    --cyan: #0284c7;
+    --cyan-bg: rgba(2, 132, 199, 0.10);
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.drawer-open, body.modal-open { overflow: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select { font-family: inherit; }
+
+  .container {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 20px 22px 48px;
+  }
+
+  /* Header */
+  header.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .brand-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s, background 0.15s;
+  }
+  .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .kpi-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
+  .kpi-card.kpi-crit .kpi-value { color: var(--crit); }
+  .kpi-card.kpi-high .kpi-value { color: var(--high); }
+  .kpi-card.kpi-ai .kpi-value { color: var(--ai); }
+  .kpi-card.kpi-cyan .kpi-value { color: var(--cyan); }
+
+  /* Tabs */
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+  .tab-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Filter Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 280px;
+    min-width: 200px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .filter-select {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    outline: none;
+    cursor: pointer;
+  }
+  .filter-select:focus { border-color: var(--accent); }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .quick-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .quick-chip:hover { color: var(--text); border-color: var(--border-strong); }
+  .quick-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .result-info {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tables */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.data-table thead th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.data-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+  table.data-table tbody tr.clickable { cursor: pointer; }
+  table.data-table tbody tr:last-child { border-bottom: none; }
+  table.data-table tbody tr:hover { background: var(--surface-hover); }
+  table.data-table td {
+    padding: 10px 12px;
+    vertical-align: top;
+  }
+  .mono {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .pattern-cell {
+    max-width: 360px;
+    word-break: break-all;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .copy-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+  .copy-btn.copied { color: var(--low); border-color: var(--low); }
+  .entity-name {
+    font-weight: 600;
+    color: var(--text);
+    max-width: 240px;
+    word-break: break-word;
+  }
+  .entity-sub {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    margin-top: 2px;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  .b-crit { background: var(--crit-bg); color: var(--crit); }
+  .b-high { background: var(--high-bg); color: var(--high); }
+  .b-med { background: var(--med-bg); color: var(--med); }
+  .b-low { background: var(--low-bg); color: var(--low); }
+  .b-ai { background: var(--ai-bg); color: var(--ai); }
+  .b-cyan { background: var(--cyan-bg); color: var(--cyan); }
+  .b-accent { background: var(--accent-soft); color: var(--accent); }
+  .b-muted { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .page-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Cards Grid (Frameworks & Recipes) */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1100px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .fw-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fw-card:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .fw-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .fw-title { font-size: 14.5px; font-weight: 700; word-break: break-word; }
+  .fw-count { font-size: 18px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .fw-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .section-stack { display: flex; flex-direction: column; gap: 14px; }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .recipe-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .recipe-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .recipe-title { font-size: 15px; font-weight: 700; }
+  .code-block {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    color: var(--text);
+  }
+  .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  /* Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.62);
+    display: none;
+    justify-content: flex-end;
+    z-index: 100;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: min(620px, 100%);
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .drawer-title { font-size: 16px; font-weight: 700; margin: 0; word-break: break-word; }
+  .drawer-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-family: var(--mono); }
+  .drawer-body {
+    padding: 18px 20px 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 520px) { .kv-grid { grid-template-columns: 1fr; } }
+  .kv-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .kv-label { font-size: 11px; color: var(--text-dim); margin-bottom: 3px; }
+  .kv-val { font-size: 13px; font-weight: 600; word-break: break-word; }
+  .detail-block h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .detail-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* Modal (Data API) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(820px, 100%);
+    max-height: 86vh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .modal-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+  .modal-body {
+    padding: 16px 20px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .empty-state {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">AS</div>
+      <div>
+        <h1>AI 攻击指纹追踪看板</h1>
+        <div class="brand-meta" id="brandMeta">静态指纹库本地预览</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="meta-pill" id="sourceHealthPill">数据源 -</span>
+      <span class="meta-pill" id="updatedPill">更新 -</span>
+      <button class="btn" id="btnApiModal" type="button">订阅接口</button>
+      <button class="btn" id="btnTheme" type="button">主题</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid">
+    <div class="kpi-card kpi-crit" data-kpi="attack_core">
+      <div class="kpi-label">核心攻击指纹</div>
+      <div class="kpi-value" id="kpiAttack">-</div>
+      <div class="kpi-sub">不含规则索引与候选线索</div>
+    </div>
+    <div class="kpi-card kpi-high" data-kpi="malicious">
+      <div class="kpi-label">高危恶意特征</div>
+      <div class="kpi-value" id="kpiMalicious">-</div>
+      <div class="kpi-sub">含建议阻断与告警级</div>
+    </div>
+    <div class="kpi-card kpi-cyan" data-kpi="ip_only">
+      <div class="kpi-label">攻击源 IP</div>
+      <div class="kpi-value" id="kpiIpHash">-</div>
+      <div class="kpi-sub">已观测攻击基础设施 IP 与网段</div>
+    </div>
+    <div class="kpi-card kpi-ai" data-kpi="sigma">
+      <div class="kpi-label">Sigma 规则索引</div>
+      <div class="kpi-value" id="kpiSigma">-</div>
+      <div class="kpi-sub">社区 AI 攻击行为检测规则</div>
+    </div>
+    <div class="kpi-card" data-kpi="candidate">
+      <div class="kpi-label">隔离候选线索</div>
+      <div class="kpi-value" id="kpiCandidate">-</div>
+      <div class="kpi-sub">仅作研判，不进检测规则</div>
+    </div>
+  </section>
+
+  <nav class="nav-tabs">
+    <div class="tab-group" role="tablist">
+      <button class="tab-btn active" data-tab="search" type="button">指纹检索</button>
+      <button class="tab-btn" data-tab="frameworks" type="button">攻击框架</button>
+      <button class="tab-btn" data-tab="recipes" type="button">检测模板与规则</button>
+      <button class="tab-btn" data-tab="sources" type="button">源状态与变更</button>
+    </div>
+    <div class="tab-actions">
+      <button class="btn" id="btnExportCsv" type="button">导出筛选 CSV</button>
+      <button class="btn" id="btnResetFilters" type="button">重置筛选</button>
+    </div>
+  </nav>
+
+  <!-- Tab 1: Search -->
+  <section id="tab-search">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <input id="qInput" class="search-input" type="search" placeholder="搜索指纹 ID、攻击框架、特征值、描述、MITRE ATT&CK 或来源..." autocomplete="off">
+        <select id="fCategory" class="filter-select" aria-label="分类">
+          <option value="">全部分类</option>
+        </select>
+        <select id="fFeatureType" class="filter-select" aria-label="特征类型">
+          <option value="">全部特征类型</option>
+        </select>
+        <select id="fIntent" class="filter-select" aria-label="意图等级">
+          <option value="">全部意图等级</option>
+          <option value="MALICIOUS">恶意攻击</option>
+          <option value="DUAL_USE">双刃工具</option>
+          <option value="CANDIDATE">候选线索</option>
+          <option value="NEUTRAL_INFRA">伪造校验基线</option>
+        </select>
+        <select id="fAction" class="filter-select" aria-label="处置建议">
+          <option value="">全部处置建议</option>
+          <option value="BLOCK_CANDIDATE">建议阻断</option>
+          <option value="ALERT">告警</option>
+          <option value="HUNT">狩猎</option>
+          <option value="ENRICH">富化</option>
+        </select>
+        <select id="fLogSource" class="filter-select" aria-label="日志源">
+          <option value="">全部日志源</option>
+        </select>
+        <select id="fSource" class="filter-select" aria-label="采集源">
+          <option value="">全部采集源</option>
+        </select>
+      </div>
+      <div class="chip-row">
+        <button class="quick-chip" data-preset="waf_block" type="button">WAF 高信噪阻断</button>
+        <button class="quick-chip" data-preset="ua" type="button">攻击框架 UA</button>
+        <button class="quick-chip" data-preset="ip" type="button">攻击源 IP</button>
+        <button class="quick-chip" data-preset="path" type="button">利用路径与端点</button>
+        <button class="quick-chip" data-preset="edr" type="button">EDR 进程与产物</button>
+        <button class="quick-chip" data-preset="spoof" type="button">伪造 UA 校验网段</button>
+        <button class="quick-chip" data-preset="candidate" type="button">候选仓库线索</button>
+        <span class="result-info" id="resultInfo">共 0 条</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>名称与分类</th>
+              <th>特征值</th>
+              <th>类型与匹配</th>
+              <th>意图</th>
+              <th>处置建议</th>
+              <th>置信度</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody id="fpTbody"></tbody>
+        </table>
+      </div>
+      <div id="fpEmpty" class="empty-state hidden">没有符合当前筛选条件的指纹。</div>
+      <div class="pagination">
+        <span id="pageMeta">第 0 / 0 页</span>
+        <div class="page-controls">
+          <button class="btn btn-sm" id="btnPrevPage" type="button">上一页</button>
+          <button class="btn btn-sm" id="btnNextPage" type="button">下一页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 2: Frameworks -->
+  <section id="tab-frameworks" class="hidden">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <input id="fwSearch" class="search-input" type="search" placeholder="筛选攻击框架名称（例如 artex、hexstrike、cyberstrikeai、clpz）..." autocomplete="off">
+        <span class="result-info" id="fwResultInfo">0 个框架</span>
+      </div>
+    </div>
+    <div class="cards-grid" id="fwGrid"></div>
+  </section>
+
+  <!-- Tab 3: Recipes & Sigma -->
+  <section id="tab-recipes" class="hidden">
+    <div class="section-stack">
+      <div>
+        <h3 class="section-title">日志检查模板</h3>
+        <div class="section-stack" id="recipesList"></div>
+      </div>
+      <div>
+        <h3 class="section-title">内置静态 Sigma 规则</h3>
+        <div class="section-stack" id="sigmaBuiltins"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 4: Source Health & Changes -->
+  <section id="tab-sources" class="hidden">
+    <div class="section-stack">
+      <div class="panel">
+        <div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px;">上游采集源健康状态</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>采集源</th>
+                <th>状态</th>
+                <th>有效链接</th>
+                <th>本次拉取</th>
+                <th>新增 / 更新 / 废弃</th>
+                <th>最近运行时间</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody id="sourcesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-weight:700;font-size:14px;">最新批次变更样本</span>
+          <span class="mono" style="color:var(--text-muted);" id="batchIdMeta"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>类型</th>
+                <th>编号</th>
+                <th>特征类型</th>
+                <th>特征值</th>
+                <th>名称</th>
+                <th>时间</th>
+              </tr>
+            </thead>
+            <tbody id="changesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Detail Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title" id="dTitle">-</h2>
+        <div class="drawer-sub" id="dId">-</div>
+      </div>
+      <button class="btn btn-sm" id="btnCloseDrawer" type="button">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+</div>
+
+<!-- Data API Modal -->
+<div class="modal-backdrop" id="apiModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>订阅文件与 SHA-256 校验</h2>
+      <button class="btn btn-sm" id="btnCloseApiModal" type="button">关闭</button>
+    </div>
+    <div class="modal-body" id="apiModalBody"></div>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const DATA = window.__SIGFEED_DATA__ || { manifest: {}, fingerprints: [], recipes: [], sigma_files: [], changes: [], changes_total: 0 };
+  const MANIFEST = DATA.manifest || {};
+  const ALL_FPS = Array.isArray(DATA.fingerprints) ? DATA.fingerprints : [];
+  const RECIPES = Array.isArray(DATA.recipes) ? DATA.recipes : [];
+  const SIGMA_FILES = Array.isArray(DATA.sigma_files) ? DATA.sigma_files : [];
+  const CHANGES = Array.isArray(DATA.changes) ? DATA.changes : [];
+  const PAGE_SIZE = 50;
+
+  const CAT_LABEL = {
+    AI_PENTEST_TOOL: "AI 攻击工具",
+    AI_ATTACK_INFRA: "攻击基础设施",
+    AI_MALWARE: "AI 恶意软件",
+    LOCAL_INFERENCE_SVC: "推理服务漏洞",
+    LLM_API_INFRA: "API 滥用向量",
+    AI_SDK_CLIENT: "SDK 客户端",
+    AI_BOT_AGENT: "伪造校验基线",
+    AI_ATTACK_CANDIDATE: "候选线索",
+  };
+  const FTYPE_LABEL = {
+    USER_AGENT: "UA 标识",
+    IP_ADDR: "IP 地址",
+    IP_CIDR: "CIDR 网段",
+    DOMAIN_SNI: "域名",
+    URL: "URL",
+    API_PATH: "请求路径",
+    HTTP_HEADER: "HTTP 头",
+    PORT_BANNER: "端口特征",
+    CLI_PATTERN: "命令行",
+    PROCESS_NAME: "进程名",
+    FILE_HASH: "文件哈希",
+    FILE_ARTIFACT: "文件产物",
+    PAYLOAD_STRING: "载荷特征串",
+    JA4: "JA4 指纹",
+    SIGMA_REF: "Sigma 规则",
+    REPO_LEAD: "仓库线索",
+  };
+  const INTENT_LABEL = {
+    MALICIOUS: "恶意攻击",
+    DUAL_USE: "双刃工具",
+    NEUTRAL_INFRA: "校验基线",
+    CANDIDATE: "候选线索",
+  };
+  const ACTION_LABEL = {
+    BLOCK_CANDIDATE: "建议阻断",
+    ALERT: "告警",
+    HUNT: "狩猎",
+    ENRICH: "富化",
+  };
+  const MODE_LABEL = {
+    exact: "精确",
+    prefix: "前缀",
+    contains: "包含",
+    regex: "正则",
+    ip_cidr: "网段",
+    port_path: "端口路径",
+    reference: "索引",
+  };
+
+  const state = {
+    tab: "search",
+    q: "",
+    category: "",
+    featureType: "",
+    intent: "",
+    action: "",
+    logSource: "",
+    source: "",
+    preset: "",
+    kpi: "",
+    page: 1,
+    filtered: [],
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function formatBytes(n) {
+    const v = Number(n || 0);
+    if (v >= 1024 * 1024) return (v / (1024 * 1024)).toFixed(2) + " MB";
+    if (v >= 1024) return (v / 1024).toFixed(1) + " KB";
+    return v + " B";
+  }
+
+  function intentBadgeClass(v) {
+    if (v === "MALICIOUS") return "b-crit";
+    if (v === "DUAL_USE") return "b-high";
+    if (v === "CANDIDATE") return "b-ai";
+    return "b-muted";
+  }
+
+  function actionBadgeClass(v) {
+    if (v === "BLOCK_CANDIDATE") return "b-crit";
+    if (v === "ALERT") return "b-high";
+    if (v === "HUNT") return "b-accent";
+    return "b-muted";
+  }
+
+  function confBadgeClass(v) {
+    if (v === "HIGH") return "b-low";
+    if (v === "MEDIUM") return "b-med";
+    return "b-muted";
+  }
+
+  function copyText(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = "已复制";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove("copied");
+      }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function initTheme() {
+    const btn = document.getElementById("btnTheme");
+    const modes = ["auto", "dark", "light"];
+    const labelMap = { auto: "主题：自动", dark: "主题：深色", light: "主题：浅色" };
+    function apply(mode) {
+      const m = modes.includes(mode) ? mode : "auto";
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = m === "auto" ? (prefersDark ? "dark" : "light") : m;
+      btn.textContent = labelMap[m];
+      try { localStorage.setItem("as_theme_mode", m); } catch (e) {}
+    }
+    let cur = "auto";
+    try { cur = localStorage.getItem("as_theme_mode") || "auto"; } catch (e) {}
+    apply(cur);
+    btn.addEventListener("click", () => {
+      const idx = modes.indexOf(cur);
+      cur = modes[(idx + 1) % modes.length];
+      apply(cur);
+    });
+  }
+
+  function initHeaderAndKpis() {
+    const health = Array.isArray(MANIFEST.source_health) ? MANIFEST.source_health : [];
+    const okCnt = health.filter((h) => h.status === "OK").length;
+    document.getElementById("sourceHealthPill").textContent = "数据源 " + okCnt + "/" + health.length + " 正常";
+    const ts = String(MANIFEST.generated_at || "").replace("T", " ").slice(0, 19);
+    document.getElementById("updatedPill").textContent = "更新 " + (ts || "-");
+    document.getElementById("brandMeta").textContent =
+      "全库有效 " + (MANIFEST.active_fingerprints || ALL_FPS.length) + " 条 · 模板 " + (MANIFEST.log_recipes || RECIPES.length) + " 套";
+
+    const byF = MANIFEST.by_feature_type || {};
+    const byI = MANIFEST.by_intent_tier || {};
+    document.getElementById("kpiAttack").textContent = MANIFEST.attack_fingerprints || 0;
+    document.getElementById("kpiMalicious").textContent = byI.MALICIOUS || 0;
+    document.getElementById("kpiIpHash").textContent = ALL_FPS.filter((x) => x.ft === "IP_ADDR" || (x.ft === "IP_CIDR" && x.cat === "AI_ATTACK_INFRA")).length;
+    document.getElementById("kpiSigma").textContent = MANIFEST.sigma_rules_indexed || (byF.SIGMA_REF || 0);
+    document.getElementById("kpiCandidate").textContent = MANIFEST.candidate_leads || (byF.REPO_LEAD || 0);
+
+    document.querySelectorAll(".kpi-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.kpi;
+        resetFilterValues();
+        if (state.kpi === key) {
+          state.kpi = "";
+        } else {
+          state.kpi = key;
+          if (key === "malicious") state.intent = "MALICIOUS";
+          else if (key === "sigma") state.featureType = "SIGMA_REF";
+          else if (key === "candidate") state.featureType = "REPO_LEAD";
+        }
+        syncFilterInputs();
+        switchTab("search");
+        applyFilters();
+      });
+    });
+  }
+
+  function populateFilterOptions() {
+    const cats = [...new Set(ALL_FPS.map((x) => x.cat))].sort();
+    const fts = [...new Set(ALL_FPS.map((x) => x.ft))].sort();
+    const logs = [...new Set(ALL_FPS.flatMap((x) => x.ls || []))].sort();
+    const srcs = [...new Set(ALL_FPS.flatMap((x) => x.srcs || [x.src]))].sort();
+
+    const addOpts = (selId, vals, labelMap) => {
+      const el = document.getElementById(selId);
+      vals.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = labelMap ? (labelMap[v] || v) : v;
+        el.appendChild(opt);
+      });
+    };
+    addOpts("fCategory", cats, CAT_LABEL);
+    addOpts("fFeatureType", fts, FTYPE_LABEL);
+    addOpts("fLogSource", logs, null);
+    addOpts("fSource", srcs, null);
+  }
+
+  function resetFilterValues() {
+    state.q = "";
+    state.category = "";
+    state.featureType = "";
+    state.intent = "";
+    state.action = "";
+    state.logSource = "";
+    state.source = "";
+    state.preset = "";
+    state.kpi = "";
+    state.page = 1;
+  }
+
+  function syncFilterInputs() {
+    document.getElementById("qInput").value = state.q;
+    document.getElementById("fCategory").value = state.category;
+    document.getElementById("fFeatureType").value = state.featureType;
+    document.getElementById("fIntent").value = state.intent;
+    document.getElementById("fAction").value = state.action;
+    document.getElementById("fLogSource").value = state.logSource;
+    document.getElementById("fSource").value = state.source;
+    document.querySelectorAll(".quick-chip").forEach((b) => {
+      b.classList.toggle("active", b.dataset.preset === state.preset);
+    });
+    document.querySelectorAll(".kpi-card").forEach((c) => {
+      c.classList.toggle("active", c.dataset.kpi === state.kpi);
+    });
+  }
+
+  function matchesPreset(it, preset) {
+    if (!preset) return true;
+    if (preset === "waf_block") return it.it === "MALICIOUS" && (it.ls || []).includes("WAF_ACCESS") && (it.act === "BLOCK_CANDIDATE" || it.act === "ALERT");
+    if (preset === "ua") return it.ft === "USER_AGENT";
+    if (preset === "ip") return it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA");
+    if (preset === "path") return it.ft === "API_PATH" || it.ft === "PORT_BANNER" || it.ft === "URL";
+    if (preset === "edr") return (it.ft === "CLI_PATTERN" || it.ft === "PROCESS_NAME" || it.ft === "FILE_ARTIFACT") && (it.ls || []).includes("EDR_PROCESS");
+    if (preset === "spoof") return it.cat === "AI_BOT_AGENT";
+    if (preset === "candidate") return it.ft === "REPO_LEAD" || it.it === "CANDIDATE";
+    return true;
+  }
+
+  function matchesKpi(it, kpi) {
+    if (!kpi) return true;
+    if (kpi === "attack_core") {
+      return ["AI_PENTEST_TOOL", "AI_ATTACK_INFRA", "AI_MALWARE", "LOCAL_INFERENCE_SVC"].includes(it.cat)
+        && it.ft !== "REPO_LEAD" && it.ft !== "SIGMA_REF";
+    }
+    if (kpi === "ip_only") return it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA");
+    return true;
+  }
+
+  function applyFilters() {
+    const q = state.q.trim().toLowerCase();
+    const out = [];
+    for (let i = 0; i < ALL_FPS.length; i++) {
+      const it = ALL_FPS[i];
+      if (state.category && it.cat !== state.category) continue;
+      if (state.featureType && it.ft !== state.featureType) continue;
+      if (state.intent && it.it !== state.intent) continue;
+      if (state.action && it.act !== state.action) continue;
+      if (state.logSource && !(it.ls || []).includes(state.logSource)) continue;
+      if (state.source && !(it.srcs || [it.src]).includes(state.source)) continue;
+      if (!matchesPreset(it, state.preset)) continue;
+      if (!matchesKpi(it, state.kpi)) continue;
+      if (q) {
+        const hay = it._q;
+        if (!hay.includes(q)) continue;
+      }
+      out.push(it);
+    }
+    state.filtered = out;
+    const totalPages = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    renderTable();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("fpTbody");
+    const empty = document.getElementById("fpEmpty");
+    const total = state.filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    document.getElementById("resultInfo").textContent = "共 " + total + " 条";
+    document.getElementById("pageMeta").textContent = "第 " + state.page + " / " + totalPages + " 页（每页 " + PAGE_SIZE + " 条）";
+    document.getElementById("btnPrevPage").disabled = state.page <= 1;
+    document.getElementById("btnNextPage").disabled = state.page >= totalPages;
+
+    if (!total) {
+      tbody.innerHTML = "";
+      empty.classList.remove("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+    const start = (state.page - 1) * PAGE_SIZE;
+    const slice = state.filtered.slice(start, start + PAGE_SIZE);
+    tbody.innerHTML = slice.map((it) => {
+      const catLabel = CAT_LABEL[it.cat] || it.cat;
+      const ftLabel = FTYPE_LABEL[it.ft] || it.ft;
+      const modeLabel = MODE_LABEL[it.mm] || it.mm;
+      const srcCnt = (it.srcs || []).length;
+      const srcText = srcCnt > 1 ? it.src + " +" + (srcCnt - 1) : it.src;
+      return (
+        '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+        '<td class="mono" style="white-space:nowrap;color:var(--text-muted);">' + esc(it.id) + '</td>' +
+        '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(catLabel) + '</div></td>' +
+        '<td><div class="pattern-cell"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div></td>' +
+        '<td><span class="badge b-muted">' + esc(ftLabel) + '</span> <span style="font-size:11.5px;color:var(--text-dim);">' + esc(modeLabel) + '</span></td>' +
+        '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
+        '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
+        '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
+        '<td class="mono" style="color:var(--text-muted);font-size:11.5px;white-space:nowrap;">' + esc(srcText) + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+
+    tbody.querySelectorAll("button.copy-btn").forEach((b) => {
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        copyText(b.dataset.copy, b);
+      });
+    });
+    tbody.querySelectorAll("tr.clickable").forEach((tr) => {
+      tr.addEventListener("click", () => openDrawer(tr.dataset.id));
+    });
+  }
+
+  function openDrawer(fpId) {
+    const it = ALL_FPS.find((x) => x.id === fpId);
+    if (!it) return;
+    document.getElementById("dTitle").textContent = it.name;
+    document.getElementById("dId").textContent = it.id;
+
+    const ex = it.ex || {};
+    const extraRows = Object.keys(ex).filter((k) => ex[k] !== "" && ex[k] != null && !(Array.isArray(ex[k]) && !ex[k].length));
+    const url = safeUrl(it.url);
+    const attk = (it.ma || []).map((t) => '<span class="badge b-muted mono">' + esc(t) + '</span>').join("");
+    const atls = (it.ml || []).map((t) => '<span class="badge b-ai mono">' + esc(t) + '</span>').join("");
+    const logs = (it.ls || []).map((t) => '<span class="badge b-cyan mono">' + esc(t) + '</span>').join("");
+    const srcs = (it.srcs || [it.src]).map((s) => '<span class="badge b-muted mono">' + esc(s) + '</span>').join("");
+
+    const matchedRecipes = RECIPES.filter((r) => (r.target_categories || []).includes(it.cat));
+    const body = document.getElementById("drawerBody");
+    body.innerHTML =
+      '<div class="detail-block">' +
+        '<h4>特征值</h4>' +
+        '<div style="display:flex;align-items:flex-start;gap:8px;">' +
+          '<pre class="code-block" style="flex:1;">' + esc(it.pat) + '</pre>' +
+          '<button class="btn btn-sm" id="drawerCopyPat" type="button">复制</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kv-grid">' +
+        '<div class="kv-box"><div class="kv-label">分类</div><div class="kv-val">' + esc(CAT_LABEL[it.cat] || it.cat) + '</div></div>' +
+        '<div class="kv-box"><div class="kv-label">特征类型与匹配</div><div class="kv-val">' + esc(FTYPE_LABEL[it.ft] || it.ft) + ' / ' + esc(MODE_LABEL[it.mm] || it.mm) + '</div></div>' +
+        '<div class="kv-box"><div class="kv-label">意图等级</div><div class="kv-val"><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></div></div>' +
+        '<div class="kv-box"><div class="kv-label">处置建议</div><div class="kv-val"><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></div></div>' +
+        '<div class="kv-box"><div class="kv-label">置信度 / 误报风险</div><div class="kv-val">' + esc(it.conf) + ' / ' + esc(it.fp) + '</div></div>' +
+        '<div class="kv-box"><div class="kv-label">最近核验</div><div class="kv-val mono" style="font-size:12px;">' + esc((it.lv || "").replace("T", " ").slice(0, 19)) + '</div></div>' +
+      '</div>' +
+      '<div class="detail-block"><h4>说明</h4><p class="detail-text">' + esc(it.desc || "无补充说明") + '</p></div>' +
+      '<div class="detail-block"><h4>降噪与排查提示</h4><p class="detail-text">' + esc(it.guard || "无") + '</p></div>' +
+      '<div class="detail-block"><h4>适用日志源</h4><div class="tag-list">' + (logs || '<span class="badge b-muted">未标注</span>') + '</div></div>' +
+      '<div class="detail-block"><h4>MITRE 映射</h4><div class="tag-list">' + (attk + atls || '<span class="badge b-muted">无</span>') + '</div></div>' +
+      '<div class="detail-block"><h4>数据溯源</h4><div class="tag-list">' + srcs + '</div>' +
+        (url ? '<div style="margin-top:8px;font-size:12.5px;word-break:break-all;"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + '</a></div>' : '') +
+      '</div>' +
+      (extraRows.length
+        ? '<div class="detail-block"><h4>上游扩展字段</h4><pre class="code-block">' + esc(JSON.stringify(ex, null, 2)) + '</pre></div>'
+        : '') +
+      (matchedRecipes.length
+        ? '<div class="detail-block"><h4>关联日志检查模板</h4>' + matchedRecipes.map((r) => '<div style="font-size:12.5px;margin-bottom:6px;"><strong>' + esc(r.recipe_id) + '</strong> ' + esc(r.title) + '</div>').join("") + '</div>'
+        : '');
+
+    document.getElementById("drawerCopyPat").addEventListener("click", (e) => copyText(it.pat, e.currentTarget));
+    document.getElementById("drawerBackdrop").classList.add("open");
+    document.body.classList.add("drawer-open");
+  }
+
+  function closeDrawer() {
+    document.getElementById("drawerBackdrop").classList.remove("open");
+    document.body.classList.remove("drawer-open");
+  }
+
+  function renderFrameworks() {
+    const q = (document.getElementById("fwSearch").value || "").trim().toLowerCase();
+    const map = new Map();
+    ALL_FPS.forEach((it) => {
+      if (it.cat !== "AI_PENTEST_TOOL" && it.cat !== "AI_ATTACK_INFRA" && it.cat !== "AI_MALWARE") return;
+      if (it.ft === "SIGMA_REF" || it.ft === "REPO_LEAD") return;
+      const fw = (it.ex && it.ex.framework) ? String(it.ex.framework).trim() : "";
+      const keys = fw ? fw.split(/\s+/) : [];
+      if (!keys.length) return;
+      keys.forEach((k) => {
+        const key = k.toLowerCase();
+        if (!map.has(key)) map.set(key, { name: key, total: 0, ua: 0, ip: 0, path: 0, hash: 0, high: 0 });
+        const st = map.get(key);
+        st.total++;
+        if (it.ft === "USER_AGENT") st.ua++;
+        else if (it.ft === "IP_ADDR") st.ip++;
+        else if (it.ft === "API_PATH" || it.ft === "HTTP_HEADER") st.path++;
+        else if (it.ft === "FILE_HASH") st.hash++;
+        if (it.conf === "HIGH") st.high++;
+      });
+    });
+    const list = [...map.values()]
+      .filter((x) => !q || x.name.includes(q))
+      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+
+    document.getElementById("fwResultInfo").textContent = list.length + " 个框架";
+    document.getElementById("fwGrid").innerHTML = list.map((f) => (
+      '<div class="fw-card" data-fw="' + esc(f.name) + '">' +
+        '<div class="fw-head"><span class="fw-title mono">' + esc(f.name) + '</span><span class="fw-count">' + f.total + '</span></div>' +
+        '<div class="fw-stats">' +
+          '<span class="badge b-low">高置信 ' + f.high + '</span>' +
+          (f.ua ? '<span class="badge b-accent">UA ' + f.ua + '</span>' : '') +
+          (f.ip ? '<span class="badge b-cyan">IP ' + f.ip + '</span>' : '') +
+          (f.path ? '<span class="badge b-high">路径/头 ' + f.path + '</span>' : '') +
+          (f.hash ? '<span class="badge b-crit">哈希 ' + f.hash + '</span>' : '') +
+        '</div>' +
+      '</div>'
+    )).join("") || '<div class="empty-state">无匹配框架。</div>';
+
+    document.querySelectorAll(".fw-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        resetFilterValues();
+        state.q = card.dataset.fw;
+        syncFilterInputs();
+        switchTab("search");
+        applyFilters();
+      });
+    });
+  }
+
+  function renderRecipesAndSigma() {
+    document.getElementById("recipesList").innerHTML = RECIPES.map((r) => (
+      '<div class="recipe-card">' +
+        '<div class="recipe-head">' +
+          '<div><div class="recipe-title">' + esc(r.title) + '</div><div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">' + esc(r.recipe_id) + '</div></div>' +
+          '<span class="badge b-cyan mono">' + esc(r.log_source) + '</span>' +
+        '</div>' +
+        '<div class="detail-text">' + esc(r.behavior_hint) + '</div>' +
+        '<div class="tag-list">' + (r.static_fields || []).map((f) => '<span class="badge b-muted mono">' + esc(f) + '</span>').join("") + '</div>' +
+        (r.spl_template
+          ? '<div><div class="code-header"><span>SPL 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.spl_template) + '">复制</button></div><pre class="code-block">' + esc(r.spl_template) + '</pre></div>'
+          : '') +
+        (r.kql_template
+          ? '<div><div class="code-header"><span>KQL 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.kql_template) + '">复制</button></div><pre class="code-block">' + esc(r.kql_template) + '</pre></div>'
+          : '') +
+      '</div>'
+    )).join("") || '<div class="empty-state">暂无模板。</div>';
+
+    document.getElementById("sigmaBuiltins").innerHTML = SIGMA_FILES.map((s) => (
+      '<div class="recipe-card">' +
+        '<div class="code-header"><span class="mono" style="font-size:13px;color:var(--text);">sigma/' + esc(s.name) + '</span><button class="copy-btn" type="button" data-copy="' + esc(s.content) + '">复制</button></div>' +
+        '<pre class="code-block">' + esc(s.content) + '</pre>' +
+      '</div>'
+    )).join("") || '<div class="empty-state">暂无内置 Sigma 文件。</div>';
+
+    document.getElementById("tab-recipes").querySelectorAll(".copy-btn").forEach((b) => {
+      b.addEventListener("click", () => copyText(b.dataset.copy, b));
+    });
+  }
+
+  function renderSourcesAndChanges() {
+    const health = Array.isArray(MANIFEST.source_health) ? MANIFEST.source_health : [];
+    document.getElementById("sourcesTbody").innerHTML = health.map((h) => (
+      '<tr>' +
+        '<td class="mono" style="font-weight:600;">' + esc(h.source_id) + '</td>' +
+        '<td><span class="badge ' + (h.status === "OK" ? "b-low" : "b-crit") + '">' + esc(h.status) + '</span></td>' +
+        '<td class="mono">' + h.active_links + '</td>' +
+        '<td class="mono">' + h.fetched_count + '</td>' +
+        '<td class="mono">+' + h.added_count + ' / ~' + h.updated_count + ' / -' + h.deprecated_count + '</td>' +
+        '<td class="mono" style="font-size:12px;color:var(--text-muted);">' + esc(String(h.last_run_at || "").replace("T", " ").slice(0, 19)) + '</td>' +
+        '<td style="font-size:12px;color:var(--text-muted);">' + esc(h.notes || "-") + '</td>' +
+      '</tr>'
+    )).join("");
+
+    const totalChg = DATA.changes_total || CHANGES.length;
+    document.getElementById("batchIdMeta").textContent =
+      (DATA.batch_id ? DATA.batch_id + " · " : "") + "展示 " + CHANGES.length + " / " + totalChg + " 条";
+    document.getElementById("changesTbody").innerHTML = CHANGES.map((c) => (
+      '<tr>' +
+        '<td><span class="badge ' + (c.change_type === "added" ? "b-low" : c.change_type === "deprecated" ? "b-crit" : "b-med") + '">' + esc(c.change_type) + '</span></td>' +
+        '<td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(c.fp_id) + '</td>' +
+        '<td><span class="badge b-muted">' + esc(FTYPE_LABEL[c.feature_type] || c.feature_type) + '</span></td>' +
+        '<td class="mono" style="max-width:300px;word-break:break-all;">' + esc(c.pattern) + '</td>' +
+        '<td style="max-width:220px;word-break:break-word;">' + esc(c.entity_name) + '</td>' +
+        '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(String(c.changed_at || "").replace("T", " ").slice(0, 19)) + '</td>' +
+      '</tr>'
+    )).join("");
+  }
+
+  function renderApiModal() {
+    const files = Array.isArray(MANIFEST.files) ? MANIFEST.files : [];
+    const curlSample = "curl -sS https://你的域名/feeds/manifest.json | jq -r '.files[] | \"\\(.sha256)  \\(.file)\"'";
+    document.getElementById("apiModalBody").innerHTML =
+      '<div class="detail-text" style="color:var(--text-muted);">以下清单与校验和来自 <span class="mono">dist/feeds/manifest.json</span>。后续托管到 Cloudflare Pages 后，SOC 定时任务可先比对 SHA-256，仅在变更时拉取对应文件。</div>' +
+      '<div><div class="code-header"><span>轮询校验示例</span><button class="copy-btn" type="button" data-copy="' + esc(curlSample) + '">复制</button></div><pre class="code-block">' + esc(curlSample) + '</pre></div>' +
+      '<div class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>文件</th><th>记录数</th><th>大小</th><th>SHA-256 前缀</th><th></th></tr></thead><tbody>' +
+      files.map((f) => (
+        '<tr>' +
+          '<td class="mono" style="font-weight:600;">' + esc(f.file) + '</td>' +
+          '<td class="mono">' + f.records + '</td>' +
+          '<td class="mono" style="color:var(--text-muted);">' + formatBytes(f.bytes) + '</td>' +
+          '<td class="mono" style="color:var(--text-muted);">' + esc(String(f.sha256 || "").slice(0, 16)) + '</td>' +
+          '<td><button class="copy-btn" type="button" data-copy="' + esc(f.sha256) + '">复制哈希</button></td>' +
+        '</tr>'
+      )).join("") +
+      '</tbody></table></div></div>';
+
+    document.getElementById("apiModalBody").querySelectorAll(".copy-btn").forEach((b) => {
+      b.addEventListener("click", () => copyText(b.dataset.copy, b));
+    });
+  }
+
+  function exportFilteredCsv() {
+    const cols = ["fp_id", "entity_name", "category", "feature_type", "match_mode", "pattern", "intent_tier", "soc_action", "confidence", "fp_risk", "source_id", "last_verified"];
+    const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = [cols.join(",")];
+    state.filtered.forEach((it) => {
+      lines.push([it.id, it.name, it.cat, it.ft, it.mm, it.pat, it.it, it.act, it.conf, it.fp, it.src, it.lv].map(q).join(","));
+    });
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ai_attack_tracker_filtered.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    ["search", "frameworks", "recipes", "sources"].forEach((t) => {
+      document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+    });
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    let searchTimer = null;
+    document.getElementById("qInput").addEventListener("input", (e) => {
+      state.q = e.target.value;
+      state.page = 1;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(applyFilters, 120);
+    });
+
+    const bindSel = (id, key) => {
+      document.getElementById(id).addEventListener("change", (e) => {
+        state[key] = e.target.value;
+        state.kpi = "";
+        state.page = 1;
+        syncFilterInputs();
+        applyFilters();
+      });
+    };
+    bindSel("fCategory", "category");
+    bindSel("fFeatureType", "featureType");
+    bindSel("fIntent", "intent");
+    bindSel("fAction", "action");
+    bindSel("fLogSource", "logSource");
+    bindSel("fSource", "source");
+
+    document.querySelectorAll(".quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const p = chip.dataset.preset;
+        state.preset = state.preset === p ? "" : p;
+        state.kpi = "";
+        state.page = 1;
+        syncFilterInputs();
+        applyFilters();
+      });
+    });
+
+    document.getElementById("btnResetFilters").addEventListener("click", () => {
+      resetFilterValues();
+      syncFilterInputs();
+      applyFilters();
+    });
+    document.getElementById("btnExportCsv").addEventListener("click", exportFilteredCsv);
+    document.getElementById("btnPrevPage").addEventListener("click", () => {
+      if (state.page > 1) { state.page--; renderTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    document.getElementById("btnNextPage").addEventListener("click", () => {
+      const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+      if (state.page < tp) { state.page++; renderTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+
+    document.getElementById("fwSearch").addEventListener("input", renderFrameworks);
+
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") closeDrawer();
+    });
+
+    document.getElementById("btnApiModal").addEventListener("click", () => {
+      document.getElementById("apiModalBackdrop").classList.add("open");
+      document.body.classList.add("modal-open");
+    });
+    document.getElementById("btnCloseApiModal").addEventListener("click", () => {
+      document.getElementById("apiModalBackdrop").classList.remove("open");
+      document.body.classList.remove("modal-open");
+    });
+    document.getElementById("apiModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "apiModalBackdrop") {
+        document.getElementById("apiModalBackdrop").classList.remove("open");
+        document.body.classList.remove("modal-open");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        document.getElementById("apiModalBackdrop").classList.remove("open");
+        document.body.classList.remove("modal-open");
+      }
+    });
+  }
+
+  // Precompute lowercase search blob once for fast instant filtering
+  ALL_FPS.forEach((it) => {
+    it._q = [
+      it.id, it.name, it.pat, it.cat, it.ft, it.src,
+      (it.srcs || []).join(" "),
+      it.desc || "",
+      (it.ma || []).join(" "),
+      (it.ml || []).join(" "),
+      (it.ex && it.ex.framework) || "",
+      (it.ex && it.ex.actor) || "",
+      (it.ex && it.ex.reporter) || "",
+    ].join(" ").toLowerCase();
+  });
+
+  initTheme();
+  initHeaderAndKpis();
+  populateFilterOptions();
+  renderFrameworks();
+  renderRecipesAndSigma();
+  renderSourcesAndChanges();
+  renderApiModal();
+  bindEvents();
+  applyFilters();
+})();
+</script>
+</body>
+</html>

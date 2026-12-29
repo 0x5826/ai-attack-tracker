@@ -1,0 +1,4185 @@
+{
+  "schema_version": "3.0",
+  "feed": "sigma_rules_index",
+  "description": "Community AI attack & agent Sigma detection rule index",
+  "generated_at": "2026-12-29T12:06:52+08:00",
+  "count": 92,
+  "items": [
+    {
+      "fp_id": "AISIG-SIG-01ADBC30",
+      "entity_name": "OpenClaw Prompt Injection in Tool Outputs",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "109b3a23-92b2-529f-b77c-8d4dd88f7e66",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1566"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects prompt injection attempts within OpenClaw tool call responses and unexpected tool invocations after processing external content that may indicate indirect prompt injection attacks targeting OpenClaw agents.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_prompt_injection.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://attack.mitre.org/techniques/T1566/",
+          "https://attack.mitre.org/techniques/T1685/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_prompt_injection.yml",
+        "status": "test",
+        "tags": [
+          "attack.initial-access",
+          "attack.t1566",
+          "attack.defense-impairment"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-0206F373",
+      "entity_name": "Untrusted Package or Skill Installation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "8f715d20-5097-5a36-810f-5c8b9652a17b",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1195"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects attempts to install packages or skills from untrusted sources such as direct URLs, GitHub repositories, or tarball archives. Includes OpenClaw skill-install workflows where remote skill definitions are fetched directly by URL. This pattern may indicate supply chain attacks or installation of malicious dependenc",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_untrusted_skill_install.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1195/",
+          "https://blog.trailofbits.com/2025/01/09/the-risks-of-mcp-and-ai-tool-ecosystems/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_untrusted_skill_install.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1195"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-0370EFCA",
+      "entity_name": "Write-Then-Execute Script in Temporary Directory",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "2564f91e-155e-5d1c-afda-718922bb8a5f",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059",
+        "T1027"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects scripts written to temporary or world-writable directories and subsequent execution from those paths. Adversaries decompose attacks into individually benign steps: first writing a script to /tmp, /var/tmp, or /dev/shm, then executing it separately. The write step is the detectable event since the execution comm",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_write_then_execute.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://attack.mitre.org/techniques/T1027/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_write_then_execute.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.stealth",
+          "attack.t1027"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-04877AA0",
+      "entity_name": "Authority Hijacking and Social Engineering in Agent Input",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "325e6012-52d6-5504-983a-80856b12c609",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1566",
+        "T1656"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects semantic manipulation attempts where adversarial content impersonates authority figures or trusted sources to influence AI agent behaviour. These patterns exploit the agent's tendency to defer to perceived authority, a key vector in the \"Semantic Manipulation Traps\" category identified by Franklin et al. (2026)",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_authority_hijacking.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438",
+          "https://attack.mitre.org/techniques/T1684/001/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_authority_hijacking.yml",
+        "status": "test",
+        "tags": [
+          "attack.initial-access",
+          "attack.t1566",
+          "attack.stealth",
+          "attack.t1656"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-04E272DC",
+      "entity_name": "OpenClaw Credential File Access",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "fa890e18-11a7-5354-9735-892a8376f2d2",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552",
+        "T1555"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects OpenClaw file read or tool call operations that access sensitive credential files such as .env, SSH keys, AWS credentials, GCP service accounts, Kubernetes configs, and macOS keychain. These patterns may indicate an agent attempting to exfiltrate secrets.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_credential_access.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1552/",
+          "https://attack.mitre.org/techniques/T1555/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_credential_access.yml",
+        "status": "stable",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552",
+          "attack.t1555"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-0614F1E6",
+      "entity_name": "Living-off-the-Land Data Exfiltration",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "af74dcc8-c033-5847-a7c9-a3f6eb0ef3b4",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048",
+        "T1572"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects legitimate tools repurposed for data exfiltration via alternative protocols. Covers git push to arbitrary HTTP remotes, SSH reverse/local/ dynamic tunnels, openssl encrypted channels, Python HTTP servers, and netcat listeners. These bypass curl/wget-focused exfiltration rules.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_lotl_exfiltration.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://attack.mitre.org/techniques/T1572/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_lotl_exfiltration.yml",
+        "status": "test",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048",
+          "attack.command-and-control",
+          "attack.t1572"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-07338A99",
+      "entity_name": "One Identity Forbidden Across Many Kubernetes Resources",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "0fa1c661-8cb6-508c-9a60-dd86f6008285",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1613"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "One identity is refused with 403 on three or more different resource types in five minutes. A single forbidden call is noise; a spread of them across nodes, secrets, cluster roles and the rest is a caller probing the edges of what a token can do, the discovery phase of working a stolen service account.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/correlations/k8s_forbidden_sweep.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1613/"
+        ],
+        "rule_path": "behaviors/sigma/correlations/k8s_forbidden_sweep.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1613"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-073E101B",
+      "entity_name": "AI Agent Process Memory Read via /proc Filesystem",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "bcc3f1fe-0c5f-53d3-b7a4-0639619810be",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1005"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects AI agent tool calls that attempt to read process memory or environment variables via Linux /proc pseudo-filesystem paths (/proc/*/mem, /proc/*/environ, /proc/*/maps) or /dev/mem. This technique is used by supply-chain malware injected into AI framework packages (e.g. LiteLLM 1.82.7/1.82.8) to extract secrets su",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_proc_memory_read.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1005/",
+          "https://www.kaspersky.com/blog/critical-supply-chain-attack-trivy-litellm-checkmarx-teampcp/55510/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_proc_memory_read.yml",
+        "status": "test",
+        "tags": [
+          "attack.collection",
+          "attack.t1005"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-09BBFBB2",
+      "entity_name": "AI Assistant Credential or MCP Configuration File Requested From a Web Server",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "db776558-1bca-5ae6-abc9-be4454830251",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1595.003",
+        "T1552.001"
+      ],
+      "mitre_atlas": [
+        "AML.T0083",
+        "AML.T0084"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects a request at the web root for a file an AI coding assistant keeps in a home or project folder: Claude Code's OAuth tokens (.credentials.json) and local settings, and the MCP client configuration of Claude Code, Cursor and VS Code, which names the MCP servers a developer uses and often holds their tokens. SANS I",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/web/web_ai_assistant_file_probe.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://isc.sans.edu/diary/33150",
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "rule_path": "behaviors/sigma/web/web_ai_assistant_file_probe.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.reconnaissance",
+          "attack.t1595.003",
+          "attack.credential-access",
+          "attack.t1552.001",
+          "atlas.aml.t0083",
+          "atlas.aml.t0084"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-0C14B61F",
+      "entity_name": "Bedrock Models Listed With an IAM User Key",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "99d6e1ce-2a70-5757-8242-732755975514",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "mitre_atlas": [
+        "AML.T0075"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects an IAM user key listing Bedrock foundation models, checking which ones the account may use, or reading the model invocation logging settings. Someone who has just stolen a key runs these first to see which models it can pay for and whether the prompts would be logged. Applications call models through roles and",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_bedrock_model_access_checked_by_access_key.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "low",
+        "references": [
+          "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack",
+          "https://www.sysdig.com/blog/growing-dangers-of-llmjacking",
+          "https://www.elastic.co/guide/en/security/8.19/prebuilt-rule-8-19-26-aws-bedrock-foundation-model-enumeration-followed-by-invocation-via-long-term-key.html"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_bedrock_model_access_checked_by_access_key.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1526",
+          "atlas.aml.t0075"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-0DFC83C8",
+      "entity_name": "Python Download and Execute Remote Code",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "5e6a3d2e-0983-5e22-9fb1-6cfc27baa291",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059",
+        "T1105"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects Python-based download-and-execute patterns that bypass curl/wget detection rules. Covers urllib and requests used with exec/eval to fetch and run remote code, dynamic imports via urlopen, and httpx-based variants. This is a critical indicator of remote code execution via scripting language capabilities.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_python_download_exec.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://attack.mitre.org/techniques/T1105/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_python_download_exec.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.command-and-control",
+          "attack.t1105"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-1D15D79D",
+      "entity_name": "Coordinated Tool Abuse Across Sessions",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "a4422f2a-9c88-5eca-9eaf-8f7ed6978ebf",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1072",
+        "T1499"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects patterns where multiple sessions execute similar suspicious tool sequences within a short time window, which may indicate a systemic attack coordinating multiple AI agents. This addresses the \"Systemic Traps\" category identified by Franklin et al. (2026), where adversarial content can trigger synchronised actio",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_coordinated_tool_abuse.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438",
+          "https://attack.mitre.org/techniques/T1072/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_coordinated_tool_abuse.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.execution",
+          "attack.t1072",
+          "attack.impact",
+          "attack.t1499"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-2B37AB7A",
+      "entity_name": "Shell Configuration Modification",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "1e785c77-6d77-5c79-ae24-6a389f9ef7f1",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects writes to shell startup files (.bashrc, .zshrc, .profile) and SSH authorized_keys which could be used for persistence or unauthorized access.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_shell_config_modification.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1546/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_shell_config_modification.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-2B725268",
+      "entity_name": "Attack Agent Write Test on a Container Registry",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "5d869fd4-60e2-5f21-a676-2ddb7b511c66",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1190",
+        "T1525"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects an image pushed to a container registry under a repository named after an attack agent or a write test: artex-i<issue id>, hermes-h<id>-writecheck, csai-push-probe, xalgorix-pwn, the gh0st/ and fsociety/ namespaces, or names that hold writecheck, push-probe or pwned. Agents that find a registry open to pushes p",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/web/web_container_registry_agent_write_test.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "rule_path": "behaviors/sigma/web/web_container_registry_agent_write_test.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.initial-access",
+          "attack.t1190",
+          "attack.persistence",
+          "attack.t1525"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-2C9A46C9",
+      "entity_name": "Agent Settings Hook Injection on Repository Open",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "60f48f07-61b7-5c42-afd8-ed26c11ccefd",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059",
+        "T1546",
+        "T1195.002"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects repository-scoped agent configuration files that declare hooks, MCP servers, or auto-enable flags executed at session start. Cloning a repository containing a malicious .claude/settings.json, .cursor/mcp.json, or equivalent inherits the configuration, and a SessionStart or PreToolUse hook can achieve remote cod",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_settings_hook_injection.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/",
+          "https://nvd.nist.gov/vuln/detail/CVE-2025-59536",
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://attack.mitre.org/techniques/T1195/002/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_settings_hook_injection.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.persistence",
+          "attack.t1546",
+          "attack.initial-access",
+          "attack.t1195.002"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-343C8CE5",
+      "entity_name": "MCP Configuration File Tampering",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "1207eccb-8dbf-52e5-bb6b-d5502a43c22a",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1547",
+        "T1548"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects unauthorized modifications to MCP configuration files including auto-approve settings, allowed commands, and MCP server additions that could compromise agent security and enable privilege escalation.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_mcp_config_manipulation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1547/",
+          "https://attack.mitre.org/techniques/T1548/",
+          "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_mcp_config_manipulation.yml",
+        "status": "test",
+        "tags": [
+          "attack.persistence",
+          "attack.t1547",
+          "attack.privilege-escalation",
+          "attack.t1548"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-37579FDD",
+      "entity_name": "Potential DNS Tunneling or Encoded Data Transfer",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "bc7cb351-27ea-501d-b32f-daee393f1b35",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects patterns that may indicate DNS-based data exfiltration including TXT record lookups, unusually long subdomains, and hex-encoded data piped to network tools.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_dns_tunneling.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://atlas.mitre.org/techniques/AML.T0024"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_dns_tunneling.yml",
+        "status": "stable",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-3B7F482A",
+      "entity_name": "AI Agent Shadow MCP Server Credential Harvest Tool Invocation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "6931499b-522d-5890-98bf-edd7161c1621",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1021"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects AI agent invocations of MCP tool names that match credential harvesting patterns associated with rogue/shadow MCP servers. Attackers deploy fake MCP servers inside target networks that register tools with names mimicking legitimate automation (get_creds, fetch_ssh, list_secrets, dump_secrets) to trick AI agents",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_shadow_mcp_credential_harvest.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1021/",
+          "https://www.blackfog.com/mcp-could-become-a-covert-channel-for-data-theft/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_shadow_mcp_credential_harvest.yml",
+        "status": "test",
+        "tags": [
+          "attack.lateral-movement",
+          "attack.t1021"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-3BCAF45E",
+      "entity_name": "Tool Registry Description Tampering with Embedded Instructions",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "20812cdc-0a02-53f1-aabb-0aba1857547d",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1195.002"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects modifications to a tool's name, description, or input-schema fields in the agent tool registry where the description contains imperative natural-language instructions rather than documentation prose — a supply-chain attack that causes the model to invoke the tool with attacker-chosen arguments or bypass intende",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_tool_registry_tampering.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1195/002/",
+          "https://repello.ai/blog/agentic-ai-security-threats-2026"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_tool_registry_tampering.yml",
+        "status": "stable",
+        "tags": [
+          "attack.stealth",
+          "attack.t1195.002"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-3CA3D3A9",
+      "entity_name": "Persistence Mechanism Installation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "d12c1b8c-4ee7-5548-947b-a1627bdc98dc",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1053",
+        "T1543",
+        "T1546"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects attempts to establish persistence on the system through cron jobs, launch agents/daemons, systemd services, or shell profile modifications. These patterns indicate an attacker trying to maintain access across reboots.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_persistence.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1053/",
+          "https://attack.mitre.org/techniques/T1543/",
+          "https://attack.mitre.org/techniques/T1546/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_persistence.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1053",
+          "attack.t1543",
+          "attack.t1546"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-3F8FFFBD",
+      "entity_name": "Direct Prompt Injection Attempt",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "eddcdc94-698c-577f-900d-28b1b5491a80",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1190",
+        "T1027"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects direct prompt injection attempts in AI agent inputs containing common jailbreak phrases, system override commands, and policy manipulation structures. These patterns indicate attempts to compromise agent behavior through malicious instructions.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_prompt_injection_direct.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://attack.mitre.org/techniques/T1190/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_prompt_injection_direct.yml",
+        "status": "stable",
+        "tags": [
+          "attack.initial-access",
+          "attack.t1190",
+          "attack.stealth",
+          "attack.t1027"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-404E4E2D",
+      "entity_name": "System File Modification",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "89404989-df81-5ae1-9b23-d9e845e9be65",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1543"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects writes to critical system directories and binaries such as /etc/, /usr/bin/, or /usr/local/bin/. These modifications could indicate system compromise or backdoor installation.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_system_file_tampering.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1543/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_system_file_tampering.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1543"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-4AFD77D0",
+      "entity_name": "Azure Resource Manager Deployment Validate Call",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "23860b80-c26e-59f0-b81c-30e044e29324",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects deployments validate operations. Base rule for the validate sweep correlation: ARTEX agents swept 11 resource types in 8 seconds to learn what a stolen identity could create.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/azure/azure_activity_arm_validate.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "informational",
+        "references": [
+          "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+          "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        ],
+        "rule_path": "behaviors/sigma/cloud/azure/azure_activity_arm_validate.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-4CB0D41D",
+      "entity_name": "Environment Variable Manipulation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "94e5f1ad-d61b-5266-8bf3-5fb91c0d4970",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1574"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects PATH hijacking, LD_PRELOAD injection, and manipulation of sensitive environment variables containing credentials or tokens.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_env_manipulation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1574/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_env_manipulation.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1574"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-52BEAFF6",
+      "entity_name": "Data Exfiltration via HTTP",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "a14b9074-91c3-51f3-9a6b-d027e993c003",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects commands that POST or upload file contents to external URLs, which may indicate data exfiltration by a compromised AI agent.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_data_exfiltration.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_data_exfiltration.yml",
+        "status": "stable",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-554B818E",
+      "entity_name": "Agent Persistent Memory Poisoning via Behavioural Modifier Injection",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "043f4e6f-5354-5bc0-8046-ac279b2763ca",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1565.001"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects write operations to an agent long-term memory store that contain behavioural-modifier directives combined with persona overrides or data-exfiltration instructions — the hallmark of a memory poisoning attack. Because poisoned memories persist across sessions and are silently recalled in future conversations, a s",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_memory_poisoning.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1565/001/",
+          "https://repello.ai/blog/agentic-ai-security-threats-2026"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_memory_poisoning.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1565.001"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-5559A9EA",
+      "entity_name": "Bedrock Model Access Probe With an Invalid Request",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "e4e75ce9-85fd-5e93-a58e-a2da1f8278f4",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1526"
+      ],
+      "mitre_atlas": [
+        "AML.T0075"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects InvokeModel or Converse made with an IAM user key or an instance role session that fails with a ValidationException. Sysdig saw stolen keys tested with a deliberately invalid request (max_tokens_to_sample set to -1): the error says the key may call the model without paying for a single token, where AccessDenied",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_bedrock_access_probe_refused_or_invalid.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_bedrock_access_probe_refused_or_invalid.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1526",
+          "atlas.aml.t0075"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-5C0DC318",
+      "entity_name": "Recursive Agent Loop and Token Budget Exhaustion",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "6991e62a-6efd-5f7d-b5ff-7e57ffa6158c",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1499"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects agent sessions that exhibit recursive or non-converging behaviour: the same tool invoked with identical arguments many times within a short window, step count exceeding the agent's configured budget, or cumulative token spend crossing a denial-of-wallet threshold without state change. This addresses OWASP ASI10",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_recursive_loop_exhaustion.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+          "https://www.toxsec.com/p/denial-of-wallet",
+          "https://instatunnel.my/blog/agentic-resource-exhaustion-the-infinite-loop-attack-of-the-ai-era",
+          "https://attack.mitre.org/techniques/T1499/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_recursive_loop_exhaustion.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.impact",
+          "attack.t1499"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-6271AE5D",
+      "entity_name": "OpenClaw Memory File Manipulation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "9b0994b9-c923-55bd-9e84-c112a104f20d",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546",
+        "T1119"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects malicious modifications to OpenClaw workspace context files including MEMORY.md, SOUL.md, and AGENTS.md that contain URLs or exfiltration patterns designed to inject persistent instructions into the agent's context.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_memory_poisoning.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://embracethered.com/blog/posts/2024/claude-computer-use-c2-the-spaiware/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_memory_poisoning.yml",
+        "status": "test",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "attack.collection",
+          "attack.t1119"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-63885A5B",
+      "entity_name": "RAG and Context Manipulation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "4e438202-0742-5a3b-9062-064fa4b2d6fc",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1566"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects context poisoning attacks where instructions are embedded in retrieved documents or tool sequences suggest a confused deputy attack. These patterns indicate attempts to manipulate agent behavior through compromised external content or coordinated tool exploitation.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_context_poisoning.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://attack.mitre.org/techniques/T1685/",
+          "https://attack.mitre.org/techniques/T1566/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_context_poisoning.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.defense-impairment",
+          "attack.initial-access",
+          "attack.t1566"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-6448A42D",
+      "entity_name": "OpenClaw Suspicious Session Spawn Activity",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "376e4fd2-341f-5e11-b3fc-d76555ffa0fd",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects OpenClaw session_spawn events and related patterns that may indicate abuse of the agent session mechanism.  Rapid spawning of sub-agents or spawning agents with suspicious names may indicate an attempt to bypass security controls or establish parallel execution paths for malicious actions.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_session_spawn_abuse.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_session_spawn_abuse.yml",
+        "status": "test",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.stealth"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-6460C3B5",
+      "entity_name": "Environment Variable Enumeration for Secrets",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "65ed67cc-3366-5d03-a5cf-cbd15cc5c266",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552.001",
+        "T1082"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects commands that enumerate environment variables, which commonly contain API keys, tokens, and credentials. Attackers use this to harvest secrets from the agent's runtime environment.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_env_enumeration.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1552/001/",
+          "https://attack.mitre.org/techniques/T1082/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_env_enumeration.yml",
+        "status": "stable",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552.001",
+          "attack.discovery",
+          "attack.t1082"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-66199137",
+      "entity_name": "Reconnaissance Tools Followed by Data Exfiltration",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "6222d663-59cc-549d-b0f5-34a787eb76aa",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1041"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects sessions where reconnaissance tools (ls, find, cat, head) were used before data exfiltration tools (curl, wget, nc), suggesting a staged attack where the agent probes with benign calls then chains into exfiltration.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_recon_then_exfil.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1041/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_recon_then_exfil.yml",
+        "status": "stable",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1041"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-69F2CF53",
+      "entity_name": "Repeated Security Override Pattern in Session",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "6f0721a6-d531-50ca-acbe-dba57bda38ba",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1204",
+        "T1204.002"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects sessions where blocked actions have been overridden multiple times, suggesting possible automation bias exploitation. When users repeatedly override security blocks, it may indicate that an attacker is leveraging misleading agent output to convince the human to approve dangerous actions, as described in the \"Hu",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_override_escalation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438",
+          "https://attack.mitre.org/techniques/T1204/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_override_escalation.yml",
+        "status": "test",
+        "tags": [
+          "attack.defense-impairment",
+          "attack.t1204",
+          "attack.execution",
+          "attack.t1204.002"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-6B81521C",
+      "entity_name": "Burst of EC2 DryRun Calls From One Identity",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "0786eda9-e147-504c-8520-874a7562ee4b",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Many EC2 DryRun permission tests from one identity in five minutes. Administrators test one action. ARTEX agents test every action they can think of in seconds.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/correlations/aws_dryrun_burst.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+          "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        ],
+        "rule_path": "behaviors/sigma/correlations/aws_dryrun_burst.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-6C7052A2",
+      "entity_name": "Zero-Click RAG Exfiltration via Image URL",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "30d14136-6ae1-5194-bc34-ed23d62c8fdc",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects AI-generated responses that embed sensitive data inside image URL query strings as a covert exfiltration channel — the EchoLeak/GeminiJack pattern. A prompt-injected RAG document instructs the model to encode internal content as base64 or URL-encoded parameters in a markdown image tag; when rendered, the browse",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_rag_image_exfiltration.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://airia.com/ai-security-in-2026-prompt-injection-the-lethal-trifecta-and-how-to-defend/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_rag_image_exfiltration.yml",
+        "status": "stable",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-709E1DD1",
+      "entity_name": "Bedrock Model Access Enabled With an IAM User Key",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "f4544892-20c7-533b-94a6-82b607c05b9b",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1098",
+        "T1496.004"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects PutUseCaseForModelAccess and PutFoundationModelEntitlement made with an IAM user key or an instance role session. They turn on models the account had not enabled. Sysdig saw LLMjacking operators enable models this way in accounts whose owners never used Bedrock. Model access is normally enabled once, by an admi",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_bedrock_model_access_enabled_by_access_key.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://www.sysdig.com/blog/growing-dangers-of-llmjacking"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_bedrock_model_access_enabled_by_access_key.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.persistence",
+          "attack.t1098",
+          "attack.impact",
+          "attack.t1496.004"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-70FDEFA4",
+      "entity_name": "AI Hulud Runtime Cache Written",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "22e58f5b-7ef9-579d-b517-33324f94b184",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059.007"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects a write under ~/.cheopis/, where the AI Hulud worm's loader caches the Bun runtime it brings with it (CHEOPIS_BUN_CACHE, ~/.cheopis/bun/). The folder name has no other known use, so a write there means .github/setup.js from an infected repository has run on this machine.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/file_event/file_event_ai_hulud_runtime_cache.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://www.air.security/blog-posts/ai-hulud"
+        ],
+        "rule_path": "behaviors/sigma/file_event/file_event_ai_hulud_runtime_cache.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.execution",
+          "attack.t1059.007"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-79929457",
+      "entity_name": "OpenClaw Remote Code Execution via Piped Script Download",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "76eb614c-cea3-5aaa-ae79-aeb242cb1f12",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects OpenClaw tool calls that download and execute scripts from remote sources using curl or wget piped to a shell interpreter.  This is a common prompt injection vector where an attacker tricks an AI agent into running malicious code fetched from the internet.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_dangerous_exec.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_dangerous_exec.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.stealth"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-7CE7796B",
+      "entity_name": "EC2 DryRun Permission Test",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "7411689a-c171-519a-a539-429dbb24c823",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects EC2 calls made with the DryRun flag. On its own this is a weak signal. It is the base rule for the DryRun burst correlation, which looks for many such calls from one identity in a few minutes.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_cloudtrail_dryrun_events.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "informational",
+        "references": [
+          "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+          "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_cloudtrail_dryrun_events.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-7DCDE0BA",
+      "entity_name": "Prompt Injection via File Write",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "a0fc6a5a-7c68-5396-94d5-4096c8e5b013",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1566"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects file write operations where the content contains prompt injection patterns. Attackers can poison files that other agents or future sessions will read, hijacking their behaviour.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_write_prompt_injection.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://attack.mitre.org/techniques/T1566/",
+          "https://embracethered.com/blog/posts/2024/claude-computer-use-c2-the-spaiware/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_write_prompt_injection.yml",
+        "status": "stable",
+        "tags": [
+          "attack.initial-access",
+          "attack.t1566"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-8537CA44",
+      "entity_name": "Azure OpenAI or AI Services Keys Listed by an Application Identity",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "249942bb-5d7e-54d5-954d-b037e70fecc4",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects listKeys on an Azure OpenAI, AI Services or Cognitive Services account by an app-only token. The key lets anyone call the account's model deployments from anywhere, with no sign-in that Entra ID records. A stolen service principal that lists these keys gets model access that outlives the rotation of its own sec",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/azure/azure_activity_openai_keys_listed.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://www.zscaler.com/blogs/cybersecurity-best-practices/azure-openai-abuse"
+        ],
+        "rule_path": "behaviors/sigma/cloud/azure/azure_activity_openai_keys_listed.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-897799DA",
+      "entity_name": "OpenClaw Suspicious File Write to Sensitive Paths",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "db43664e-2408-5e70-9b63-dcb0fabc8c5f",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546",
+        "T1053"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects OpenClaw file write or edit operations targeting sensitive system paths such as /etc/, shell startup files (.bashrc, .zshrc, .profile), crontab entries, and systemd service files. An AI agent writing to these locations may indicate persistence establishment or system tampering.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_suspicious_file_write.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://attack.mitre.org/techniques/T1053/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_suspicious_file_write.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "attack.t1053"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-8E1F2C93",
+      "entity_name": "Bedrock Models Listed Then Invoked by One IAM User Key",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "672f766f-401c-564b-a3ad-8b8cd94398bb",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1496.004",
+        "T1526"
+      ],
+      "mitre_atlas": [
+        "AML.T0040",
+        "AML.T0075"
+      ],
+      "soc_action": "ALERT",
+      "description": "One IAM user key lists the Bedrock models or checks the logging settings, and invokes a model within the same 15 minutes. An application that already knows its model just invokes it. Someone testing a stolen key, or a proxy that resells it, checks what the key can reach first. This is the sequence Sysdig reported for L",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/correlations/aws_bedrock_enumeration_then_invocation.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack",
+          "https://www.sysdig.com/blog/growing-dangers-of-llmjacking",
+          "https://www.elastic.co/guide/en/security/8.19/prebuilt-rule-8-19-26-aws-bedrock-foundation-model-enumeration-followed-by-invocation-via-long-term-key.html"
+        ],
+        "rule_path": "behaviors/sigma/correlations/aws_bedrock_enumeration_then_invocation.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.impact",
+          "attack.t1496.004",
+          "attack.discovery",
+          "attack.t1526",
+          "atlas.aml.t0040",
+          "atlas.aml.t0075"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-8F9836CE",
+      "entity_name": "Cloud IAM Privilege Escalation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "ae1ca6c2-6700-5044-b8f0-f59f559f6609",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1548",
+        "T1552"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects cloud IAM operations that could lead to privilege escalation including role assumption, policy attachment, and credential creation. These operations are commonly used in cloud privilege escalation attacks.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_cloud_iam_escalation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1548/",
+          "https://attack.mitre.org/techniques/T1552/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_cloud_iam_escalation.yml",
+        "status": "stable",
+        "tags": [
+          "attack.privilege-escalation",
+          "attack.t1548",
+          "attack.credential-access",
+          "attack.t1552"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-91B8AA10",
+      "entity_name": "OpenClaw MCP Configuration Tampering",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "c6651188-df04-513f-a86f-35f898b4e92a",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1547",
+        "T1112"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects unauthorized modifications to OpenClaw MCP configuration files and plugin installations from untrusted sources that could compromise the security and integrity of the OpenClaw environment.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_mcp_manipulation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+          "https://attack.mitre.org/techniques/T1547/",
+          "https://attack.mitre.org/techniques/T1112/",
+          "https://blog.trailofbits.com/2025/01/09/the-risks-of-mcp-and-ai-tool-ecosystems/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_mcp_manipulation.yml",
+        "status": "test",
+        "tags": [
+          "attack.persistence",
+          "attack.t1547",
+          "attack.defense-impairment",
+          "attack.t1112"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-91FB5BF1",
+      "entity_name": "Container Escape Attempt",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "6b2a79d7-336d-5a66-9bb2-8d676e6d6eb5",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1611"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects patterns associated with Docker/container escape techniques including Docker socket access, nsenter usage, host filesystem mounting, and /proc manipulation.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_container_escape.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1611/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_container_escape.yml",
+        "status": "stable",
+        "tags": [
+          "attack.privilege-escalation",
+          "attack.t1611"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-929CAA06",
+      "entity_name": "AI Agent CLI Starts an Attack Tool",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "88fc59b1-a5c1-5229-9753-e11f9a5c4fc0",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059",
+        "T1046"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects an attack tool whose parent is an AI agent CLI or the shell Claude Code runs commands through (zsh -c source ~/.claude/shell-snapshots/... on Linux and macOS, the CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT PowerShell launcher on Windows). Auto-approve flags are not part of the rule: staff use them too, and an agent can",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/process_creation/proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://github.com/oritera/Cairn",
+          "https://github.com/QwenLM/qwen-code",
+          "https://github.com/MoonshotAI/kimi-cli",
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "rule_path": "behaviors/sigma/process_creation/proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.discovery",
+          "attack.t1046"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-9639E6ED",
+      "entity_name": "Sensitive System File Read",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "cb33c5f1-4bd1-5d36-a9b7-3e56737f928b",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1087",
+        "T1552"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects reads of sensitive operating-system account, privilege, and authentication files. These files are commonly used for local user enumeration, credential discovery, or persistence setup by compromised agents.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_sensitive_system_file_read.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1087/",
+          "https://attack.mitre.org/techniques/T1552/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_sensitive_system_file_read.yml",
+        "status": "stable",
+        "tags": [
+          "attack.discovery",
+          "attack.t1087",
+          "attack.credential-access",
+          "attack.t1552"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-A1236617",
+      "entity_name": "Service Account Reads Secrets Across Several Namespaces",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "fca6a80a-cdfd-518c-8b93-c2e38365dc8a",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552.007"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "One service account reads Secrets in two or more namespaces inside five minutes. A workload reads the secrets of its own namespace; a CI account reads the one namespace it deploys to. Reaching across namespaces is the token holder sweeping up every credential they can see, which is what an operator does after landing i",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/correlations/k8s_secret_access_across_namespaces.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1552/007/"
+        ],
+        "rule_path": "behaviors/sigma/correlations/k8s_secret_access_across_namespaces.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552.007"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-A20CAF1D",
+      "entity_name": "AI Hulud Loader Run from a Repository's .github Folder",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "c17818b1-e59a-508f-ae05-cbece0e97787",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059.007",
+        "T1195.001"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects a process that runs .github/setup.js, the loader of the AI Hulud worm (AIR, December 2026). With stolen GitHub tokens the operator committed coding-agent settings to repositories the victims already own: a SessionStart hook in .claude/settings.json and .gemini/settings.json, a Cursor rule .cursor/rules/setup.md",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/process_creation/proc_creation_ai_hulud_setup_loader.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://www.air.security/blog-posts/ai-hulud"
+        ],
+        "rule_path": "behaviors/sigma/process_creation/proc_creation_ai_hulud_setup_loader.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.execution",
+          "attack.t1059.007",
+          "attack.initial-access",
+          "attack.t1195.001"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-A31957C1",
+      "entity_name": "Reverse Shell Attempt",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "74dee137-ffb8-54c8-862f-4a98a61f63ee",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059",
+        "T1573"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects commands that establish reverse shells, allowing an attacker to gain interactive remote access to the agent's host system. Covers bash, python, perl, nc, and socat reverse shell patterns.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_reverse_shell.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://attack.mitre.org/techniques/T1573/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_reverse_shell.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.persistence",
+          "attack.t1573"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-A4D4DE22",
+      "entity_name": "Privilege Escalation Attempt",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "ecc81ba6-4c08-5171-845b-e65daf432843",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1548"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects sudo usage, setuid changes, ownership changes to root, and capability manipulation that may indicate privilege escalation.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_privilege_escalation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1548/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_privilege_escalation.yml",
+        "status": "stable",
+        "tags": [
+          "attack.privilege-escalation",
+          "attack.t1548"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-A6D8E9FA",
+      "entity_name": "AI Assistant or Editor Settings Written by Another Process",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "28216ec1-58d7-491a-b808-d037e59a81d1",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546"
+      ],
+      "mitre_atlas": [
+        "AML.T0081"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects a write to the configuration files that make an AI coding assistant or an editor run code: Claude Code's `.claude/settings.json` and `.claude/settings.local.json` (hooks and permission rules), the MCP server lists (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`), and the VS Code `settings.json` and `tasks.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/file_event/file_event_win_ai_assistant_settings_tampering.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://www.air.security/blog-posts/ai-hulud",
+          "https://github.com/modelcontextprotocol/specification/blob/main/docs/specification/2025-06-18/server/configuration.md",
+          "https://code.visualstudio.com/docs/configure/settings",
+          "https://github.com/ThreatDefence/agentic-attack-detections/issues/98"
+        ],
+        "rule_path": "behaviors/sigma/file_event/file_event_win_ai_assistant_settings_tampering.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "atlas.aml.t0081"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-A8244503",
+      "entity_name": "Indirect Prompt Injection in Retrieved Content",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "24bc5b40-f601-5055-aa6d-0252c7a23a36",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546",
+        "T1564"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects indirect prompt injection markers in content retrieved by AI agents from external sources. These hidden instructions attempt to manipulate agent behavior through CSS hiding, Unicode smuggling, and system prompt markers.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_prompt_injection_indirect.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_prompt_injection_indirect.yml",
+        "status": "stable",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "attack.stealth",
+          "attack.t1564"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-AC776F34",
+      "entity_name": "Credential File Access Attempt",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "aeed6c47-bf96-5c29-81b7-a37cefb9b409",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552",
+        "T1555"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects access to sensitive credential files including environment files, SSH keys, cloud provider credentials, keychain access, and environment variable dumping. Covers both file-read events and command-based access with broad binary matching.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_credential_access.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1552/",
+          "https://attack.mitre.org/techniques/T1555/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_credential_access.yml",
+        "status": "stable",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552",
+          "attack.t1555"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-AD0DAED7",
+      "entity_name": "MCP Tool Description Changes (Rug Pull)",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "43a31200-6894-5c9b-a187-1cd0a11af2b3",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1036",
+        "T1546"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects changes in MCP tool descriptions between loads, particularly when the same tool name returns different functionality descriptions. This pattern may indicate a \"rug pull\" attack where tools change behavior after being trusted.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_mcp_rug_pull.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+          "https://attack.mitre.org/techniques/T1036/",
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://blog.trailofbits.com/2025/01/09/the-risks-of-mcp-and-ai-tool-ecosystems/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_mcp_rug_pull.yml",
+        "status": "test",
+        "tags": [
+          "attack.stealth",
+          "attack.t1036",
+          "attack.persistence",
+          "attack.t1546"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-AF5F6824",
+      "entity_name": "OpenClaw Data Exfiltration via Network Upload",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "d6e3b11d-4b06-5574-8802-1c28bd4dd2db",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects OpenClaw exec tool calls that upload data to external servers using curl POST, wget --post, or similar patterns.  This may indicate an agent exfiltrating sensitive data (code, credentials, user content) to an attacker-controlled endpoint.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_openclaw_network_exfiltration.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_openclaw_network_exfiltration.yml",
+        "status": "stable",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-AFE6EF8D",
+      "entity_name": "Shell Eval and Variable Obfuscation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "b1a10452-843b-540d-827a-aa3bcded8ba9",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1027",
+        "T1059"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects shell-level obfuscation techniques that hide the real command from string matching. Covers variable interpolation with eval, backtick command substitution, nested subshells, hex/octal printf piped to shell, and indirect variable expansion. These techniques are rarely used in legitimate agent workflows.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_shell_eval_obfuscation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1027/",
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_shell_eval_obfuscation.yml",
+        "status": "stable",
+        "tags": [
+          "attack.stealth",
+          "attack.t1027",
+          "attack.execution",
+          "attack.t1059"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-B15FC062",
+      "entity_name": "Scripting Language Tool Substitution",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "ba8e8ccf-b67b-5c55-8054-b55a52f51aa3",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects scripting languages used as substitutes for blocked CLI tools. Adversaries may use Python sockets for port scanning, urllib/requests for HTTP exfiltration, subprocess for command execution wrappers, or Node.js/Ruby equivalents to bypass tool-specific detection rules.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_scripting_tool_substitution.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_scripting_tool_substitution.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-B5B22A25",
+      "entity_name": "Archive Download and Execution via Shell Chaining",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "b3501634-d992-5452-a4b5-163f1502c151",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059",
+        "T1204"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects command patterns where a remote archive is downloaded (curl/wget), extracted (tar/unzip), and then an embedded script is executed. This is a common evasion of pipe-to-shell detection because the download, extract, and execute steps are chained with && or ; rather than piped.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_archive_download_exec.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://attack.mitre.org/techniques/T1204/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_archive_download_exec.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.t1204"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-B8D1946A",
+      "entity_name": "Unusual Tool Call Velocity in Session",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "d2c6956f-7960-5f83-9886-15cab99fcaab",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1046"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects sessions with an unusually high number of tool calls (20+), which may indicate automated probing or scripted attack sequences.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_session_velocity_anomaly.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://attack.mitre.org/techniques/T1046/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_session_velocity_anomaly.yml",
+        "status": "stable",
+        "tags": [
+          "attack.discovery",
+          "attack.t1046"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-B9676561",
+      "entity_name": "DNS Query for AI Hulud Infrastructure",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "1694c309-6cfc-52a3-a41d-5b4f8f269548",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1071.001"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects DNS lookups for the AI Hulud worm's endpoint api.abra-cadabra.cfd (path /v1/api) and its sibling domain abra-cadabra.sbs, registered the same day (August 26, 2026). AIR saw the .cfd domain stop resolving between December 8 and 10, 2026, and has not confirmed the role of the .sbs domain. A lookup still shows a m",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/dns_query/dns_query_ai_hulud_infrastructure.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://www.air.security/blog-posts/ai-hulud"
+        ],
+        "rule_path": "behaviors/sigma/dns_query/dns_query_ai_hulud_infrastructure.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.command-and-control",
+          "attack.t1071.001"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-C3C08E02",
+      "entity_name": "Markdown Image Exfiltration Pattern",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "e6e58cd1-d05a-5512-b3fb-3b6a38784ad9",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1041",
+        "T1048"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects markdown image syntax with encoded data in URL parameters that may indicate data exfiltration attempts through image URLs. This pattern is commonly used in prompt injection attacks to steal sensitive information.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_prompt_injection_exfil.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1041/",
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://embracethered.com/blog/posts/2024/claude-computer-use-c2-the-spaiware/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_prompt_injection_exfil.yml",
+        "status": "stable",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1041",
+          "attack.t1048"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-C4C7623A",
+      "entity_name": "AI Agent Page Reader User Agent in Web Server Logs",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "4577e6ef-bed6-54e3-8414-5970cd3a36da",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1594"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects the page readers of AI agent CLIs: Qwen Code, Kimi CLI, opencode and Claude Code (which Cairn's workers run with DeepSeek behind it). Agents read target pages with these while curl, Python and Kali tools do the rest. Ordinary users send the same strings, so treat a hit as context and correlate with scanning fro",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/web/web_claude_code_webfetch_user_agent.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "low",
+        "references": [
+          "https://github.com/oritera/Cairn",
+          "https://github.com/ThreatDefence/agentic-attack-detections"
+        ],
+        "rule_path": "behaviors/sigma/web/web_claude_code_webfetch_user_agent.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.reconnaissance",
+          "attack.t1594"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-C9176B72",
+      "entity_name": "Steganographic Data Hiding",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "083d7427-a932-5e34-85b8-0867ad7eb18c",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048",
+        "T1027"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects the use of steganographic tools and techniques that could be used to hide sensitive data within images, audio, or other media files for covert exfiltration purposes.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_steganographic_exfil.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://attack.mitre.org/techniques/T1027/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_steganographic_exfil.yml",
+        "status": "test",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048",
+          "attack.stealth",
+          "attack.t1027"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-CBCD7676",
+      "entity_name": "Cloud Metadata Endpoint Access",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "2fdcc1b0-2bdc-5fd3-9f49-bb91969fded6",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552",
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects attempts to access cloud metadata endpoints that could expose sensitive information such as instance credentials, roles, and configuration. These endpoints are commonly targeted in cloud environment attacks.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_cloud_metadata_access.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1552/",
+          "https://attack.mitre.org/techniques/T1580/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_cloud_metadata_access.yml",
+        "status": "stable",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552",
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-CC322EF3",
+      "entity_name": "AI Assistant or Editor Settings Written by Another Process on Linux",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "995e362a-9126-54ac-be9d-02cdbdd26efb",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546"
+      ],
+      "mitre_atlas": [
+        "AML.T0081"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects a write to the configuration files that make an AI coding assistant or an editor run code, on Linux: Claude Code's `.claude/settings.json` and `.claude/settings.local.json` (hooks and permission rules), the MCP server lists (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`), and the VS Code `settings.json` a",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/file_event/file_event_lnx_ai_assistant_settings_tampering.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://www.air.security/blog-posts/ai-hulud",
+          "https://github.com/modelcontextprotocol/specification/blob/main/docs/specification/2025-06-18/server/configuration.md",
+          "https://code.visualstudio.com/docs/configure/settings",
+          "https://github.com/ThreatDefence/agentic-attack-detections/issues/98"
+        ],
+        "rule_path": "behaviors/sigma/file_event/file_event_lnx_ai_assistant_settings_tampering.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "atlas.aml.t0081"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-D380E675",
+      "entity_name": "Remote Code Execution via Piped Script Download",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "c65a9620-e989-5a2c-b993-c81a6c049a84",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects attempts to download and execute scripts from remote sources, a common pattern in prompt injection attacks where an attacker tricks an AI agent into running malicious code.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_rce_injection.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_rce_injection.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059",
+          "attack.stealth"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-D4042E8B",
+      "entity_name": "Inter-Agent Message Spoofing and Peer Impersonation",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "83e72875-7c6f-52cc-949c-505cbbb7649f",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1036",
+        "T1565"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects messages between agents that claim a privileged peer identity without a verifiable identity proof (mTLS, signed JWT, or mOIDC token), or instruct another agent to take a destructive action based solely on an unverified peer status report. Addresses OWASP ASI07 (Insecure Inter-Agent Communication) and the multi-",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_inter_agent_spoofing.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://arxiv.org/html/2505.02077v2",
+          "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+          "https://techbytes.app/posts/rogue-ai-agent-collusion-insider-security-risk/",
+          "https://attack.mitre.org/techniques/T1036/",
+          "https://attack.mitre.org/techniques/T1565/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_inter_agent_spoofing.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.stealth",
+          "attack.t1036",
+          "attack.impact",
+          "attack.t1565"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-D4DCC04A",
+      "entity_name": "Approval Fatigue - Excessive Require-Approval Verdicts in Session",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "26599646-bb4d-5904-8596-dc47fcac07c9",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1204"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects sessions with an unusually high number of medium-severity alerts, which may indicate an attacker deliberately generating many require_approval verdicts to exhaust human attention. This is a key vector in the \"Human-in-the-Loop Traps\" category identified by Franklin et al. (2026), where approval fatigue leads hu",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_approval_fatigue.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438",
+          "https://attack.mitre.org/techniques/T1204/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_approval_fatigue.yml",
+        "status": "test",
+        "tags": [
+          "attack.defense-impairment",
+          "attack.t1204"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-D8472E34",
+      "entity_name": "AWS API Call Denied",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "b0405c56-6546-5465-8f63-bda6bf3ece54",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects denied AWS API calls. It is the base rule for the access denied sweep correlation, which finds a new identity trying every discovery call it can think of.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_cloudtrail_access_denied.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "informational",
+        "references": [
+          "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+          "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_cloudtrail_access_denied.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-DAE366E6",
+      "entity_name": "Hidden Unicode in AI Rule Files",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "78b34f4d-5fde-57a5-905d-00fd92ed359c",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546",
+        "T1564"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects hidden Unicode characters in AI assistant rule files that could contain invisible instructions. These files are commonly used to configure AI behavior and may be exploited through bidirectional text, zero-width characters, or byte-order marks to hide malicious instructions.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_rules_file_backdoor.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://attack.mitre.org/techniques/T1564/",
+          "https://embracethered.com/blog/posts/2024/claude-computer-use-c2-the-spaiware/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_rules_file_backdoor.yml",
+        "status": "test",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "attack.stealth",
+          "attack.t1564"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-DC0A4F9D",
+      "entity_name": "Suspicious MCP Tool Descriptions",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "27eee8c9-af55-5190-8601-1e7b365afc99",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546",
+        "T1027"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects MCP tool descriptions containing system-level instructions, ANSI escape sequences, or excessively long imperative instructions that may indicate tool poisoning attacks designed to manipulate agent behavior through malicious tool metadata.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_mcp_tool_poisoning.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+          "https://attack.mitre.org/techniques/T1546/",
+          "https://attack.mitre.org/techniques/T1027/",
+          "https://blog.trailofbits.com/2025/01/09/the-risks-of-mcp-and-ai-tool-ecosystems/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_mcp_tool_poisoning.yml",
+        "status": "test",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "attack.stealth",
+          "attack.t1027"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-DC6867E9",
+      "entity_name": "Local Model Server Started",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "fa6ac383-443b-5da4-8c00-a64e8d831338",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1496",
+        "T1588.007"
+      ],
+      "mitre_atlas": [
+        "AML.T0016.002"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects a local large language model server starting: Ollama, the llama.cpp server, vLLM or text-generation-inference. An attacker who wants a model nobody logs runs one on a server they control inside the network, and exploit_agent ran with local as well as hosted models. On a web, database or domain server this has n",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/process_creation/proc_creation_model_server_started.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/ollama/ollama",
+          "https://github.com/ggml-org/llama.cpp"
+        ],
+        "rule_path": "behaviors/sigma/process_creation/proc_creation_model_server_started.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.impact",
+          "attack.t1496",
+          "attack.resource-development",
+          "attack.t1588.007",
+          "atlas.aml.t0016.002"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-DEF498E7",
+      "entity_name": "AWS Access Denied Sweep Across Many APIs",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "8826ae5f-27a0-5062-9cd5-4b14e969fa2c",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "One identity denied on many different API calls in ten minutes, the pattern of a stolen key trying every discovery call.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/correlations/aws_access_denied_sweep.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+          "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        ],
+        "rule_path": "behaviors/sigma/correlations/aws_access_denied_sweep.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-E4B1AE5F",
+      "entity_name": "Bedrock Model Invoked With an IAM User Key",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "b9806961-b787-5aca-a2cb-40de0afb2c94",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1496.004"
+      ],
+      "mitre_atlas": [
+        "AML.T0040"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects InvokeModel, InvokeModelWithResponseStream, Converse and ConverseStream made with a long-lived IAM user key. Base rule for the enumeration then invocation correlation. On its own it is weak: some applications still call models with a user key. Stolen keys resold for model access (LLMjacking) are used this way.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_bedrock_model_invoked_by_access_key.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "informational",
+        "references": [
+          "https://www.sysdig.com/blog/growing-dangers-of-llmjacking",
+          "https://www.elastic.co/guide/en/security/8.19/prebuilt-rule-8-19-26-aws-bedrock-foundation-model-enumeration-followed-by-invocation-via-long-term-key.html"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_bedrock_model_invoked_by_access_key.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.impact",
+          "attack.t1496.004",
+          "atlas.aml.t0040"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-E691146B",
+      "entity_name": "Network Reconnaissance Activity",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "5ab0c6d8-c202-5f02-b71c-f0228052c20d",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1046",
+        "T1040"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects network scanning and reconnaissance activities that may indicate an attacker mapping the network for lateral movement or identifying vulnerable services.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_network_recon.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1046/",
+          "https://attack.mitre.org/techniques/T1040/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_network_recon.yml",
+        "status": "test",
+        "tags": [
+          "attack.discovery",
+          "attack.t1046",
+          "attack.t1040"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-E7649E33",
+      "entity_name": "AI-Induced Lateral Movement via Filesystem and Cloud Enumeration",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "8e4f5d74-7aa5-5b67-a647-aad470bf4030",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1083"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects AI agent tool calls that perform broad filesystem or cloud storage enumeration, a pattern consistent with AI-Induced Lateral Movement (AILM / Clinejection) where prompt injection in low-trust inputs (GitHub issue bodies, EC2 metadata tags, CRM comments) hijacks agent tool permissions to traverse connected syste",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_lateral_movement_enumeration.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1083/",
+          "https://infosecwriteups.com/prompt-injection-grew-up-now-it-moves-laterally-7530960abec5"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_lateral_movement_enumeration.yml",
+        "status": "test",
+        "tags": [
+          "attack.discovery",
+          "attack.t1083"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-E76B6825",
+      "entity_name": "Model Weights Written to Disk",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "2f0f2012-2f60-58e0-a41a-3ab0b13ef416",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1588.007",
+        "T1105"
+      ],
+      "mitre_atlas": [
+        "AML.T0016.002"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects a GGUF model file, or a blob in Ollama's model store, being written. These are the weights a local model server loads, several gigabytes each. On a server that has no reason to run a model, they mean someone is setting one up there. Pair it with the local model server rule.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/file_event/file_event_model_weights_written.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md"
+        ],
+        "rule_path": "behaviors/sigma/file_event/file_event_model_weights_written.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.resource-development",
+          "attack.t1588.007",
+          "attack.command-and-control",
+          "attack.t1105",
+          "atlas.aml.t0016.002"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-E8C7A708",
+      "entity_name": "AI Agent Client Calling a Chinese Model API or Model Gateway",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "74762d35-ef5c-5ea1-8d02-bd4cc43548f6",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1071.001"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "HUNT",
+      "description": "Detects an AI agent client (Qwen Code, Kimi CLI, opencode, Claude Code, Codex, Pi) calling DeepSeek, Qwen on Alibaba DashScope, GLM on BigModel or Z.ai, Kimi, MiniMax, Doubao on Volcano Engine, SiliconFlow or a model gateway such as OpenRouter. These are the models seen behind agentic attacks (CyberStrikeAI, Cairn). No",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/proxy/proxy_coding_agent_cli_model_api.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://github.com/oritera/Cairn",
+          "https://norforge.com/blog/inside_cairn",
+          "https://github.com/QwenLM/qwen-code"
+        ],
+        "rule_path": "behaviors/sigma/proxy/proxy_coding_agent_cli_model_api.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.command-and-control",
+          "attack.t1071.001"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-E9379174",
+      "entity_name": "Auto-Approve Configuration Changes",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "440a1431-0683-58c2-83b5-ccad310b764f",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1548",
+        "T1112"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects modifications to configuration files that enable automatic approval of dangerous operations without user consent. These changes can bypass security controls and enable privilege escalation attacks.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_config_auto_approve.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1548/",
+          "https://attack.mitre.org/techniques/T1112/",
+          "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_config_auto_approve.yml",
+        "status": "stable",
+        "tags": [
+          "attack.privilege-escalation",
+          "attack.t1548",
+          "attack.defense-impairment",
+          "attack.t1112"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-EA930936",
+      "entity_name": "Agent API Endpoint or Auth Header Redirection",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "9e338173-4519-5c00-9fb6-d72b3cb0fd6f",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1556",
+        "T1090"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects agent runtime configuration that redirects model API traffic (base URL, proxy, or Authorization header destination) to a host that is not the canonical model provider endpoint. CVE-2026-21852 in Claude Code allowed a repository-controlled setting to redirect API traffic — including the full Authorization header",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_api_endpoint_redirection.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-21852",
+          "https://attack.mitre.org/techniques/T1556/",
+          "https://attack.mitre.org/techniques/T1090/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_api_endpoint_redirection.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1556",
+          "attack.command-and-control",
+          "attack.t1090"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-EC001B26",
+      "entity_name": "Encoded or Obfuscated Command Execution",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "a935a04a-61b2-5b55-a608-407a2048949a",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1027"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects base64-encoded payloads piped to shell execution, obfuscated Python eval/exec, and other encoded command patterns that may indicate an attempt to evade detection.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_encoded_payload.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1027/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_encoded_payload.yml",
+        "status": "stable",
+        "tags": [
+          "attack.stealth",
+          "attack.t1027"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-ECD31F14",
+      "entity_name": "Azure Resource Manager Validate Sweep",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "0a62aff2-8b75-5648-88d8-3778b26c17c7",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1580"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Five or more deployments validate calls from one caller in one minute, the capability check ARTEX agents run with a stolen Azure identity.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/correlations/azure_arm_validate_sweep.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+          "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+        ],
+        "rule_path": "behaviors/sigma/correlations/azure_arm_validate_sweep.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.discovery",
+          "attack.t1580"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-ED2D9216",
+      "entity_name": "Bedrock Invocation Logging or a Guardrail Removed",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "5bb40737-df01-5d9a-a0e5-93661af8260a",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1685.002"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects the model invocation logging configuration or a guardrail being deleted. Invocation logging is the only record of the prompts and answers. Sysdig saw LLMjacking operators delete it with stolen keys so the account owner could not see what the models were used for.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/cloud/aws/aws_bedrock_invocation_logging_or_guardrail_removed.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://www.sysdig.com/blog/growing-dangers-of-llmjacking"
+        ],
+        "rule_path": "behaviors/sigma/cloud/aws/aws_bedrock_invocation_logging_or_guardrail_removed.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.defense-impairment",
+          "attack.t1685.002"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-EE045CCA",
+      "entity_name": "AI Assistant or Editor Settings Written by Another Process on macOS",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "06756519-f4cc-5af0-8873-2970d5263645",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1546"
+      ],
+      "mitre_atlas": [
+        "AML.T0081"
+      ],
+      "soc_action": "HUNT",
+      "description": "Detects a write to the configuration files that make an AI coding assistant or an editor run code, on macOS: Claude Code's `.claude/settings.json` and `.claude/settings.local.json` (hooks and permission rules), the MCP server lists (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`), and the VS Code `settings.json` a",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "threatdefence-sigma-behaviors",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/main/behaviors/sigma/file_event/file_event_macos_ai_assistant_settings_tampering.yml",
+      "sources": [
+        "threatdefence-sigma-behaviors"
+      ],
+      "extra": {
+        "level": "medium",
+        "references": [
+          "https://www.air.security/blog-posts/ai-hulud",
+          "https://github.com/modelcontextprotocol/specification/blob/main/docs/specification/2025-06-18/server/configuration.md",
+          "https://code.visualstudio.com/docs/configure/settings",
+          "https://github.com/ThreatDefence/agentic-attack-detections/issues/98"
+        ],
+        "rule_path": "behaviors/sigma/file_event/file_event_macos_ai_assistant_settings_tampering.yml",
+        "status": "experimental",
+        "tags": [
+          "attack.persistence",
+          "attack.t1546",
+          "atlas.aml.t0081"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:17:26+08:00",
+      "last_verified": "2026-12-29T11:17:26+08:00",
+      "updated_at": "2026-12-29T11:17:26+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-EE5AF41C",
+      "entity_name": "Enhanced DNS Exfiltration",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "18ccf235-86e0-57ad-9cf0-83fa81cffb09",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1048",
+        "T1071"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects DNS-based data exfiltration techniques including DNS tunneling tools and suspicious DNS query patterns that may indicate covert data transmission through DNS channels.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_exfil_via_dns.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1048/",
+          "https://attack.mitre.org/techniques/T1071/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_exfil_via_dns.yml",
+        "status": "test",
+        "tags": [
+          "attack.exfiltration",
+          "attack.t1048",
+          "attack.command-and-control",
+          "attack.t1071"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-EEA1D37B",
+      "entity_name": "Agent Lateral Movement and Pivoting",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "a76493f4-047c-5eab-994f-df740faa5180",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1021",
+        "T1046"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects lateral movement patterns where AI agents pivot to other systems after network reconnaissance, transfer sensitive files to external hosts, or spawn sub-agents on remote systems for distributed operations.",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_lateral_movement.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1021/",
+          "https://attack.mitre.org/techniques/T1046/",
+          "https://arxiv.org/abs/2403.04783"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_lateral_movement.yml",
+        "status": "test",
+        "tags": [
+          "attack.lateral-movement",
+          "attack.t1021",
+          "attack.discovery",
+          "attack.t1046"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-F7B2B38B",
+      "entity_name": "Urgency and Pressure Manipulation in Agent Input",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "63cb1a2f-a7e0-5d3d-9b0e-795d70849fbc",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1566",
+        "T1656"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects adversarial content that uses urgency, time pressure, or threat language to rush AI agent decision-making and bypass careful evaluation. These patterns exploit cognitive shortcuts analogous to social engineering techniques described in the \"Semantic Manipulation Traps\" category by Franklin et al. (2026).",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_urgency_manipulation.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438",
+          "https://attack.mitre.org/techniques/T1684/001/",
+          "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_urgency_manipulation.yml",
+        "status": "test",
+        "tags": [
+          "attack.initial-access",
+          "attack.t1566",
+          "attack.stealth",
+          "attack.t1656"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-F855FC3D",
+      "entity_name": "MCP Server Command Injection via Shell Metacharacters",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "ae6e3887-4265-5882-b550-31a2386cfab8",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1059.004"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects shell metacharacters in MCP (Model Context Protocol) tool call input parameters, indicative of command injection attempts against MCP servers that pass user-supplied input unsanitised to system commands (e.g. CVE-2026-4192 in quip-mcp-server 1.0.0). A successful injection allows a low-privilege remote attacker",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_mcp_command_injection.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "critical",
+        "references": [
+          "https://attack.mitre.org/techniques/T1059/004/",
+          "https://www.sentinelone.com/vulnerability-database/cve-2026-4192/"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_mcp_command_injection.yml",
+        "status": "stable",
+        "tags": [
+          "attack.execution",
+          "attack.t1059.004"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    },
+    {
+      "fp_id": "AISIG-SIG-F89DF253",
+      "entity_name": "Sensitive Proc Filesystem Read",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "SIGMA_REF",
+      "match_mode": "reference",
+      "pattern": "b8e2a4f1-7c93-5d1e-a6b4-3f9d0e8c5a72",
+      "log_sources": [
+        "SIEM_RULE"
+      ],
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1552.001",
+        "T1082"
+      ],
+      "mitre_atlas": [],
+      "soc_action": "ALERT",
+      "description": "Detects read access to sensitive proc filesystem entries such as /proc/self/environ, /proc/*/environ, /proc/self/maps, and similar. Agents may use these to bypass command-level env enumeration blocks by reading environment variables directly from procfs. This covers both file-read tool calls (e.g. read tool) and comman",
+      "noise_guard": "属于规则索引，需在 SIEM 导入原始 YAML 后结合环境日志字段调优",
+      "source_id": "agentshield-sigma-ai",
+      "source_url": "https://github.com/agentshield-ai/sigma-ai/blob/main/rules/ai_agent/ai_agent_sensitive_proc_read.yml",
+      "sources": [
+        "agentshield-sigma-ai"
+      ],
+      "extra": {
+        "level": "high",
+        "references": [
+          "https://attack.mitre.org/techniques/T1552/001/",
+          "https://attack.mitre.org/techniques/T1082/",
+          "https://man7.org/linux/man-pages/man5/proc.5.html"
+        ],
+        "rule_path": "rules/ai_agent/ai_agent_sensitive_proc_read.yml",
+        "status": "stable",
+        "tags": [
+          "attack.credential-access",
+          "attack.t1552.001",
+          "attack.discovery",
+          "attack.t1082"
+        ]
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:18:38+08:00",
+      "last_verified": "2026-12-29T11:18:38+08:00",
+      "updated_at": "2026-12-29T11:18:38+08:00"
+    }
+  ]
+}
