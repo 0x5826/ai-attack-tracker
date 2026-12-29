@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "attack_iocs_artifacts",
   "description": "AI attack file paths, filenames, docker images, accounts & payload strings",
-  "generated_at": "2026-12-29T15:40:33+08:00",
+  "generated_at": "2026-12-29T15:53:56+08:00",
   "count": 1,
   "items": [
     {

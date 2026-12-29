@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "api_gateway_signatures",
   "description": "API Gateway AI exploit paths, MCP endpoints & attack headers",
-  "generated_at": "2026-12-29T15:40:33+08:00",
+  "generated_at": "2026-12-29T15:53:56+08:00",
   "count": 123,
   "items": [
     {
