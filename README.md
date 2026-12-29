@@ -1,6 +1,16 @@
-# ai-attack-tracker (AI Attack Fingerprint Tracker)
+# AI Attack Tracker — AI 攻击流量指纹与攻击源追踪看板
 
-面向企业 SOC 的 **AI 攻击流量指纹静态监控源**（纯 Python 3 标准库 + SQLite，零第三方依赖）。
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+轻量、零第三方依赖（纯 Python 3 标准库 + SQLite + 静态 HTML）的**企业 SOC AI 攻击流量指纹**采集、溯源追踪与可视化看板（架构与交互体系对标 `incident-tracker` 与 `vuln-tracker`）。
+
+- **线上实时看板**：[https://ai-attack-tracker.seckv.com/](https://ai-attack-tracker.seckv.com/)
+- **订阅索引清单**：[https://ai-attack-tracker.seckv.com/feeds/manifest.json](https://ai-attack-tracker.seckv.com/feeds/manifest.json)
+- **WAF 攻击指纹接口**：[https://ai-attack-tracker.seckv.com/feeds/waf_attack_signatures.json](https://ai-attack-tracker.seckv.com/feeds/waf_attack_signatures.json)（[CSV](https://ai-attack-tracker.seckv.com/feeds/waf_attack_signatures.csv)）
+- **AI 攻击源 IP 接口**：[https://ai-attack-tracker.seckv.com/feeds/attack_iocs_ip.json](https://ai-attack-tracker.seckv.com/feeds/attack_iocs_ip.json)（[CSV](https://ai-attack-tracker.seckv.com/feeds/attack_iocs_ip.csv)）
+- **AI 访问源网段接口**：[https://ai-attack-tracker.seckv.com/feeds/waf_bot_ip_ranges.json](https://ai-attack-tracker.seckv.com/feeds/waf_bot_ip_ranges.json)（[CSV](https://ai-attack-tracker.seckv.com/feeds/waf_bot_ip_ranges.csv)）
+- **全量指纹接口**：[https://ai-attack-tracker.seckv.com/feeds/all_fingerprints.json](https://ai-attack-tracker.seckv.com/feeds/all_fingerprints.json)
+- **AI 巡检与校对规范**：[`AGENTS.md`](./AGENTS.md)
 
 ## 核心定位与边界
 
@@ -104,3 +114,7 @@ python3 scripts/sigfeed_cli.py changes --limit 20
 | `all_fingerprints.json` | 全量有效记录与多源溯源列表 |
 | `changelog_latest.json` | 最新批次跨源聚合变更与字段级 `diff` |
 | `edr_ai_tools.*` / `attack_iocs_artifacts.*` / `candidate_leads.*` | 兼容保留文件（纯流量聚焦模式下默认为空表） |
+
+## 开源协议
+
+本项目采用 **MIT + NO CLAUDE License (`MITNC-1.0`)** 协议开源，详见 [`LICENSE`](./LICENSE)。
