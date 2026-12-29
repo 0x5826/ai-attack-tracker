@@ -20,6 +20,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 import db  # noqa: E402
 import deploy_cloudflare  # noqa: E402
+import discover_frameworks  # noqa: E402
 import export_feeds  # noqa: E402
 import fetch_sources  # noqa: E402
 import publish_daily_data  # noqa: E402
@@ -480,6 +481,31 @@ tags:
             wcfg = json.loads((stage / ".cloudflare" / "output" / "v0" / "workers" / "default" / "worker.config.json").read_text())
             self.assertEqual(wcfg["name"], "ai-attack-tracker")
             self.assertEqual(wcfg["domains"], ["ai-attack-tracker.seckv.com"])
+
+    def test_discover_frameworks_source_scanner(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "demo-pentest"
+            (repo / "src").mkdir(parents=True)
+            (repo / "src" / "client.py").write_text(
+                'HEADERS = {"User-Agent": "DemoPentest-Agent/1.0", "X-DemoPentest-Trace": "1", "X-Forwarded-For": "1.1.1.1"}\n'
+                'BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0)"}\n',
+                encoding="utf-8",
+            )
+            (repo / "src" / "client_test.py").write_text(
+                'HEADERS = {"User-Agent": "IgnoredTestAgent/1.0"}\n',
+                encoding="utf-8",
+            )
+            hits = discover_frameworks.scan_repo_for_traffic_signals(
+                repo, repo_name="demo-pentest", existing_patterns=set()
+            )
+            pats = {(h["feature_type"], h["pattern"]) for h in hits}
+            self.assertEqual(
+                pats,
+                {
+                    ("USER_AGENT", "DemoPentest-Agent/1.0"),
+                    ("HTTP_HEADER", "X-DemoPentest-Trace"),
+                },
+            )
 
 
 if __name__ == "__main__":

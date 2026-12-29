@@ -42,6 +42,7 @@ ai-attack-tracker/
 │   ├── build_dashboard.py     # 打包看板（支持 --publish --push-github）
 │   ├── deploy_cloudflare.py   # `cf deploy --prebuilt` 静态发布
 │   ├── publish_daily_data.py  # 白名单 QA 门禁自动推送
+│   ├── discover_frameworks.py # 新开源 AI 攻击框架每周发现与源码特征初筛雷达
 │   └── send_telegram.sh       # Telegram 通知发送脚本
 └── tests/
     └── test_sigfeed.py        # 全临时库单元与回归测试

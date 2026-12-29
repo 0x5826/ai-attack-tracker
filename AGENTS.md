@@ -23,6 +23,7 @@
 - `scripts/build_dashboard.py`：同步 `dist/feeds/` 至 `dashboard/feeds/`，生成 `dashboard/data.js` 与零服务单文件 `dashboard/index_standalone.html`；支持 `--publish` 与 `--push-github`。
 - `scripts/deploy_cloudflare.py`：通过 `cf deploy --prebuilt` 发布 `dashboard/index_standalone.html` 与 `dashboard/feeds/` 至 Cloudflare（默认域名 `ai-attack-tracker.seckv.com`）。
 - `scripts/publish_daily_data.py`：白名单 QA 门禁与每日数据自动提交推送（强校验 `HASH_IOC=0`、`DUAL_USE_LEAK=0`、`HOST_EDR_LEAK=0`、`WAF_NON_UA=0`，自动拦截源码/配置及 `.gitignore` 文件）。
+- `scripts/discover_frameworks.py`：新开源 AI 攻击框架低噪声发现与源码特征初筛雷达（只读查重，仅输出可审核报告至 `reports/discovery_YYYY-MM-DD.md`，绝不直写生产库）。
 - `scripts/send_telegram.sh`：发送 `outbox/telegram_msg.txt` 巡检摘要（读取 `$TELEGRAM_TOKEN` 与 `$TELEGRAM_CHAT_ID`）。
 
 ## 每日 5 步 SOP（推荐东八区 07:30 执行）
@@ -34,8 +35,11 @@
 若需排查单个失败源，可单独执行 `--source <id> --dry-run`；GitHub API 限额时可注入 `GITHUB_TOKEN`。
 
 ### Step 1.5：新开源 AI 攻击框架主动检索兜底（按需 / 每周）
-- 若近期出现尚未被 ThreatDefence / Stop-Artex-Against 收录的新兴开源 AI 渗透框架（如 `Gatyusha`、`PentAGI`、`Pentest-Swarm-AI` 等），可通过互联网检索与官方 GitHub 源码核查，提取**真实硬编码**的流量层静态特征（默认 `User-Agent`、自定义 `HTTP 请求头`、明确利用路径）。
-- 核实无误后写入 `config/seed_signatures.json`，必须附带官方源码精确行号 `source_url`、`extra.framework` 与 `extra.reported` 日期，再重跑 `fetch_sources.py --source seed-curated-baseline`；严禁编造或纳入泛化/双刃特征。
+```bash
+~/.gemini/config/venv/bin/python3 scripts/discover_frameworks.py --days 30 --max-repos 12
+```
+- 自动检索近 30 天新增/活跃且尚未入库的开源 AI 渗透框架仓库（覆盖中英双语与 MCP 渗透工具），浅克隆至临时目录提取硬编码非浏览器 `User-Agent` 与专属 `X-*` HTTP 请求头，输出审核报告至 `reports/discovery_YYYY-MM-DD.md`（不直接修改生产库）。
+- 人工或 Agent 核实报告中的源码精确行号后，将高置信流量特征写入 `config/seed_signatures.json`（附 `source_url`、`extra.framework` 与 `extra.reported`），再重跑 `fetch_sources.py --source seed-curated-baseline`；严禁编造或纳入泛化/双刃特征。
 
 ### Step 2：L0 态势与源健康度核查
 ```bash
