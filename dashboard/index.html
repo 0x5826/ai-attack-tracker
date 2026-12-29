@@ -427,8 +427,6 @@
   .star-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 11.5px; color: var(--text-muted); }
   .star-legend-item { display: inline-flex; align-items: center; gap: 5px; }
   .star-legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .bar-list-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
-  @media (max-width: 820px) { .bar-list-2col { grid-template-columns: 1fr; } }
 
   /* Spotlight Grid */
   .spot-list {
@@ -1054,12 +1052,12 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">AI 攻击框架流量特征构成</h3>
-            <div class="card-sub">按 User-Agent、请求路径、HTTP 请求头、载荷与端口归类</div>
+            <h3 class="card-title">攻击设施域名与载荷 URL</h3>
+            <div class="card-sub">高置信 AI 攻击基础设施域名与恶意载荷分发 URL</div>
           </div>
-          <a class="card-link" id="lnkFwTraffic" href="#">进入框架流量指纹 →</a>
+          <a class="card-link" id="lnkDomUrl" href="#">进入域名与 URL →</a>
         </div>
-        <div class="bar-list" id="fwFeatureChart"></div>
+        <div class="bar-list" id="domUrlChart"></div>
       </article>
 
       <article class="card">
@@ -1076,23 +1074,12 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">框架流量指纹处置等级</h3>
-            <div class="card-sub">按 WAF 与网络层建议处置动作分布</div>
+            <h3 class="card-title">AI 攻击框架流量特征构成</h3>
+            <div class="card-sub">按 User-Agent、请求路径、HTTP 请求头、载荷与端口归类</div>
           </div>
-          <a class="card-link" id="lnkBlock" href="#">仅看建议阻断 →</a>
+          <a class="card-link" id="lnkFwTraffic" href="#">进入框架流量指纹 →</a>
         </div>
-        <div class="bar-list" id="actionChart"></div>
-      </article>
-
-      <article class="card card-full">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">攻击设施域名与载荷 URL</h3>
-            <div class="card-sub">高置信 AI 攻击基础设施域名与恶意载荷分发 URL</div>
-          </div>
-          <a class="card-link" id="lnkDomUrl" href="#">进入域名与 URL →</a>
-        </div>
-        <div class="bar-list bar-list-2col" id="domUrlChart"></div>
+        <div class="bar-list" id="fwFeatureChart"></div>
       </article>
 
       <article class="card card-full">
@@ -2421,17 +2408,7 @@
     ].filter((x) => x.count > 0);
     renderBarList("accessSrcChart", accRows, "var(--low)", (r) => goTracker({ sub: "access_src", chip: r.key }));
 
-    // Chart 5: Action tiers on framework traffic signatures
-    const scopedFw = scopedAll.filter((x) => x._dom === "fw_sig");
-    const actRows = [
-      { key: "BLOCK_CANDIDATE", label: "建议阻断", color: "var(--crit)", count: scopedFw.filter((x) => x.act === "BLOCK_CANDIDATE").length },
-      { key: "ALERT", label: "告警", color: "var(--high)", count: scopedFw.filter((x) => x.act === "ALERT").length },
-      { key: "HUNT", label: "狩猎", color: "var(--accent)", count: scopedFw.filter((x) => x.act === "HUNT").length },
-      { key: "ENRICH", label: "富化", color: "var(--text-dim)", count: scopedFw.filter((x) => x.act === "ENRICH").length },
-    ].filter((x) => x.count > 0);
-    renderBarList("actionChart", actRows, "var(--accent)", (r) => goTracker({ sub: "fw_sig", chip: "all", action: r.key }));
-
-    // Chart 6: High-confidence Attack Domains & Payload URLs by Framework
+    // Chart 5: High-confidence Attack Domains & Payload URLs by Framework
     const domMap = {};
     exitDomUrl.forEach((x) => {
       const fws = (x.fw || []).length ? x.fw : [CAT_LABEL[x.cat] || x.cat];
@@ -3524,7 +3501,6 @@
     $("lnkExitIps").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "ip_only" }); };
     $("lnkFwTraffic").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", chip: "all" }); };
     $("lnkAccessSrc").onclick = (e) => { e.preventDefault(); goTracker({ sub: "access_src", chip: "all" }); };
-    $("lnkBlock").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", action: "BLOCK_CANDIDATE" }); };
     $("lnkDomUrl").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "dom_url" }); };
     $("lnkFrameworksAll").onclick = (e) => { e.preventDefault(); goTracker({ sub: "frameworks" }); };
     $("lnkAllBottom").onclick = (e) => { e.preventDefault(); goTracker({ sub: state.spotTab === "ip" ? "exit_ip" : "fw_sig" }); };
