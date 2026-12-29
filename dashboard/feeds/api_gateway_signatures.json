@@ -2,8 +2,8 @@
   "schema_version": "3.0",
   "feed": "api_gateway_signatures",
   "description": "API Gateway AI exploit paths, MCP endpoints & attack headers",
-  "generated_at": "2026-12-29T14:43:56+08:00",
-  "count": 119,
+  "generated_at": "2026-12-29T15:40:33+08:00",
+  "count": 123,
   "items": [
     {
       "fp_id": "AISIG-PATH-09F88813",
@@ -3474,6 +3474,88 @@
       "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
+      "fp_id": "AISIG-HDR-14592FE7",
+      "entity_name": "Pentest-Swarm-AI CRLF Exploit Marker Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Pentestswarm-CRLF",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1190"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "BLOCK_CANDIDATE",
+      "description": "自主渗透框架 Pentest-Swarm-AI（Armur-Ai/Pentest-Swarm-AI）CRLF 注入利用验证载荷专用标识头。",
+      "noise_guard": "明确漏洞利用载荷特征，非授权目标可直接阻断",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/blob/main/internal/agent/exploit/crlfspec.go#L13",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "pentest-swarm-ai",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-1842F6D3",
+      "entity_name": "Pentest-Swarm-AI Webhook Signature Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-PentestSwarm-Signature",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP",
+        "PROXY_DNS"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1071.001"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Pentest-Swarm-AI Webhook 回调签名自定义 HTTP 请求头。",
+      "noise_guard": "排除授权测试环境",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/blob/main/internal/integrations/webhook/dispatcher.go#L145",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "actor": "Pentest Swarm AI operators",
+        "framework": "pentest-swarm-ai",
+        "ioc_type": "http_header",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
+    },
+    {
       "fp_id": "AISIG-HDR-1F1B89F9",
       "entity_name": "pentest-copilot [http_header]",
       "category": "AI_PENTEST_TOOL",
@@ -3618,6 +3700,45 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T14:21:39+08:00",
       "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-38522F72",
+      "entity_name": "Gatyusha Scoped Proxy Error Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "x-gatyusha-network-error",
+      "log_sources": [
+        "PROXY_DNS",
+        "NDR_HTTP",
+        "API_GATEWAY"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1090"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Gatyusha 范围代理通道返回的自定义错误响应头，可用于内网旁路流量识别未授权部署实例。",
+      "noise_guard": "排除授权测试环境",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/GatyushaopensourceTeam/Gatyusha/blob/main/pihost/src/domains/traffic/proxy.ts#L119",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "gatyusha",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
     },
     {
       "fp_id": "AISIG-HDR-3BF78C26",
@@ -4044,6 +4165,46 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T14:21:39+08:00",
       "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-B37F1C39",
+      "entity_name": "Gatyusha Traffic Capture Context Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "x-gatyusha-capture-context",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1595",
+        "T1071.001"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "BLOCK_CANDIDATE",
+      "description": "Gatyusha 外发 HTTP 请求携带的任务抓包上下文自定义请求头，可直接用于识别框架流量。",
+      "noise_guard": "排除企业内部已报备的授权验证平台",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/GatyushaopensourceTeam/Gatyusha/blob/main/pihost/src/domains/traffic/context.ts#L2",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "gatyusha",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
     },
     {
       "fp_id": "AISIG-HDR-B484A340",

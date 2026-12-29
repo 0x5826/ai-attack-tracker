@@ -2,8 +2,8 @@
   "schema_version": "3.0",
   "feed": "waf_attack_signatures",
   "description": "High-signal inbound AI attack WAF signatures (MALICIOUS tier)",
-  "generated_at": "2026-12-29T14:43:56+08:00",
-  "count": 238,
+  "generated_at": "2026-12-29T15:40:33+08:00",
+  "count": 245,
   "items": [
     {
       "fp_id": "AISIG-PATH-09F88813",
@@ -3474,6 +3474,88 @@
       "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
+      "fp_id": "AISIG-HDR-14592FE7",
+      "entity_name": "Pentest-Swarm-AI CRLF Exploit Marker Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Pentestswarm-CRLF",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1190"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "BLOCK_CANDIDATE",
+      "description": "自主渗透框架 Pentest-Swarm-AI（Armur-Ai/Pentest-Swarm-AI）CRLF 注入利用验证载荷专用标识头。",
+      "noise_guard": "明确漏洞利用载荷特征，非授权目标可直接阻断",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/blob/main/internal/agent/exploit/crlfspec.go#L13",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "pentest-swarm-ai",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-1842F6D3",
+      "entity_name": "Pentest-Swarm-AI Webhook Signature Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-PentestSwarm-Signature",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP",
+        "PROXY_DNS"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1071.001"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Pentest-Swarm-AI Webhook 回调签名自定义 HTTP 请求头。",
+      "noise_guard": "排除授权测试环境",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/blob/main/internal/integrations/webhook/dispatcher.go#L145",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "actor": "Pentest Swarm AI operators",
+        "framework": "pentest-swarm-ai",
+        "ioc_type": "http_header",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
+    },
+    {
       "fp_id": "AISIG-HDR-1F1B89F9",
       "entity_name": "pentest-copilot [http_header]",
       "category": "AI_PENTEST_TOOL",
@@ -4044,6 +4126,46 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T14:21:39+08:00",
       "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-B37F1C39",
+      "entity_name": "Gatyusha Traffic Capture Context Header",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "x-gatyusha-capture-context",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1595",
+        "T1071.001"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "BLOCK_CANDIDATE",
+      "description": "Gatyusha 外发 HTTP 请求携带的任务抓包上下文自定义请求头，可直接用于识别框架流量。",
+      "noise_guard": "排除企业内部已报备的授权验证平台",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/GatyushaopensourceTeam/Gatyusha/blob/main/pihost/src/domains/traffic/context.ts#L2",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "gatyusha",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
     },
     {
       "fp_id": "AISIG-HDR-B484A340",
@@ -6237,6 +6359,45 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
+      "fp_id": "AISIG-UA-53FC351C",
+      "entity_name": "PentAGI Default Searcher User-Agent",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "USER_AGENT",
+      "match_mode": "contains",
+      "pattern": "PentAGI/1.0",
+      "log_sources": [
+        "WAF_ACCESS",
+        "PROXY_DNS",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "BLOCK_CANDIDATE",
+      "description": "开源自主多智能体渗透测试框架 PentAGI（vxcontrol/pentagi）硬编码请求 User-Agent。",
+      "noise_guard": "排除企业授权安全测试节点",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/vxcontrol/pentagi/blob/master/backend/pkg/tools/searchers/searxng.go#L121",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "pentagi",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
+    },
+    {
       "fp_id": "AISIG-UA-5587F714",
       "entity_name": "blitzstrike [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -7244,6 +7405,46 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
+    },
+    {
+      "fp_id": "AISIG-UA-777076C2",
+      "entity_name": "Gatyusha SecurityTest Default User-Agent",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "USER_AGENT",
+      "match_mode": "contains",
+      "pattern": "GATYUSHA-SecurityTest/1.0",
+      "log_sources": [
+        "WAF_ACCESS",
+        "PROXY_DNS",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1595",
+        "T1190"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "BLOCK_CANDIDATE",
+      "description": "Moyun vlab 开源 AI 渗透测试框架 Gatyusha 默认直连发包 User-Agent 标识。",
+      "noise_guard": "排除企业内部已报备的授权安全验证任务源 IP",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/GatyushaopensourceTeam/Gatyusha/blob/main/pihost/src/domains/traffic/network.ts#L50",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "gatyusha",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
     },
     {
       "fp_id": "AISIG-UA-7792620D",
@@ -10610,6 +10811,45 @@
       "updated_at": "2026-12-29T14:43:56+08:00"
     },
     {
+      "fp_id": "AISIG-UA-EA6B3CFD",
+      "entity_name": "Gatyusha Intel Client User-Agent",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "USER_AGENT",
+      "match_mode": "contains",
+      "pattern": "gatyusha-intel/1.0",
+      "log_sources": [
+        "WAF_ACCESS",
+        "PROXY_DNS",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Gatyusha 漏洞情报与外部目标信息检索客户端硬编码 User-Agent。",
+      "noise_guard": "排除授权安全评估主机出口流量",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/GatyushaopensourceTeam/Gatyusha/blob/main/pihost/src/domains/intel/client.ts#L116",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "framework": "gatyusha",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T15:40:33+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
+    },
+    {
       "fp_id": "AISIG-UA-EB2FA33C",
       "entity_name": "Agentic framework user agents (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -10904,6 +11144,49 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
+    },
+    {
+      "fp_id": "AISIG-UA-F3857CBD",
+      "entity_name": "Pentest-Swarm-AI Webhook User-Agent",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "USER_AGENT",
+      "match_mode": "contains",
+      "pattern": "pentestswarm-webhook/1.0",
+      "log_sources": [
+        "WAF_ACCESS",
+        "PROXY_DNS",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [
+        "T1595",
+        "T1071.001"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Pentest-Swarm-AI 回调通知客户端硬编码 User-Agent，可用于识别外联或内网未授权运行实例。",
+      "noise_guard": "排除已登记的安全测试平台回调",
+      "source_id": "seed-curated-baseline",
+      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI/blob/main/internal/integrations/webhook.go#L86",
+      "sources": [
+        "seed-curated-baseline"
+      ],
+      "extra": {
+        "actor": "Pentest Swarm AI operators",
+        "framework": "pentest-swarm-ai",
+        "ioc_type": "user_agent",
+        "reported": "2026-12-29",
+        "reporter": "Source Audit (GitHub)",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T15:40:33+08:00",
+      "updated_at": "2026-12-29T15:40:33+08:00"
     },
     {
       "fp_id": "AISIG-UA-F77D6F07",

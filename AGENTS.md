@@ -33,6 +33,10 @@
 ```
 若需排查单个失败源，可单独执行 `--source <id> --dry-run`；GitHub API 限额时可注入 `GITHUB_TOKEN`。
 
+### Step 1.5：新开源 AI 攻击框架主动检索兜底（按需 / 每周）
+- 若近期出现尚未被 ThreatDefence / Stop-Artex-Against 收录的新兴开源 AI 渗透框架（如 `Gatyusha`、`PentAGI`、`Pentest-Swarm-AI` 等），可通过互联网检索与官方 GitHub 源码核查，提取**真实硬编码**的流量层静态特征（默认 `User-Agent`、自定义 `HTTP 请求头`、明确利用路径）。
+- 核实无误后写入 `config/seed_signatures.json`，必须附带官方源码精确行号 `source_url`、`extra.framework` 与 `extra.reported` 日期，再重跑 `fetch_sources.py --source seed-curated-baseline`；严禁编造或纳入泛化/双刃特征。
+
 ### Step 2：L0 态势与源健康度核查
 ```bash
 ~/.gemini/config/venv/bin/python3 scripts/sigfeed_cli.py summary
