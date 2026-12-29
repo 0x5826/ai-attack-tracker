@@ -700,6 +700,25 @@
   .fw-count { font-size: 19px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
   .fw-summary { font-size: 12px; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .fw-meta { font-size: 11.5px; color: var(--text-dim); font-family: var(--mono); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fw-ctx-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .fw-ctx-main { flex: 1 1 420px; min-width: 0; }
+  .fw-ctx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .fw-ctx-name { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--text); }
+  .fw-ctx-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin: 0 0 6px; }
+  .fw-ctx-link { font-family: var(--mono); font-size: 12px; color: var(--accent); word-break: break-all; }
+  .fw-ctx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-shrink: 0; }
 
   .recipe-card {
     background: var(--surface);
@@ -1165,6 +1184,8 @@
         </div>
       </div>
 
+      <div class="fw-ctx-banner hidden" id="fwSigFwBanner"></div>
+
       <div class="panel">
         <div class="table-wrap">
           <table class="data-table">
@@ -1242,6 +1263,8 @@
           <button class="btn btn-sm" id="btnClearDate2" type="button">清除日期筛选</button>
         </div>
       </div>
+
+      <div class="fw-ctx-banner hidden" id="exitIpFwBanner"></div>
 
       <div class="panel">
         <div class="table-wrap">
@@ -2599,6 +2622,50 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     else if (mode === "len_asc") arr.sort((a, b) => a.pat.length - b.pat.length);
   }
 
+  function renderFwContextBanner(elId, fwName, currentSub) {
+    const el = $(elId);
+    if (!el) return;
+    if (!fwName) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+      return;
+    }
+    const m = FRAMEWORKS[fwName] || {};
+    const originCls = m.origin === "实战在野" ? "b-crit" : (m.origin === "MCP 工具" ? "b-ai" : "b-muted");
+    const mUrl = safeUrl(m.url);
+    const otherSub = currentSub === "fw_sig" ? "exit_ip" : "fw_sig";
+    const otherCnt = ALL_FPS.filter((x) => x._dom === otherSub && (x.fw || []).includes(fwName)).length;
+    const otherLabel = otherSub === "exit_ip" ? ("关联 AI 攻击源 (" + otherCnt + ")") : ("关联框架指纹 (" + otherCnt + ")");
+    const linkLabel = mUrl && mUrl.includes("github.com") ? "开源仓库：" : "官网/披露：";
+
+    el.innerHTML =
+      '<div class="fw-ctx-main">' +
+        '<div class="fw-ctx-head">' +
+          '<span class="fw-ctx-name">' + esc(fwName) + '</span>' +
+          (m.origin ? '<span class="badge ' + originCls + '">' + esc(m.origin) + '</span>' : '') +
+        '</div>' +
+        '<p class="fw-ctx-desc">' + esc(m.summary || "已收录该攻击框架的网络流量与基础设施特征，可结合下方指纹清单与详情抽屉核查。") + '</p>' +
+        (mUrl ? '<div class="fw-ctx-link">' + linkLabel + '<a href="' + esc(mUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(mUrl) + '</a></div>' : '') +
+      '</div>' +
+      '<div class="fw-ctx-actions">' +
+        (otherCnt > 0 ? '<button class="btn btn-sm" type="button" data-fw-jump="' + otherSub + '">' + esc(otherLabel) + '</button>' : '') +
+        '<button class="btn btn-sm" type="button" data-fw-clear="1">清除框架筛选</button>' +
+      '</div>';
+    el.classList.remove("hidden");
+
+    const jumpBtn = el.querySelector("[data-fw-jump]");
+    if (jumpBtn) {
+      jumpBtn.onclick = () => goTracker({ sub: jumpBtn.dataset.fwJump, chip: "all", fw: fwName });
+    }
+    const clearBtn = el.querySelector("[data-fw-clear]");
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        if (currentSub === "fw_sig") { state.fwSigFw = ""; state.fwSigPage = 1; syncInputs(); applyFwSig(); }
+        else { state.exitIpFw = ""; state.exitIpPage = 1; syncInputs(); applyExitIp(); }
+      };
+    }
+  }
+
   /* Sub 1: Framework Traffic Signatures */
   function applyFwSig() {
     const q = state.fwSigQ.trim().toLowerCase();
@@ -2631,6 +2698,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
 
     $("fwSigDateBar").classList.toggle("hidden", !state.dateFilter);
     if (state.dateFilter) $("fwSigDateTag").textContent = "上报时段：" + state.dateFilter;
+    renderFwContextBanner("fwSigFwBanner", state.fwSigFw, "fw_sig");
     $("fwSigResultInfo").textContent = "共 " + out.length + " 条";
     $("trackerCountPill").textContent = "框架指纹 " + out.length + " 条";
     renderFwSigTable();
@@ -2697,6 +2765,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
 
     $("exitIpDateBar").classList.toggle("hidden", !state.dateFilter);
     if (state.dateFilter) $("exitIpDateTag").textContent = "上报时段：" + state.dateFilter;
+    renderFwContextBanner("exitIpFwBanner", state.exitIpFw, "exit_ip");
     $("exitIpResultInfo").textContent = "共 " + out.length + " 条";
     $("trackerCountPill").textContent = "AI 攻击源 " + out.length + " 条";
     renderExitIpTable();
