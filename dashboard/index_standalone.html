@@ -905,7 +905,7 @@
       <div class="brand-logo">AS</div>
       <div>
         <h1>AI 攻击指纹追踪看板</h1>
-        <div class="brand-sub" id="brandSub">聚焦 AI 攻击框架流量指纹、历史 AI 攻击出口 IP 与 AI 访问源核验</div>
+        <div class="brand-sub" id="brandSub">聚焦 AI 攻击框架流量指纹、AI 攻击源与 AI 访问源列表</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -957,7 +957,7 @@
         <aside class="hero-side">
           <div class="hero-side-inner">
             <div class="global-banner" id="heroBanner">
-              <div style="font-size:12px;color:var(--accent);font-weight:700;">可直接阻断框架指纹 / 历史 AI 攻击出口 IP</div>
+              <div style="font-size:12px;color:var(--accent);font-weight:700;">可直接阻断框架指纹 / AI 攻击源</div>
               <div style="font-size:24px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums;" id="heroBannerCount">0 / 0</div>
               <div style="font-size:11.5px;color:var(--text-muted);" id="heroBannerSub">已剥离杂散载荷串与高误报短串，点击进入防护视图 →</div>
             </div>
@@ -994,7 +994,7 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">历史 AI 攻击出口 IP 披露来源</h3>
+            <h3 class="card-title">AI 攻击源披露机构</h3>
             <div class="card-sub">来自 FBI PSA、安全厂商与事件响应报告的实战攻击源 IP</div>
           </div>
           <a class="card-link" id="lnkExitIps" href="#">进入出口 IP 清单 →</a>
@@ -1016,7 +1016,7 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">AI 访问源与官方爬虫网段</h3>
+            <h3 class="card-title">AI 访问源列表与官方爬虫网段</h3>
             <div class="card-sub">OpenAI、Anthropic、Perplexity 官方出口 CIDR 及 AI 阅读器 UA</div>
           </div>
           <a class="card-link" id="lnkAccessSrc" href="#">进入访问源核验 →</a>
@@ -1072,8 +1072,8 @@
     <nav class="nav-tabs">
       <div class="tab-group" role="tablist">
         <button class="tab-btn active" data-sub="fw_sig" type="button">框架流量指纹</button>
-        <button class="tab-btn" data-sub="exit_ip" type="button">AI 攻击出口 IP</button>
-        <button class="tab-btn" data-sub="access_src" type="button">AI 访问源核验</button>
+        <button class="tab-btn" data-sub="exit_ip" type="button">AI 攻击源</button>
+        <button class="tab-btn" data-sub="access_src" type="button">AI 访问源列表</button>
         <button class="tab-btn" data-sub="frameworks" type="button">按攻击框架</button>
         <button class="tab-btn" data-sub="recipes" type="button">检测模板与规则</button>
         <button class="tab-btn" data-sub="sources" type="button">源状态与变更</button>
@@ -1180,8 +1180,8 @@
     <div id="sub-exit_ip" class="hidden">
       <div class="ioc-panel-bar">
         <div>
-          <div style="font-weight:700;font-size:15px;">历史明确使用 AI 攻击工具的出口 IP 与基础设施</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">汇总 FBI PSA、安全厂商与实战事件响应报告中观测到的 AI 攻击源 IP、CIDR、关联域名与载荷 URL</div>
+          <div style="font-weight:700;font-size:15px;">AI 攻击源</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">汇总 FBI PSA、安全厂商与实战事件响应报告中观测到的 AI 攻击 IP、网段、攻击域名与攻击 URL</div>
         </div>
         <div class="ioc-actions">
           <button class="btn btn-primary btn-sm" data-batch="exit_ip:raw" type="button">复制纯值</button>
@@ -1197,11 +1197,10 @@
 
       <div class="toolbar">
         <div class="chip-row" id="exitIpChips">
-          <button class="quick-chip active" data-exitip="ip_only" type="button">历史攻击出口 IP</button>
-          <button class="quick-chip" data-exitip="ip_high" type="button">高置信阻断 IP</button>
-          <button class="quick-chip" data-exitip="domain" type="button">关联攻击域名</button>
-          <button class="quick-chip" data-exitip="url" type="button">恶意载荷 URL</button>
-          <button class="quick-chip" data-exitip="all" type="button">全部网络设施</button>
+          <button class="quick-chip active" data-exitip="all" type="button">全部攻击源</button>
+          <button class="quick-chip" data-exitip="ip_only" type="button">攻击 IP 与网段</button>
+          <button class="quick-chip" data-exitip="domain" type="button">攻击域名</button>
+          <button class="quick-chip" data-exitip="url" type="button">攻击 URL</button>
           <span class="result-info" id="exitIpResultInfo">共 0 条</span>
         </div>
         <div class="toolbar-row">
@@ -1243,7 +1242,7 @@
             <tbody id="exitIpTbody"></tbody>
           </table>
         </div>
-        <div id="exitIpEmpty" class="empty-state hidden">没有符合当前条件的出口 IP 或攻击基础设施记录。</div>
+        <div id="exitIpEmpty" class="empty-state hidden">没有符合当前条件的 AI 攻击源记录。</div>
         <div class="pagination">
           <span id="exitIpPageMeta">第 0 / 0 页</span>
           <div class="page-controls">
@@ -1258,8 +1257,8 @@
     <div id="sub-access_src" class="hidden">
       <div class="ioc-panel-bar">
         <div>
-          <div style="font-weight:700;font-size:15px;">AI 访问源指纹与官方爬虫出口核验</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">用于区分真实官方 AI 爬虫、合法 AI 页面阅读器与伪造官方 UA 的恶意扫描流量</div>
+          <div style="font-weight:700;font-size:15px;">AI 访问源列表</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">收录官方 AI 爬虫出口网段与合法 AI 页面阅读器 UA，用于访问源识别与伪造 UA 核验</div>
         </div>
         <div class="ioc-actions">
           <button class="btn btn-primary btn-sm" data-batch="access_src:raw" type="button">复制纯值</button>
@@ -1620,7 +1619,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     fwSigPage: 1,
     fwSigList: [],
     // Sub 2: exit_ip
-    exitIpChip: "ip_only",
+    exitIpChip: "all",
     exitIpQ: "",
     exitIpFw: "",
     exitIpRep: "",
@@ -1799,7 +1798,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       if (state.fwSigConf) p.set("conf", state.fwSigConf);
       if (state.fwSigQ) p.set("q", state.fwSigQ);
     } else if (state.main === "tracker" && state.sub === "exit_ip") {
-      if (state.exitIpChip !== "ip_only") p.set("chip", state.exitIpChip);
+      if (state.exitIpChip !== "all") p.set("chip", state.exitIpChip);
       if (state.exitIpFw) p.set("fw", state.exitIpFw);
       if (state.exitIpRep) p.set("rep", state.exitIpRep);
       if (state.exitIpConf) p.set("conf", state.exitIpConf);
@@ -1846,7 +1845,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     state.dateFilter = "";
     state.trackerKpi = "";
     state.fwSigChip = "all"; state.fwSigQ = ""; state.fwSigFw = ""; state.fwSigAction = ""; state.fwSigConf = ""; state.fwSigSort = "default"; state.fwSigHideDg = true; state.fwSigPage = 1;
-    state.exitIpChip = "ip_only"; state.exitIpQ = ""; state.exitIpFw = ""; state.exitIpRep = ""; state.exitIpConf = ""; state.exitIpSort = "default"; state.exitIpPage = 1;
+    state.exitIpChip = "all"; state.exitIpQ = ""; state.exitIpFw = ""; state.exitIpRep = ""; state.exitIpConf = ""; state.exitIpSort = "default"; state.exitIpPage = 1;
     state.accessChip = "all"; state.accessQ = ""; state.accessPage = 1;
   }
 
@@ -2066,8 +2065,8 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
           hideTooltip();
           const fw = cell.dataset.fw, ft = cell.dataset.ft;
           if (ft === "IP_ADDR" || ft === "DOMAIN_SNI" || ft === "URL") {
-            const chip = ft === "IP_ADDR" ? (metric === "block" ? "ip_high" : "ip_only") : (ft === "DOMAIN_SNI" ? "domain" : "url");
-            goTracker({ sub: "exit_ip", chip, fw, conf: metric === "high" ? "HIGH" : "" });
+            const chip = ft === "IP_ADDR" ? "ip_only" : (ft === "DOMAIN_SNI" ? "domain" : "url");
+            goTracker({ sub: "exit_ip", chip, fw, conf: metric === "high" || metric === "block" ? "HIGH" : "" });
           } else {
             const chip = ft === "USER_AGENT" ? "ua" : (ft === "API_PATH" ? "path" : (ft === "HTTP_HEADER" ? "header" : "all"));
             goTracker({ sub: "fw_sig", chip, fw, action: metric === "block" ? "BLOCK_CANDIDATE" : "", conf: metric === "high" ? "HIGH" : "" });
@@ -2205,11 +2204,11 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const sigmaCnt = ALL_FPS.filter((x) => x._dom === "sigma").length;
 
     const kpis = [
-      { key: "fw_sig", label: "AI 攻击框架指纹", val: fwSigCnt, sub: "UA / 路径 / HTTP 头 / 推理漏洞", cls: "" },
-      { key: "exit_ip", label: "历史 AI 攻击出口 IP", val: exitIpOnly.length, sub: "权威实战披露攻击源 IP", cls: "c-cyan" },
-      { key: "dom_url", label: "攻击设施域名与 URL", val: exitDomUrl.length, sub: "高置信 C2 域名与载荷 URL", cls: "c-ai" },
+      { key: "fw_sig", label: "AI 攻击框架指纹", val: fwSigCnt, sub: "UA / 路径 / HTTP 头 / 载荷与端口", cls: "" },
+      { key: "exit_ip", label: "AI 攻击源 IP", val: exitIpOnly.length, sub: "权威实战披露攻击源 IP 与网段", cls: "c-cyan" },
+      { key: "dom_url", label: "攻击域名与 URL", val: exitDomUrl.length, sub: "高置信 C2 域名与载荷 URL", cls: "c-ai" },
       { key: "block", label: "建议直接阻断", val: cleanBlock, sub: "高信噪网络阻断特征", cls: "c-crit" },
-      { key: "access_src", label: "AI 访问源核验", val: accessCnt, sub: "官方爬虫出口 CIDR 与 UA", cls: "c-low" },
+      { key: "access_src", label: "AI 访问源列表", val: accessCnt, sub: "官方爬虫出口 CIDR 与 UA", cls: "c-low" },
       { key: "sigma", label: "Sigma 规则索引", val: sigmaCnt, sub: "社区 AI 攻击行为检测规则", cls: "c-loss" },
     ];
     $("ovKpiGrid").innerHTML = kpis.map((k) => (
@@ -2315,9 +2314,9 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const cards = [
       { key: "fw_sig", label: "框架流量指纹", val: fwCnt, sub: "UA / 路径 / HTTP 头", cls: "" },
       { key: "waf_block", label: "建议阻断框架特征", val: blkCnt, sub: "高信噪可直接下发 WAF", cls: "c-crit" },
-      { key: "exit_ip", label: "历史 AI 攻击出口 IP", val: ipCnt, sub: "权威实战披露攻击源 IP", cls: "c-cyan" },
+      { key: "exit_ip", label: "AI 攻击源 IP", val: ipCnt, sub: "权威实战披露攻击源 IP 与网段", cls: "c-cyan" },
       { key: "dom_url", label: "攻击域名与 URL", val: domUrlCnt, sub: "高置信 C2 与载荷分发", cls: "c-ai" },
-      { key: "access_src", label: "AI 访问源核验", val: accCnt, sub: "官方爬虫出口 CIDR 与 UA", cls: "c-low" },
+      { key: "access_src", label: "AI 访问源列表", val: accCnt, sub: "官方爬虫出口 CIDR 与 UA", cls: "c-low" },
     ];
     $("trKpiGrid").innerHTML = cards.map((k) => (
       '<div class="kpi-card ' + (state.trackerKpi === k.key ? "active" : "") + '" data-tkpi="' + k.key + '">' +
@@ -2444,7 +2443,6 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const out = base.filter((it) => {
       if (state.dateFilter && !String(it.rd || "").startsWith(state.dateFilter)) return false;
       if (state.exitIpChip === "ip_only" && it.ft !== "IP_ADDR" && it.ft !== "IP_CIDR") return false;
-      if (state.exitIpChip === "ip_high" && !((it.ft === "IP_ADDR" || it.ft === "IP_CIDR") && it.act === "BLOCK_CANDIDATE")) return false;
       if (state.exitIpChip === "domain" && it.ft !== "DOMAIN_SNI") return false;
       if (state.exitIpChip === "url" && it.ft !== "URL") return false;
       if (state.exitIpChip === "dom_url" && it.ft !== "DOMAIN_SNI" && it.ft !== "URL") return false;
@@ -2460,16 +2458,16 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     if (state.exitIpPage > tp) state.exitIpPage = tp;
 
     $("exitIpStatGrid").innerHTML = [
-      ["历史攻击出口 IP", base.filter((x) => x.ft === "IP_ADDR" || x.ft === "IP_CIDR").length],
-      ["高置信阻断 IP", base.filter((x) => (x.ft === "IP_ADDR" || x.ft === "IP_CIDR") && x.act === "BLOCK_CANDIDATE").length],
-      ["关联攻击域名", base.filter((x) => x.ft === "DOMAIN_SNI").length],
-      ["恶意载荷 URL", base.filter((x) => x.ft === "URL").length],
+      ["全部攻击源", base.length],
+      ["攻击 IP 与网段", base.filter((x) => x.ft === "IP_ADDR" || x.ft === "IP_CIDR").length],
+      ["攻击域名", base.filter((x) => x.ft === "DOMAIN_SNI").length],
+      ["攻击 URL", base.filter((x) => x.ft === "URL").length],
     ].map(([k, v]) => '<div class="ioc-stat-card"><div class="ioc-stat-k">' + esc(k) + '</div><div class="ioc-stat-v">' + v + '</div></div>').join("");
 
     $("exitIpDateBar").classList.toggle("hidden", !state.dateFilter);
     if (state.dateFilter) $("exitIpDateTag").textContent = "上报时段：" + state.dateFilter;
     $("exitIpResultInfo").textContent = "共 " + out.length + " 条";
-    $("trackerCountPill").textContent = "出口 IP / 设施 " + out.length + " 条";
+    $("trackerCountPill").textContent = "AI 攻击源 " + out.length + " 条";
     renderExitIpTable();
     syncUrl();
   }
@@ -2895,7 +2893,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
             fields: ["fp_id", "entity_name", "match_mode", "pattern", "intent_tier", "soc_action"],
           },
           {
-            title: "历史 AI 攻击出口 IP 与网段",
+            title: "AI 攻击源 IP 与网段",
             file: "attack_iocs_ip." + fmt,
             desc: "实战报告中明确使用 AI 攻击工具的来源 IPv4/IPv6 与 CIDR 网段，适合防火墙、边界网关与 SIEM 黑名单自动拉取封堵。",
             fields: ["fp_id", "feature_type", "pattern", "confidence", "soc_action", "reported", "sources"],
