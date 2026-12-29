@@ -22,6 +22,7 @@ DEFAULT_BRANCH = os.environ.get("AI_ATTACK_TRACKER_GIT_BRANCH", "main")
 
 EXACT_ALLOWED_PATHS = frozenset({
     "data/sigfeed.db",
+    "config/frameworks.json",
     "dashboard/data.js",
     "dashboard/index_standalone.html",
 })

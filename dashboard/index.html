@@ -1014,18 +1014,12 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">核心网络指纹与出口 IP 上报趋势</h3>
-            <div class="card-sub" id="trendSub">按上游报告日期统计（红色叠层为恶意与建议阻断特征）</div>
+            <h3 class="card-title">开源 AI 攻击框架 GitHub 星标排行</h3>
+            <div class="card-sub">按开源仓库 GitHub Stars 排序，反映各框架社区热度</div>
           </div>
-          <div class="card-head-actions">
-            <div class="page-switch page-switch-sm" id="trendGranSwitch">
-              <button type="button" class="seg-btn active" data-gran="day">按日</button>
-              <button type="button" class="seg-btn" data-gran="month">按月</button>
-            </div>
-            <a class="card-link" id="lnkSources" href="#">查看源状态 →</a>
-          </div>
+          <a class="card-link" id="lnkFrameworksAll" href="#">查看全部攻击框架 →</a>
         </div>
-        <div class="trend-wrap" id="trendChart"></div>
+        <div class="bar-list" id="fwStarsChart"></div>
       </article>
 
       <article class="card">
@@ -1086,13 +1080,13 @@
       <article class="card card-full">
         <div class="card-head">
           <div>
-            <h3 class="card-title">高危框架指纹与历史攻击出口 IP 速览</h3>
-            <div class="card-sub">优先展示可直接封禁的攻击框架特征与高置信历史出口 IP</div>
+            <h3 class="card-title">高危框架指纹与 AI 攻击源速览</h3>
+            <div class="card-sub">优先展示可直接封禁的攻击框架特征与高置信 AI 攻击源 IP</div>
           </div>
           <div class="card-head-actions">
             <div class="page-switch page-switch-sm" id="spotTabSwitch">
               <button type="button" class="seg-btn active" data-spot="fw">框架流量指纹</button>
-              <button type="button" class="seg-btn" data-spot="ip">历史攻击出口 IP</button>
+              <button type="button" class="seg-btn" data-spot="ip">AI 攻击源 IP</button>
             </div>
             <a class="card-link" id="lnkAllBottom" href="#">进入检索看板 →</a>
           </div>
@@ -1632,7 +1626,6 @@
     scope: "all",
     heroTrendMode: "month_cum",
     heroFocusFw: "",
-    trendGran: "day",
     spotTab: "fw",
     dateFilter: "",
     trackerKpi: "",
@@ -1971,7 +1964,7 @@
       '<div class="bar-row" data-idx="' + i + '">' +
         '<div class="bar-top">' +
           '<span class="bar-name">' + esc(r.label) + (r.extra || "") + '</span>' +
-          '<span class="bar-num">' + r.count + '</span>' +
+          '<span class="bar-num">' + esc(r.display != null ? r.display : r.count) + '</span>' +
         '</div>' +
         '<div class="bar-track"><div class="bar-fill" style="width:' + (r.count / maxV * 100).toFixed(1) + '%;background:' + (r.color || color) + ';"></div></div>' +
       '</div>'
@@ -2299,86 +2292,6 @@
     }
   }
 
-  function renderTrendChart(scopedNet) {
-    const isMonth = state.trendGran === "month";
-    $("trendSub").textContent = isMonth
-      ? "按上报月份统计核心网络指纹与出口 IP（红色叠层为恶意与建议阻断）"
-      : "按上报日期统计核心网络指纹与出口 IP（红色叠层为恶意与建议阻断）";
-
-    const buckets = {};
-    scopedNet.forEach((x) => {
-      const raw = String(x.rd || "").slice(0, 10);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return;
-      const key = isMonth ? raw.slice(0, 7) : raw;
-      if (!buckets[key]) buckets[key] = { total: 0, mal: 0, fw: 0, ip: 0 };
-      buckets[key].total++;
-      if ((x.act === "BLOCK_CANDIDATE" || x.it === "MALICIOUS") && !x.dg) buckets[key].mal++;
-      if (x._dom === "fw_sig") buckets[key].fw++;
-      else buckets[key].ip++;
-    });
-    const keys = Object.keys(buckets).sort().slice(isMonth ? -12 : -14);
-    if (!keys.length) {
-      $("trendChart").innerHTML = '<div class="empty-state">当前范围暂无带上报日期的数据</div>';
-      return;
-    }
-    const maxV = Math.max(1, ...keys.map((k) => buckets[k].total));
-    const W = 560, H = 195, padL = 28, padR = 12, padT = 18, padB = 32;
-    const plotW = W - padL - padR, plotH = H - padT - padB;
-    const step = plotW / keys.length;
-    const bw = Math.min(isMonth ? 36 : 26, step * 0.56);
-
-    const bars = keys.map((k, i) => {
-      const b = buckets[k];
-      const x = padL + i * step + (step - bw) / 2;
-      const hT = Math.max(2, (b.total / maxV) * plotH);
-      const hM = (b.mal / maxV) * plotH;
-      const yT = padT + plotH - hT;
-      const yM = padT + plotH - hM;
-      const xLabel = isMonth ? k.slice(2) : k.slice(5);
-      return (
-        '<g class="trend-bar" data-key="' + esc(k) + '">' +
-          '<rect class="trend-col-bg" x="' + (padL + i * step + 1).toFixed(1) + '" y="' + padT + '" width="' + Math.max(1, step - 2).toFixed(1) + '" height="' + plotH + '" rx="4"></rect>' +
-          '<rect x="' + x.toFixed(1) + '" y="' + yT.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hT.toFixed(1) + '" rx="4" fill="var(--accent)" opacity="0.82"></rect>' +
-          (hM > 0 ? '<rect x="' + x.toFixed(1) + '" y="' + yM.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hM.toFixed(1) + '" rx="3" fill="var(--crit)"></rect>' : '') +
-          '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (yT - 5).toFixed(1) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--mono)">' + b.total + '</text>' +
-          '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 11) + '" text-anchor="middle" font-size="9.5" fill="var(--text-dim)" font-family="var(--mono)">' + esc(xLabel) + '</text>' +
-        '</g>'
-      );
-    }).join("");
-
-    $("trendChart").innerHTML =
-      '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '">' +
-        '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="var(--border)" stroke-width="1"></line>' +
-        bars +
-      '</svg>';
-
-    const svg = $("trendChart").querySelector("svg");
-    if (svg) {
-      svg.onmousemove = (e) => {
-        const g = e.target.closest("[data-key]");
-        if (!g) { hideTooltip(); return; }
-        const b = buckets[g.dataset.key];
-        if (!b) { hideTooltip(); return; }
-        positionTooltip(e,
-          '<h5>' + esc(g.dataset.key) + '</h5>' +
-          '<div class="tt-row"><span>核心网络特征合计</span><strong>' + b.total + '</strong></div>' +
-          '<div class="tt-row"><span>框架流量指纹</span><strong>' + b.fw + '</strong></div>' +
-          '<div class="tt-row"><span>出口 IP 与设施</span><strong>' + b.ip + '</strong></div>' +
-          (b.mal > 0 ? '<div class="tt-row"><span>恶意与建议阻断</span><strong>' + b.mal + '</strong></div>' : '') +
-          '<div class="tt-hint">点击下钻查看该时段特征</div>'
-        );
-      };
-      svg.onmouseleave = hideTooltip;
-      svg.onclick = (e) => {
-        const g = e.target.closest("[data-key]");
-        if (!g) return;
-        hideTooltip();
-        const b = buckets[g.dataset.key];
-        goTracker({ sub: (b && b.ip > b.fw) ? "exit_ip" : "fw_sig", chip: (b && b.ip > b.fw) ? "all" : "all", dateFilter: g.dataset.key });
-      };
-    }
-  }
-
   function renderSpotlight(scopedNet) {
     const isIp = state.spotTab === "ip";
     const pool = isIp
@@ -2451,7 +2364,7 @@
     });
 
     renderHeroTrend(scopedNet);
-    renderTrendChart(scopedNet);
+    renderFwStarsChart();
     renderSpotlight(scopedNet);
 
     // Chart 2: Exit IP Reporters
@@ -2620,6 +2533,34 @@
     else if (mode === "len_asc") arr.sort((a, b) => a.pat.length - b.pat.length);
   }
 
+  function fmtStars(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v) || v < 0) return "";
+    if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(v);
+  }
+
+  function renderFwStarsChart() {
+    const rows = Object.entries(FRAMEWORKS)
+      .filter(([, m]) => m && typeof m.stars === "number")
+      .map(([fw, m]) => ({
+        key: fw,
+        label: fw,
+        count: m.stars,
+        display: m.stars.toLocaleString(),
+        fwSig: ALL_FPS.filter((x) => x._dom === "fw_sig" && (x.fw || []).includes(fw)).length,
+        extra: (m.origin ? '<span class="badge ' + (m.origin === "实战在野" ? "b-crit" : (m.origin === "MCP 工具" ? "b-ai" : "b-muted")) + '">' + esc(m.origin) + '</span>' : ''),
+      }))
+      .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))
+      .slice(0, 8);
+    renderBarList(
+      "fwStarsChart",
+      rows,
+      "var(--high)",
+      (r) => goTracker({ sub: r.fwSig ? "fw_sig" : "exit_ip", chip: "all", fw: r.key })
+    );
+  }
+
   function renderFwContextBanner(elId, fwName, currentSub) {
     const el = $(elId);
     if (!el) return;
@@ -2641,6 +2582,8 @@
         '<div class="fw-ctx-head">' +
           '<span class="fw-ctx-name">' + esc(fwName) + '</span>' +
           (m.origin ? '<span class="badge ' + originCls + '">' + esc(m.origin) + '</span>' : '') +
+          (typeof m.stars === "number" ? '<span class="badge b-high mono">' + esc(m.stars.toLocaleString()) + ' Stars</span>' : '') +
+          (m.pushed_at ? '<span class="badge b-muted mono">更新 ' + esc(m.pushed_at) + '</span>' : '') +
         '</div>' +
         '<p class="fw-ctx-desc">' + esc(m.summary || "已收录该攻击框架的网络流量与基础设施特征，可结合下方指纹清单与详情抽屉核查。") + '</p>' +
         (mUrl ? '<div class="fw-ctx-link">' + linkLabel + '<a href="' + esc(mUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(mUrl) + '</a></div>' : '') +
@@ -3052,7 +2995,7 @@
             (f.dom ? '<span class="badge b-ai">域名/URL ' + f.dom + '</span>' : '') +
           '</div>' +
           '<div class="fw-meta">' +
-            '<span>最新上报 ' + esc(f.last || "-") + '</span>' +
+            '<span>' + (typeof m.stars === "number" ? ('GitHub ' + esc(fmtStars(m.stars)) + ' Stars · ') : '') + '最新上报 ' + esc(f.last || "-") + '</span>' +
             (mUrl ? '<a href="' + esc(mUrl) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">源码/披露 →</a>' : '') +
           '</div>' +
         '</div>'
@@ -3456,13 +3399,6 @@
         renderHeroTrend(ALL_FPS.filter(inScope).filter(isNetworkCore));
       });
     });
-    document.querySelectorAll("#trendGranSwitch .seg-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.trendGran = b.dataset.gran;
-        document.querySelectorAll("#trendGranSwitch .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.gran === state.trendGran));
-        renderTrendChart(ALL_FPS.filter(inScope).filter(isNetworkCore));
-      });
-    });
     document.querySelectorAll("#spotTabSwitch .seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.spotTab = b.dataset.spot;
@@ -3472,12 +3408,12 @@
     });
 
     $("heroBanner").onclick = () => goTracker({ sub: "fw_sig", action: "BLOCK_CANDIDATE" });
-    $("lnkSources").onclick = (e) => { e.preventDefault(); goTracker({ sub: "sources" }); };
     $("lnkExitIps").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "ip_only" }); };
     $("lnkFwTraffic").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", chip: "all" }); };
     $("lnkAccessSrc").onclick = (e) => { e.preventDefault(); goTracker({ sub: "access_src", chip: "all" }); };
     $("lnkBlock").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", action: "BLOCK_CANDIDATE" }); };
     $("lnkDomUrl").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "dom_url" }); };
+    $("lnkFrameworksAll").onclick = (e) => { e.preventDefault(); goTracker({ sub: "frameworks" }); };
     $("lnkAllBottom").onclick = (e) => { e.preventDefault(); goTracker({ sub: state.spotTab === "ip" ? "exit_ip" : "fw_sig" }); };
 
     // API Modal

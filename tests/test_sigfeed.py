@@ -25,6 +25,7 @@ import export_feeds  # noqa: E402
 import fetch_sources  # noqa: E402
 import publish_daily_data  # noqa: E402
 import sigfeed_cli  # noqa: E402
+import update_framework_stars  # noqa: E402
 
 
 class TestSigfeedCore(unittest.TestCase):
@@ -506,6 +507,30 @@ tags:
                     ("HTTP_HEADER", "X-DemoPentest-Trace"),
                 },
             )
+
+    def test_update_framework_stars_helpers(self):
+        self.assertEqual(
+            update_framework_stars.extract_github_repo("https://github.com/usestrix/strix"),
+            "usestrix/strix",
+        )
+        self.assertEqual(
+            update_framework_stars.extract_github_repo("https://github.com/owner/repo.git"),
+            "owner/repo",
+        )
+        self.assertEqual(
+            update_framework_stars.extract_github_repo("https://github.com/owner/repo/blob/main/foo.py#L1"),
+            "owner/repo",
+        )
+        self.assertIsNone(update_framework_stars.extract_github_repo("https://gambit.security/blog/x"))
+        self.assertIsNone(update_framework_stars.extract_github_repo("http://github.com/owner/repo"))
+
+        now = update_framework_stars.datetime.now(update_framework_stars.TZ_CN)
+        recent_iso = (now - update_framework_stars.timedelta(hours=2)).isoformat(timespec="seconds")
+        old_iso = (now - update_framework_stars.timedelta(hours=24)).isoformat(timespec="seconds")
+        self.assertTrue(update_framework_stars._is_fresh(recent_iso, 12.0, now))
+        self.assertFalse(update_framework_stars._is_fresh(old_iso, 12.0, now))
+
+        self.assertTrue(publish_daily_data.is_allowed_data_path("config/frameworks.json"))
 
 
 if __name__ == "__main__":

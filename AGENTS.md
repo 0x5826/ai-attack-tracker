@@ -24,13 +24,15 @@
 - `scripts/deploy_cloudflare.py`：通过 `cf deploy --prebuilt` 发布 `dashboard/index_standalone.html` 与 `dashboard/feeds/` 至 Cloudflare（默认域名 `ai-attack-tracker.seckv.com`）。
 - `scripts/publish_daily_data.py`：白名单 QA 门禁与每日数据自动提交推送（强校验 `HASH_IOC=0`、`DUAL_USE_LEAK=0`、`HOST_EDR_LEAK=0`、`WAF_NON_UA=0`，自动拦截源码/配置及 `.gitignore` 文件）。
 - `scripts/discover_frameworks.py`：新开源 AI 攻击框架低噪声发现与源码特征初筛雷达（只读查重，仅输出可审核报告至 `reports/discovery_YYYY-MM-DD.md`，绝不直写生产库）。
+- `scripts/update_framework_stars.py`：例行同步 `config/frameworks.json` 内开源框架的 GitHub 星标数与最近更新时间（带 12h TTL 缓存与限流容错）。
 - `scripts/send_telegram.sh`：发送 `outbox/telegram_msg.txt` 巡检摘要（读取 `$TELEGRAM_TOKEN` 与 `$TELEGRAM_CHAT_ID`）。
 
 ## 每日 5 步 SOP（推荐东八区 07:30 执行）
 
-### Step 1：增量采集（严格模式）
+### Step 1：增量采集与开源框架星标同步（严格模式）
 ```bash
 ~/.gemini/config/venv/bin/python3 scripts/fetch_sources.py --strict
+~/.gemini/config/venv/bin/python3 scripts/update_framework_stars.py
 ```
 若需排查单个失败源，可单独执行 `--source <id> --dry-run`；GitHub API 限额时可注入 `GITHUB_TOKEN`。
 
