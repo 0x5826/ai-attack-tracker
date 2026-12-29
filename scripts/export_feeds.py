@@ -139,60 +139,47 @@ def _build_sigma_rules(items: list[dict], generated_at: str) -> dict[str, str]:
     day = generated_at[:10]
     actionable = [it for it in items if _is_actionable(it)]
 
-    # Use core curated LLM API domains (avoid bloating single Sigma rule with hundreds of consumer sites)
-    llm_domains = sorted({
+    # Confirmed malicious AI attack infrastructure domains for proxy/DNS detection
+    attack_domains = sorted({
         it["pattern"].lower().lstrip(".")
         for it in actionable
         if it["feature_type"] == "DOMAIN_SNI"
-        and it["category"] == "LLM_API_INFRA"
-        and it["source_id"] == "seed-curated-baseline"
+        and it["category"] == "AI_ATTACK_INFRA"
+        and it["intent_tier"] == "MALICIOUS"
     })
-    llm_paths = sorted({
-        it["pattern"]
-        for it in actionable
-        if it["feature_type"] == "API_PATH" and it["category"] == "LLM_API_INFRA"
-    })
-    if llm_domains or llm_paths:
+    if attack_domains:
         lines = [
-            "title: Unmanaged Outbound LLM Inference API Activity (ai-attack-tracker)",
+            "title: AI Attack Framework Infrastructure Domain Activity (ai-attack-tracker)",
             "id: 9b4e6f10-3a2c-4d5e-8f11-000000000001",
             "status: experimental",
-            "description: Detects outbound proxy/HTTP connections to curated commercial or aggregator LLM inference APIs for baseline deviation and shadow-AI hunting.",
+            "description: Detects outbound proxy/DNS connections to confirmed AI attack framework C2, proxy, and telemetry domains.",
             "author: ai-attack-tracker",
             f"date: {day}",
             "logsource:",
             "  category: proxy",
             "detection:",
+            "  selection_domains_exact:",
+            "    c-dns:",
         ]
-        cond_parts: list[str] = []
-        if llm_domains:
-            lines.append("  selection_domains_exact:")
-            lines.append("    c-dns:")
-            for d in llm_domains:
-                lines.append(f"      - {_yaml_quote(d)}")
-            lines.append("  selection_domains_sub:")
-            lines.append("    c-dns|endswith:")
-            for d in llm_domains:
-                lines.append(f"      - {_yaml_quote('.' + d)}")
-            cond_parts.append("selection_domains_exact")
-            cond_parts.append("selection_domains_sub")
-        if llm_paths:
-            lines.append("  selection_paths:")
-            lines.append("    cs-uri|contains:")
-            for p in llm_paths:
-                lines.append(f"      - {_yaml_quote(p)}")
-            cond_parts.append("selection_paths")
-        lines.append(f"  condition: {' or '.join(cond_parts)}")
+        for d in attack_domains:
+            lines.append(f"      - {_yaml_quote(d)}")
         lines.extend([
+            "  selection_domains_sub:",
+            "    c-dns|endswith:",
+        ])
+        for d in attack_domains:
+            lines.append(f"      - {_yaml_quote('.' + d)}")
+        lines.extend([
+            "  condition: selection_domains_exact or selection_domains_sub",
             "falsepositives:",
-            "  - Approved enterprise AI gateways and authorized developer workstations (filter by asset tag)",
-            "level: medium",
+            "  - Security research sandboxes investigating AI offensive frameworks",
+            "level: high",
             "tags:",
             "  - attack.command_and_control",
             "  - attack.t1071.001",
             "",
         ])
-        rules["proxy_unmanaged_llm_api.yml"] = "\n".join(lines)
+        rules["proxy_ai_attack_infra.yml"] = "\n".join(lines)
 
     edr_procs = sorted({
         it["pattern"]

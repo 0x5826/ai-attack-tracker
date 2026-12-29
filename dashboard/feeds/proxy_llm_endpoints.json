@@ -2,8 +2,8 @@
   "schema_version": "3.0",
   "feed": "proxy_llm_endpoints",
   "description": "Proxy / DNS / NDR AI attack URLs, domains, exploit paths, headers & ports",
-  "generated_at": "2026-12-29T14:14:09+08:00",
-  "count": 258,
+  "generated_at": "2026-12-29T14:21:39+08:00",
+  "count": 250,
   "items": [
     {
       "fp_id": "AISIG-DOM-028F3443",
@@ -16,7 +16,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -41,8 +41,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-0DF8771A",
@@ -55,7 +55,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -80,8 +80,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-2C303C9D",
@@ -94,7 +94,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -119,8 +119,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-3036CEC0",
@@ -133,7 +133,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -160,8 +160,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-31571A36",
@@ -174,7 +174,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -199,8 +199,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-3768632B",
@@ -213,7 +213,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -240,8 +240,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-437BD40D",
@@ -254,7 +254,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -281,8 +281,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-48C81CD4",
@@ -295,7 +295,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -320,8 +320,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-57C94454",
@@ -334,7 +334,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -359,8 +359,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-59D87885",
@@ -373,7 +373,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -398,8 +398,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-7110C328",
@@ -412,7 +412,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -439,8 +439,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-74E24940",
@@ -453,7 +453,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -478,8 +478,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-758EBFC0",
@@ -492,7 +492,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -517,8 +517,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-8058B45A",
@@ -531,7 +531,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -558,8 +558,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-861FDC1F",
@@ -572,7 +572,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -597,8 +597,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-875097FB",
@@ -611,7 +611,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -638,8 +638,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-88709C38",
@@ -652,7 +652,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -677,8 +677,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-8B5F1B39",
@@ -691,7 +691,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -716,8 +716,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-91002327",
@@ -730,7 +730,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -755,8 +755,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-9984B8B7",
@@ -769,7 +769,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -794,8 +794,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-9F6669C3",
@@ -808,7 +808,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -833,8 +833,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-B29E331D",
@@ -847,7 +847,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -874,8 +874,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-B3DB2E6D",
@@ -888,7 +888,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -915,8 +915,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-CBB46416",
@@ -929,7 +929,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -956,8 +956,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-CC22465D",
@@ -970,7 +970,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -997,8 +997,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-DC63E04F",
@@ -1011,7 +1011,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -1036,8 +1036,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-E66DA50D",
@@ -1050,7 +1050,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -1075,8 +1075,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-EC223ADD",
@@ -1089,7 +1089,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -1114,8 +1114,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-F0E6ED67",
@@ -1128,7 +1128,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -1153,8 +1153,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-F3807E30",
@@ -1167,7 +1167,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -1192,8 +1192,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-DOM-F385FAE5",
@@ -1206,7 +1206,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -1231,8 +1231,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-URL-13772F63",
@@ -2327,41 +2327,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-PATH-3B06C1F7",
-      "entity_name": "MCP Security Tooling SSE Path",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "API_PATH",
-      "match_mode": "contains",
-      "pattern": "/mcp/sse",
-      "log_sources": [
-        "NDR_HTTP",
-        "PROXY_DNS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1071.001"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Model Context Protocol (MCP) SSE 传输端点路径，用于发现公网或跨网段未授权暴露及被探测的 MCP Server。",
-      "noise_guard": "排除企业统一纳管的内部 MCP 网关",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://modelcontextprotocol.io/specification",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
-    },
-    {
       "fp_id": "AISIG-PATH-3B5FDFF8",
       "entity_name": "artex [uri_string]",
       "category": "AI_PENTEST_TOOL",
@@ -3028,41 +2993,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-PATH-7AD725C4",
-      "entity_name": "A2A Agent Card Discovery Path",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "API_PATH",
-      "match_mode": "contains",
-      "pattern": "/.well-known/agent.json",
-      "log_sources": [
-        "WAF_ACCESS",
-        "API_GATEWAY",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
-      "mitre_attack": [
-        "T1595.002"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "A2A (Agent-to-Agent) 协议发现文件探测路径；外部扫描器频繁请求该路径通常为 AI 代理攻击面侦察行为。",
-      "noise_guard": "结合源 IP 频度与其他敏感路径探测联合判定",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://google.github.io/A2A/",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
     },
     {
       "fp_id": "AISIG-PATH-7D15BC4A",
@@ -4278,7 +4208,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4303,8 +4233,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-1F1B89F9",
@@ -4318,7 +4248,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4343,8 +4273,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-24AF75D2",
@@ -4424,7 +4354,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4449,8 +4379,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-3BF78C26",
@@ -4464,7 +4394,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4489,8 +4419,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-42E18230",
@@ -4504,7 +4434,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4529,8 +4459,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-43C13FD2",
@@ -4544,7 +4474,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4569,8 +4499,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-655E1D23",
@@ -4584,7 +4514,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4609,8 +4539,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-6850A2E2",
@@ -4690,7 +4620,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4715,8 +4645,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-78A26D57",
@@ -4730,7 +4660,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4755,8 +4685,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-81C4D333",
@@ -4770,7 +4700,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4795,8 +4725,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-8D284C60",
@@ -4810,7 +4740,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4835,43 +4765,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-HDR-9EBBE94C",
-      "entity_name": "MCP Session Header",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "HTTP_HEADER",
-      "match_mode": "exact",
-      "pattern": "mcp-session-id",
-      "log_sources": [
-        "NDR_HTTP",
-        "PROXY_DNS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
-      "mitre_attack": [
-        "T1071.001"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "MCP Streamable HTTP 会话标识头，可用于精确识别未授权跨网段 MCP 攻击面。",
-      "noise_guard": "排除已登记的内部 MCP 网关",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://modelcontextprotocol.io/specification",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-9FF7B7DC",
@@ -4885,7 +4780,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4910,8 +4805,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-B484A340",
@@ -4925,7 +4820,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4950,8 +4845,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-HDR-EE734D2B",
@@ -4965,7 +4860,7 @@
         "API_GATEWAY",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "LOW",
       "mitre_attack": [],
@@ -4990,8 +4885,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-UA-016826C2",
@@ -6952,8 +6847,7 @@
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AntiFox-AI/antifox",
       "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-agentic-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -8714,8 +8608,7 @@
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-agentic-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -8943,7 +8836,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -8971,8 +8864,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T14:06:22+08:00",
-      "updated_at": "2026-12-29T14:06:22+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-UA-B3248878",
@@ -10913,78 +10806,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-PATH-0EE09CCE",
-      "entity_name": "OpenAI-Compatible Chat Completions Path (C2/Abuse Pivot)",
-      "category": "LLM_API_INFRA",
-      "feature_type": "API_PATH",
-      "match_mode": "contains",
-      "pattern": "/v1/chat/completions",
-      "log_sources": [
-        "NDR_HTTP",
-        "PROXY_DNS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1071.001",
-        "T1102"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "OpenAI 兼容推理接口标准路径，可用于识别服务器非授权外联 LLM-in-the-loop 载荷或影子中转网关。",
-      "noise_guard": "排除企业已登记 AI 网关，重点排查生产服务器与纯 IP 目标",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://platform.openai.com/docs/api-reference/chat",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
-    },
-    {
-      "fp_id": "AISIG-DOM-3894218F",
-      "entity_name": "OpenRouter Aggregator (Anonymous Abuse Vector)",
-      "category": "LLM_API_INFRA",
-      "feature_type": "DOMAIN_SNI",
-      "match_mode": "exact",
-      "pattern": "openrouter.ai",
-      "log_sources": [
-        "PROXY_DNS",
-        "NDR_HTTP",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1071.001",
-        "T1102"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "多模型聚合推理网关，常被 AI 攻击框架与匿名自动化脚本用于低门槛切换无审查模型。",
-      "noise_guard": "生产服务器及非研发终端外联应优先核查",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://openrouter.ai/docs",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
-    },
-    {
       "fp_id": "AISIG-PATH-43C0FED9",
       "entity_name": "Langflow Unauth Code Validate Probe (CVE-2025-3248)",
       "category": "LOCAL_INFERENCE_SVC",
@@ -11020,42 +10841,6 @@
       "updated_at": "2026-12-29T11:16:47+08:00"
     },
     {
-      "fp_id": "AISIG-PATH-D9A2BBA5",
-      "entity_name": "Ollama Model Pull Abuse Path",
-      "category": "LOCAL_INFERENCE_SVC",
-      "feature_type": "API_PATH",
-      "match_mode": "contains",
-      "pattern": "/api/pull",
-      "log_sources": [
-        "WAF_ACCESS",
-        "NDR_HTTP",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
-      "mitre_attack": [
-        "T1190",
-        "T1496"
-      ],
-      "mitre_atlas": [
-        "AML.T0040"
-      ],
-      "soc_action": "ALERT",
-      "description": "Ollama 远程拉取模型接口；公网暴露或非授权主机调用可导致恶意模型投毒或算力劫持。",
-      "noise_guard": "排除授权的 127.0.0.1 本地开发与登记推理节点",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://github.com/ollama/ollama/blob/main/docs/api.md",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
-    },
-    {
       "fp_id": "AISIG-PORT-054BC7FB",
       "entity_name": "Ray Jobs API Exposure Probe",
       "category": "LOCAL_INFERENCE_SVC",
@@ -11081,76 +10866,6 @@
       "noise_guard": "严禁公网暴露，非集群管理网段访问立即告警",
       "source_id": "seed-curated-baseline",
       "source_url": "https://www.oligo.security/blog/shadowray-attack-campaigns-targeting-ray-ai-framework",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
-    },
-    {
-      "fp_id": "AISIG-PORT-157D924D",
-      "entity_name": "Ollama Local Inference Service",
-      "category": "LOCAL_INFERENCE_SVC",
-      "feature_type": "PORT_BANNER",
-      "match_mode": "port_path",
-      "pattern": "11434:/api/tags",
-      "log_sources": [
-        "NDR_HTTP",
-        "PROXY_DNS"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
-      "mitre_attack": [
-        "T1046",
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0040"
-      ],
-      "soc_action": "ALERT",
-      "description": "Ollama 默认 11434 端口及模型列表接口；常被外部扫描器嗅探算力劫持，或被 PromptLock 类恶意软件调用。",
-      "noise_guard": "排除授权的本地开发环回流量 127.0.0.1",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://github.com/ollama/ollama/blob/main/docs/api.md",
-      "sources": [
-        "seed-curated-baseline"
-      ],
-      "extra": {},
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:47+08:00",
-      "last_verified": "2026-12-29T11:16:47+08:00",
-      "updated_at": "2026-12-29T11:16:47+08:00"
-    },
-    {
-      "fp_id": "AISIG-PORT-E09D173E",
-      "entity_name": "ComfyUI Workflow Execution Probe",
-      "category": "LOCAL_INFERENCE_SVC",
-      "feature_type": "PORT_BANNER",
-      "match_mode": "port_path",
-      "pattern": "8188:/prompt",
-      "log_sources": [
-        "NDR_HTTP",
-        "PROXY_DNS"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
-      "mitre_attack": [
-        "T1190",
-        "T1046"
-      ],
-      "mitre_atlas": [
-        "AML.T0040"
-      ],
-      "soc_action": "ALERT",
-      "description": "ComfyUI 默认 8188 端口工作流提交接口；未鉴权暴露常被利用执行恶意自定义节点 RCE。",
-      "noise_guard": "排除授权的内部图形/AI 节点",
-      "source_id": "seed-curated-baseline",
-      "source_url": "https://github.com/comfyanonymous/ComfyUI",
       "sources": [
         "seed-curated-baseline"
       ],

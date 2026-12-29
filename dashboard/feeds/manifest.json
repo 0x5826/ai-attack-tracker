@@ -1,8 +1,8 @@
 {
   "schema_version": "3.1",
   "project": "ai-attack-tracker",
-  "generated_at": "2026-12-29T14:14:09+08:00",
-  "attack_fingerprints": 523,
+  "generated_at": "2026-12-29T14:21:39+08:00",
+  "attack_fingerprints": 517,
   "block_candidates": 187,
   "attack_ip_count": 227,
   "recent_30d_reported": 157,
@@ -10,31 +10,29 @@
   "sigma_rules_indexed": 92,
   "candidate_leads": 0,
   "spoof_verify_cidrs": 461,
-  "active_fingerprints": 1081,
-  "deprecated_fingerprints": 1552,
+  "active_fingerprints": 1073,
+  "deprecated_fingerprints": 1560,
   "log_recipes": 3,
   "by_category": {
     "AI_ATTACK_INFRA": 278,
     "AI_BOT_AGENT": 464,
-    "AI_PENTEST_TOOL": 332,
-    "LLM_API_INFRA": 2,
-    "LOCAL_INFERENCE_SVC": 5
+    "AI_PENTEST_TOOL": 329,
+    "LOCAL_INFERENCE_SVC": 2
   },
   "by_feature_type": {
-    "DOMAIN_SNI": 32,
+    "DOMAIN_SNI": 31,
     "IP_ADDR": 226,
     "IP_CIDR": 462,
     "URL": 20,
     "USER_AGENT": 152,
-    "API_PATH": 76,
-    "HTTP_HEADER": 17,
+    "API_PATH": 72,
+    "HTTP_HEADER": 16,
     "PAYLOAD_STRING": 1,
     "SIGMA_REF": 92,
-    "PORT_BANNER": 3
+    "PORT_BANNER": 1
   },
   "by_intent_tier": {
-    "DUAL_USE": 330,
-    "MALICIOUS": 287,
+    "MALICIOUS": 609,
     "NEUTRAL_INFRA": 464
   },
   "source_health": [
@@ -112,39 +110,39 @@
     },
     {
       "source_id": "seed-curated-baseline",
-      "last_run_at": "2026-12-29T14:14:09+08:00",
-      "batch_id": "batch-20261229T061409Z-3e640f",
+      "last_run_at": "2026-12-29T14:21:39+08:00",
+      "batch_id": "batch-20261229T062139Z-0bd100",
       "status": "OK",
-      "fetched_count": 13,
+      "fetched_count": 5,
       "added_count": 0,
       "updated_count": 0,
-      "deprecated_count": 6,
-      "active_links": 13,
+      "deprecated_count": 8,
+      "active_links": 5,
       "notes": ""
     },
     {
       "source_id": "stop-artex-iocs",
-      "last_run_at": "2026-12-29T14:14:09+08:00",
-      "batch_id": "batch-20261229T061409Z-3e640f",
+      "last_run_at": "2026-12-29T14:21:39+08:00",
+      "batch_id": "batch-20261229T062139Z-0bd100",
       "status": "OK",
-      "fetched_count": 247,
+      "fetched_count": 245,
       "added_count": 0,
-      "updated_count": 0,
-      "deprecated_count": 10,
-      "active_links": 247,
-      "notes": "traffic_only_purified"
+      "updated_count": 18,
+      "deprecated_count": 0,
+      "active_links": 245,
+      "notes": "malicious_only_reclassify"
     },
     {
       "source_id": "threatdefence-agentic-iocs",
-      "last_run_at": "2026-12-29T14:14:09+08:00",
-      "batch_id": "batch-20261229T061409Z-3e640f",
+      "last_run_at": "2026-12-29T14:21:39+08:00",
+      "batch_id": "batch-20261229T062139Z-0bd100",
       "status": "OK",
       "fetched_count": 448,
       "added_count": 0,
-      "updated_count": 0,
-      "deprecated_count": 134,
+      "updated_count": 240,
+      "deprecated_count": 0,
       "active_links": 448,
-      "notes": "traffic_only_purified"
+      "notes": "malicious_only_reclassify"
     },
     {
       "source_id": "threatdefence-sigma-behaviors",
@@ -174,39 +172,39 @@
   "files": [
     {
       "file": "waf_attack_signatures.csv",
-      "records": 223,
-      "bytes": 75600,
-      "sha256": "c7486604876884fb561247ece226176cd0130882fed1aed356eb0dc348592d20"
+      "records": 238,
+      "bytes": 80058,
+      "sha256": "22ea3dbc985b5ca4e76fad3b6190452bc206b946eec897fbc23efe89cb913455"
     },
     {
       "file": "waf_attack_signatures.json",
-      "records": 223,
-      "bytes": 357792,
-      "sha256": "8b711c0786753994f6ca4feabace79d7237eb8eed67a577a2d271e6d689e2fb8"
+      "records": 238,
+      "bytes": 379593,
+      "sha256": "8474747b1af6f72d88bf3510b2219a7b0c85e5e5e3a019642a1c4cbaf152fbf8"
     },
     {
       "file": "waf_ai_agents.csv",
       "records": 152,
-      "bytes": 51135,
-      "sha256": "bb87c80254f491ef8c574a8e9b159d24f86194bbac16b4c4b7ea473bb2267848"
+      "bytes": 51104,
+      "sha256": "83fecff4c138251dc4066d613673ea6ece96a1f9efe31de56e9343d8f481b33f"
     },
     {
       "file": "waf_ai_agents.json",
       "records": 152,
-      "bytes": 243218,
-      "sha256": "a5beacc58e04e8996757b3e98a5e3b02dfac36ba1194a0985eeba20d6d4eaad9"
+      "bytes": 243165,
+      "sha256": "a217ae6d84d3b6ed605ccaf2765ff1c121c3dc02d9de5f9fc34bf0353f124871"
     },
     {
       "file": "attack_iocs_ip.csv",
       "records": 227,
-      "bytes": 68383,
-      "sha256": "6ed52c194386fd03bffe8af8ddd28be39080bc215aa339fe482c69f43fbc190b"
+      "bytes": 68595,
+      "sha256": "0e1ba0bcac949856f3409543cc8730a692f41b9f0a2578eb058e27bc5a3cced9"
     },
     {
       "file": "attack_iocs_ip.json",
       "records": 227,
-      "bytes": 329152,
-      "sha256": "7e1584aa1244fbc17b52ea097f8ac1677ef3c69c7215591a70292e34b54a3bc1"
+      "bytes": 329364,
+      "sha256": "abef388fd394b8342b0e7c3700b1e99a4727b65d55f77a788a8d7b0807706c85"
     },
     {
       "file": "attack_iocs_artifacts.csv",
@@ -218,31 +216,31 @@
       "file": "attack_iocs_artifacts.json",
       "records": 1,
       "bytes": 1798,
-      "sha256": "0528c29262902c4d6967fc3904f0b4a80dc75a9399a4097066ef74c1d5ca45b2"
+      "sha256": "47fc2fb23bd412c42239d571dcb917da7ede7e5ed0e3e98a33864e4288a09dca"
     },
     {
       "file": "proxy_llm_endpoints.csv",
-      "records": 258,
-      "bytes": 81844,
-      "sha256": "7b1b561eb8dfba28bc3af249ae1929e021cce22ea934a56c434a65900bf6a7cd"
+      "records": 250,
+      "bytes": 79606,
+      "sha256": "b178ae162d31fd6c99f9b0f938125eb0a07f79e8c20e644ad625a63d8b1f6937"
     },
     {
       "file": "proxy_llm_endpoints.json",
-      "records": 258,
-      "bytes": 387419,
-      "sha256": "8a9a92d83ef47a167ef6e8571b1d42409b9df7856cd7abd0190dc583fe6ef92a"
+      "records": 250,
+      "bytes": 378175,
+      "sha256": "41aaf05f0396f8735f752dc77fbc2d2ab26b711787ca7f3939f134a61f4aade5"
     },
     {
       "file": "api_gateway_signatures.csv",
-      "records": 125,
-      "bytes": 43247,
-      "sha256": "344668b2c153f6b2b3f0514291788bfeaa5773a609c0adbf19e1ab23e847af57"
+      "records": 119,
+      "bytes": 41558,
+      "sha256": "a249f452fd76d1880478727f90e07a8d4a004ad99883e674ec52bd70d88f2f19"
     },
     {
       "file": "api_gateway_signatures.json",
-      "records": 125,
-      "bytes": 206167,
-      "sha256": "aee87e41de236484687fe9217ff4e5bf1bc92649908039136a2d901e9436b4a5"
+      "records": 119,
+      "bytes": 199228,
+      "sha256": "6fd7a20c5281dd738c76afebb436af0a6157d8b4002c4dc748cb3b4c4cd6ec14"
     },
     {
       "file": "edr_ai_tools.csv",
@@ -254,19 +252,19 @@
       "file": "edr_ai_tools.json",
       "records": 0,
       "bytes": 232,
-      "sha256": "ed7c680f77893c839d5789f67494d90c6dc8782f2a8f42957919bb5b5d9b2897"
+      "sha256": "e868c1d93e034c57fc19097453d5a0ca2a1adb3b86f5b13816f7626a33922721"
     },
     {
       "file": "sigma_rules_index.csv",
       "records": 92,
-      "bytes": 31517,
-      "sha256": "8946ef7271198c0b39f1d34974de6b5fe7ed40bf751f1966946135505667eb5b"
+      "bytes": 31581,
+      "sha256": "a2dd1c5a99aa03dd08239f98fd27f89c49e9cfac91c4391b471329f035c49be3"
     },
     {
       "file": "sigma_rules_index.json",
       "records": 92,
-      "bytes": 169251,
-      "sha256": "744a054c065f97a79bcd203b4995923d30fedd8822bac8d1f0b1c4d828d419cf"
+      "bytes": 169315,
+      "sha256": "b2f750344f4fa7806be344ab335eafc3dae947d6f6914ef5b217a5f086616f69"
     },
     {
       "file": "candidate_leads.csv",
@@ -278,7 +276,7 @@
       "file": "candidate_leads.json",
       "records": 0,
       "bytes": 225,
-      "sha256": "012e7b13ea77d10131c90754ee360995bbe3fc5ea975dff81f65de5fdf1a7f35"
+      "sha256": "b08a1d0d0d1ea2814a0dabe0a3ff1dbdcfcf319012afa1edcd8ac20b86682ca8"
     },
     {
       "file": "waf_bot_ip_ranges.csv",
@@ -290,31 +288,31 @@
       "file": "waf_bot_ip_ranges.json",
       "records": 461,
       "bytes": 615354,
-      "sha256": "9acf0d4d320800d446260146977823a608aabc934584686309a8b0287540cab1"
+      "sha256": "218422f62f8b48930594b78dccedb893b5d058bb14295b930f31e83f5129f5f1"
     },
     {
       "file": "all_fingerprints.json",
-      "records": 1081,
-      "bytes": 1576610,
-      "sha256": "de4626038646986900f057a5c786225d77b10b86466b611135bb7cae01c80fad"
+      "records": 1073,
+      "bytes": 1567642,
+      "sha256": "f0c42b31340651a422befc83e0fbeb7334bc00dc1a5e47513226da8611becb40"
     },
     {
       "file": "log_check_recipes.json",
       "records": 3,
       "bytes": 4199,
-      "sha256": "41dd9eb480b46d4cebd2099846b1d578fabd16d638aed7e7668e5152517a1261"
+      "sha256": "542f95ac040e4a068cefadd697b5959da1c2efc7530fdec8421b8b75484d8eb7"
     },
     {
       "file": "changelog_latest.json",
-      "records": 150,
-      "bytes": 223680,
-      "sha256": "87303e637503eaaff4918128c5d65e947a0c6a2e019872e7cc973d2367d61419"
+      "records": 266,
+      "bytes": 251627,
+      "sha256": "9a2f63574fd601177de80d874dfbac832f24b909cae772e4678f1519d97498f5"
     },
     {
-      "file": "sigma/proxy_unmanaged_llm_api.yml",
+      "file": "sigma/proxy_ai_attack_infra.yml",
       "records": 1,
-      "bytes": 840,
-      "sha256": "50eb6bc23d2138931c246585e0ab6ae59f5c02ee13c92de844c8cc4a2f7728a5"
+      "bytes": 2520,
+      "sha256": "91f2f22f4ed7a5bf239930e482d56c60eb3b8f9f7a4fc9cad44495efe1e25557"
     }
   ]
 }

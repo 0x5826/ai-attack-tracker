@@ -1107,12 +1107,11 @@
 
       <div class="toolbar">
         <div class="chip-row" id="fwSigChips">
-          <button class="quick-chip active" data-fwsig="all" type="button">全部框架指纹</button>
-          <button class="quick-chip" data-fwsig="waf_block" type="button">WAF 建议阻断</button>
-          <button class="quick-chip" data-fwsig="ua" type="button">攻击框架 UA</button>
-          <button class="quick-chip" data-fwsig="path" type="button">探测与利用路径</button>
-          <button class="quick-chip" data-fwsig="header" type="button">自定义 HTTP 头</button>
-          <button class="quick-chip" data-fwsig="infra_vuln" type="button">推理服务与 MCP/A2A</button>
+          <button class="quick-chip active" data-fwsig="all" type="button">全部部位</button>
+          <button class="quick-chip" data-fwsig="ua" type="button">User-Agent</button>
+          <button class="quick-chip" data-fwsig="path" type="button">请求路径</button>
+          <button class="quick-chip" data-fwsig="header" type="button">HTTP 请求头</button>
+          <button class="quick-chip" data-fwsig="payload_port" type="button">载荷与端口</button>
           <span class="result-info" id="fwSigResultInfo">共 0 条</span>
         </div>
         <div class="toolbar-row">
@@ -1532,9 +1531,7 @@
   };
   const INTENT_LABEL = {
     MALICIOUS: "恶意攻击",
-    DUAL_USE: "攻防两用 / 待核验",
     NEUTRAL_INFRA: "官方访问源基线",
-    CANDIDATE: "候选线索",
   };
   const ACTION_LABEL = {
     BLOCK_CANDIDATE: "建议阻断",
@@ -1726,8 +1723,6 @@
 
   function intentBadgeClass(v) {
     if (v === "MALICIOUS") return "b-crit";
-    if (v === "DUAL_USE") return "b-high";
-    if (v === "CANDIDATE") return "b-ai";
     return "b-muted";
   }
 
@@ -2228,7 +2223,7 @@
         if (key === "fw_sig") goTracker({ sub: "fw_sig", chip: "all" });
         else if (key === "exit_ip") goTracker({ sub: "exit_ip", chip: "ip_only" });
         else if (key === "dom_url") goTracker({ sub: "exit_ip", chip: "dom_url" });
-        else if (key === "block") goTracker({ sub: "fw_sig", chip: "waf_block" });
+        else if (key === "block") goTracker({ sub: "fw_sig", action: "BLOCK_CANDIDATE" });
         else if (key === "access_src") goTracker({ sub: "access_src", chip: "all" });
         else goTracker({ sub: "recipes" });
       };
@@ -2256,12 +2251,12 @@
       (r) => goTracker({ sub: "exit_ip", chip: "ip_only", rep: r.key })
     );
 
-    // Chart 3: Framework Traffic Breakdown
+    // Chart 3: Framework Traffic Breakdown by HTTP/Protocol Location
     const fwRows = [
-      { key: "ua", label: "攻击框架 User-Agent", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "USER_AGENT").length, color: "var(--crit)" },
-      { key: "path", label: "探测与利用路径", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "API_PATH").length, color: "var(--high)" },
-      { key: "header", label: "自定义 HTTP 请求头", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "HTTP_HEADER").length, color: "var(--accent)" },
-      { key: "infra_vuln", label: "推理服务暴露与 MCP/A2A", count: scopedAll.filter((x) => x._dom === "fw_sig" && (x.cat === "LOCAL_INFERENCE_SVC" || x.src === "seed-curated-baseline")).length, color: "var(--ai)" },
+      { key: "ua", label: "User-Agent", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "USER_AGENT").length, color: "var(--crit)" },
+      { key: "path", label: "请求路径", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "API_PATH").length, color: "var(--high)" },
+      { key: "header", label: "HTTP 请求头", count: scopedAll.filter((x) => x._dom === "fw_sig" && x.ft === "HTTP_HEADER").length, color: "var(--accent)" },
+      { key: "payload_port", label: "载荷与端口", count: scopedAll.filter((x) => x._dom === "fw_sig" && (x.ft === "PAYLOAD_STRING" || x.ft === "PORT_BANNER")).length, color: "var(--ai)" },
     ].filter((x) => x.count > 0);
     renderBarList("fwFeatureChart", fwRows, "var(--accent)", (r) => goTracker({ sub: "fw_sig", chip: r.key }));
 
@@ -2334,7 +2329,7 @@
         const key = c.dataset.tkpi;
         resetAllFilters();
         state.trackerKpi = key;
-        if (key === "waf_block") { state.fwSigChip = "waf_block"; syncInputs(); switchSub("fw_sig"); }
+        if (key === "waf_block") { state.fwSigAction = "BLOCK_CANDIDATE"; syncInputs(); switchSub("fw_sig"); }
         else if (key === "fw_sig") { syncInputs(); switchSub("fw_sig"); }
         else if (key === "exit_ip") { state.exitIpChip = "ip_only"; syncInputs(); switchSub("exit_ip"); }
         else if (key === "dom_url") { state.exitIpChip = "dom_url"; syncInputs(); switchSub("exit_ip"); }
@@ -2381,11 +2376,10 @@
     const out = base.filter((it) => {
       if (state.dateFilter && !String(it.rd || "").startsWith(state.dateFilter)) return false;
       if (state.fwSigHideDg && it.dg) return false;
-      if (state.fwSigChip === "waf_block" && it.act !== "BLOCK_CANDIDATE") return false;
       if (state.fwSigChip === "ua" && it.ft !== "USER_AGENT") return false;
       if (state.fwSigChip === "path" && it.ft !== "API_PATH") return false;
       if (state.fwSigChip === "header" && it.ft !== "HTTP_HEADER") return false;
-      if (state.fwSigChip === "infra_vuln" && it.cat !== "LOCAL_INFERENCE_SVC" && it.src !== "seed-curated-baseline") return false;
+      if (state.fwSigChip === "payload_port" && it.ft !== "PAYLOAD_STRING" && it.ft !== "PORT_BANNER") return false;
       if (state.fwSigFw && !(it.fw || []).includes(state.fwSigFw)) return false;
       if (state.fwSigAction && it.act !== state.fwSigAction) return false;
       if (state.fwSigConf && it.conf !== state.fwSigConf) return false;
@@ -3107,8 +3101,9 @@
       if (state.accessChip === "ua_verify") { splF = "user_agent"; kqlF = "user_agent.original"; glF = "http_user_agent"; }
       else { splF = "src_ip"; kqlF = "source.ip"; glF = "src_ip"; exactIp = true; }
     } else if (dom === "fw_sig") {
-      if (state.fwSigChip === "path" || state.fwSigChip === "infra_vuln") { splF = "uri"; kqlF = "url.original"; glF = "http_request_uri"; }
+      if (state.fwSigChip === "path") { splF = "uri"; kqlF = "url.original"; glF = "http_request_uri"; }
       else if (state.fwSigChip === "header") { splF = "http_headers"; kqlF = "http.request.headers"; glF = "http_headers"; }
+      else if (state.fwSigChip === "payload_port") { splF = "request_body"; kqlF = "http.request.body.content"; glF = "http_request_body"; }
     }
 
     if (mode === "spl") {
@@ -3156,12 +3151,12 @@
       });
     });
 
-    $("heroBanner").onclick = () => goTracker({ sub: "fw_sig", chip: "waf_block" });
+    $("heroBanner").onclick = () => goTracker({ sub: "fw_sig", action: "BLOCK_CANDIDATE" });
     $("lnkSources").onclick = (e) => { e.preventDefault(); goTracker({ sub: "sources" }); };
     $("lnkExitIps").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "ip_only" }); };
     $("lnkFwTraffic").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", chip: "all" }); };
     $("lnkAccessSrc").onclick = (e) => { e.preventDefault(); goTracker({ sub: "access_src", chip: "all" }); };
-    $("lnkBlock").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", chip: "waf_block" }); };
+    $("lnkBlock").onclick = (e) => { e.preventDefault(); goTracker({ sub: "fw_sig", action: "BLOCK_CANDIDATE" }); };
     $("lnkDomUrl").onclick = (e) => { e.preventDefault(); goTracker({ sub: "exit_ip", chip: "dom_url" }); };
     $("lnkAllBottom").onclick = (e) => { e.preventDefault(); goTracker({ sub: state.spotTab === "ip" ? "exit_ip" : "fw_sig" }); };
 

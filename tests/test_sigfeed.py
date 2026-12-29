@@ -309,12 +309,20 @@ tags:
             {
                 "url": "https://example.test/td",
                 "min_confidence": "HIGH",
+                "exclude_intent_tiers": ["DUAL_USE"],
                 "drop_downgraded": True,
                 "allow_medium_ip_reporters": ["FBI PSA"],
             },
             today="2026-12-29",
         )
         self.assertEqual({x["pattern"] for x in strict_iocs}, {"artex-pentest/1.0", "203.0.113.11"})
+        self.assertTrue(all(x["intent_tier"] == "MALICIOUS" for x in strict_iocs))
+        self.assertFalse(
+            fetch_sources._passes_source_quality(
+                {"intent_tier": "DUAL_USE", "confidence": "HIGH", "extra": {}},
+                {"exclude_intent_tiers": ["DUAL_USE"]},
+            )
+        )
 
         # github_repo_search isolated as REPO_LEAD / CANDIDATE
         gh_payload = json.dumps({
@@ -370,8 +378,8 @@ tags:
             conn.close()
 
             manifest = export_feeds.export_all(db_path=db_path, out_dir=out_dir)
-            self.assertGreaterEqual(manifest["active_fingerprints"], 12)
-            self.assertGreaterEqual(manifest["attack_fingerprints"], 8)
+            self.assertGreaterEqual(manifest["active_fingerprints"], 5)
+            self.assertGreaterEqual(manifest["attack_fingerprints"], 2)
             self.assertGreaterEqual(manifest["log_recipes"], 3)
             self.assertTrue(manifest["source_health"])
             exported_recipes = json.loads((out_dir / "log_check_recipes.json").read_text(encoding="utf-8"))["recipes"]
@@ -398,11 +406,9 @@ tags:
             lead_rows = list(csv.DictReader((out_dir / "candidate_leads.csv").read_text(encoding="utf-8").splitlines()))
             self.assertTrue(any(r["pattern"] == "sec/demo-agent" for r in lead_rows))
 
-            # Verify proxy Sigma rule uses leading ".domain" boundary
-            sigma_proxy = (out_dir / "sigma" / "proxy_unmanaged_llm_api.yml").read_text(encoding="utf-8")
-            self.assertIn('".openrouter.ai"', sigma_proxy)
-            self.assertIn('c-dns:', sigma_proxy)
+            # Verify no stale host/dual-use Sigma files remain in offline seed export
             self.assertFalse((out_dir / "sigma" / "edr_ai_tools_and_local_llm.yml").exists())
+            self.assertFalse((out_dir / "sigma" / "proxy_unmanaged_llm_api.yml").exists())
 
             # Verify changelog still selects latest multi-source batch even after a later single-source rerun
             conn = db.get_conn(db_path)
@@ -417,7 +423,7 @@ tags:
             self.assertEqual(len(changelog["runs"]), 2)
             self.assertTrue(changelog.get("recent_changes"))
             self.assertTrue(any(x["pattern"] == "sec/demo-agent" for x in changelog["added"]))
-            self.assertTrue(any(x["pattern"] == "openrouter.ai" for x in changelog["added"]))
+            self.assertTrue(any(x["pattern"] == "/api/v1/validate/code" for x in changelog["added"]))
 
             # Verify new CLI subcommands
             buf_src = io.StringIO()

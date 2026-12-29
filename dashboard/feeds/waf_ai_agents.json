@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "waf_ai_agents",
   "description": "WAF AI attack framework & bot spoof-check User-Agent fingerprints only",
-  "generated_at": "2026-12-29T14:14:09+08:00",
+  "generated_at": "2026-12-29T14:21:39+08:00",
   "count": 152,
   "items": [
     {
@@ -2504,8 +2504,7 @@
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AntiFox-AI/antifox",
       "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-agentic-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -4329,8 +4328,7 @@
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-agentic-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -4621,7 +4619,7 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "HIGH",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -4649,8 +4647,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T14:06:22+08:00",
-      "updated_at": "2026-12-29T14:06:22+08:00"
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-UA-B22DC5F4",

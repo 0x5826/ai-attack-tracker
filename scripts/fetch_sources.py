@@ -202,8 +202,11 @@ _CONF_RANK = {"HIGH": 3, "MEDIUM": 2, "LOW": 1}
 
 
 def _passes_source_quality(item: dict, source_cfg: dict) -> bool:
-    """Enforce optional source-level reliability gates (min_confidence, drop_downgraded, authoritative IP reporters)."""
+    """Enforce optional source-level reliability gates (exclude_intent_tiers, min_confidence, drop_downgraded, authoritative IP reporters)."""
     ex = item.get("extra") or {}
+    excluded_intents = {str(x).strip().upper() for x in (source_cfg.get("exclude_intent_tiers") or []) if str(x).strip()}
+    if excluded_intents and str(item.get("intent_tier") or "").strip().upper() in excluded_intents:
+        return False
     if source_cfg.get("drop_downgraded") and ex.get("downgraded_reason"):
         return False
     min_conf = str(source_cfg.get("min_confidence") or "").strip().upper()
@@ -260,7 +263,11 @@ def parse_threatdefence_ioc_csv(raw_bytes: bytes, source_cfg: dict, *, today: st
         reported = str(row.get("reported") or "").strip()
 
         category, feature_type, match_mode, log_sources = _map_ioc_type(raw_type)
-        intent_tier = "MALICIOUS" if (conf == "HIGH" and feature_type in ("USER_AGENT", "IP_ADDR", "FILE_HASH", "URL", "API_PATH")) else "DUAL_USE"
+        is_confirmed_attack = (
+            conf == "HIGH"
+            and feature_type in ("USER_AGENT", "IP_ADDR", "IP_CIDR", "DOMAIN_SNI", "URL", "API_PATH", "HTTP_HEADER", "PAYLOAD_STRING", "PORT_BANNER", "FILE_HASH")
+        ) or (conf == "MEDIUM" and feature_type in ("IP_ADDR", "IP_CIDR"))
+        intent_tier = "MALICIOUS" if is_confirmed_attack else "DUAL_USE"
         if conf == "HIGH":
             soc_action = "BLOCK_CANDIDATE" if feature_type in ("USER_AGENT", "IP_ADDR", "FILE_HASH") else "ALERT"
             fp_risk = "LOW"
@@ -342,7 +349,15 @@ def parse_stop_artex_ioc_csv(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
         else:
             soc_action = "HUNT"
 
-        intent_tier = "MALICIOUS" if (action_raw == "block" or (conf == "HIGH" and action_raw == "vet-then-block")) else "DUAL_USE"
+        intent_tier = (
+            "MALICIOUS"
+            if (
+                action_raw in ("block", "alert", "vet-then-block")
+                or (conf == "HIGH" and action_raw == "hunt")
+                or (conf in ("HIGH", "MEDIUM") and feature_type in ("IP_ADDR", "IP_CIDR"))
+            )
+            else "DUAL_USE"
+        )
         fp_risk = "LOW" if (conf == "HIGH" and action_raw == "block") else ("MEDIUM" if conf in ("HIGH", "MEDIUM") else "HIGH")
         item = _apply_fp_guard({
             "entity_name": f"Agentic Attack IOC [{raw_type}] ({reporter})"[:140],
@@ -1094,6 +1109,8 @@ def ingest_source(
         fingerprints = read_local_incident_db(inc_path)
     else:
         raise ValueError(f"Unsupported source type: {stype}")
+
+    fingerprints = [fp for fp in fingerprints if _passes_source_quality(fp, source_cfg)]
 
     if dry_run:
         return {

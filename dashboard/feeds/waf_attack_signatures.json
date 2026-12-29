@@ -2,8 +2,8 @@
   "schema_version": "3.0",
   "feed": "waf_attack_signatures",
   "description": "High-signal inbound AI attack WAF signatures (MALICIOUS tier)",
-  "generated_at": "2026-12-29T14:14:09+08:00",
-  "count": 223,
+  "generated_at": "2026-12-29T14:21:39+08:00",
+  "count": 238,
   "items": [
     {
       "fp_id": "AISIG-PATH-09F88813",
@@ -3412,6 +3412,86 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
+      "fp_id": "AISIG-HDR-00A8132B",
+      "entity_name": "aria-x [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-ARIA-X-Token",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Request header the ARIA-X API accepts in place of Authorization: Bearer <token>; also listed in its CORS Access-Control-Allow-Headers",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/01NGVI-QINGYI/ARIA-X/blob/015e197014173de89c0905e1a314629c7b8eec96/src/aria_x/server/app.py#L394",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "ARIA-X operators",
+        "framework": "aria-x",
+        "ioc_type": "http_header",
+        "reported": "2026-11-25",
+        "reporter": "ThreatDefence review of the ARIA-X source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-1F1B89F9",
+      "entity_name": "pentest-copilot [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "MythicSource: pentest-copilot",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Header (name MythicSource, value pentest-copilot) Pentest Copilot adds when it uploads a file to the operator's Mythic C2 server (POST /api/v1.4/task_upload_file_webhook). Mythic is usually HTTPS on 7443, so this needs decrypted traffic",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/bugbasesecurity/pentest-copilot/blob/cd512edd037a32ddb1df3caf2672915bd555daec/backend/src/services/mythic.client.ts#L998",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Pentest Copilot operators",
+        "framework": "pentest-copilot",
+        "ioc_type": "http_header",
+        "reported": "2026-08-14",
+        "reporter": "ThreatDefence review of the Pentest Copilot source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
       "fp_id": "AISIG-HDR-24AF75D2",
       "entity_name": "Framework probe markers and AI assistant file paths in the URL, and framework request headers (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -3478,6 +3558,206 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
+      "fp_id": "AISIG-HDR-290587E4",
+      "entity_name": "clpz [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-CLPZ-EL",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Request header that carries the kit's Expression-Language injection probes against JSF applications",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "CLPZ operators",
+        "framework": "clpz",
+        "ioc_type": "http_header",
+        "reported": "2026-12-09",
+        "reporter": "Private incident response",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-3BF78C26",
+      "entity_name": "xalgorix [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Xalgorix-Origin-Calibration",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Header on Xalgorix's callback calibration request (internal/oob/server.go)",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/xalgorix/xalgorix",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Xalgorix operators",
+        "framework": "xalgorix",
+        "ioc_type": "http_header",
+        "reported": "2026-11-23",
+        "reporter": "ThreatDefence review of the Xalgorix source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-42E18230",
+      "entity_name": "zerosecurity [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-0-Control-Token",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Request header that carries the 0security console control token on API calls",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/web/src/api.ts#L69",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "0security operators",
+        "framework": "zerosecurity",
+        "ioc_type": "http_header",
+        "reported": "2026-11-25",
+        "reporter": "ThreatDefence review of the 0security source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-43C13FD2",
+      "entity_name": "nebula [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Nebula-Api-Key",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Header a background command in Nebula's container uses to POST its result to <core>/api/v1/automation-processes/<id>/results; plain HTTP on the LAN when the core binds 0.0.0.0",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/v3/execution_kernel.py#L9552",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Nebula operators",
+        "framework": "nebula",
+        "ioc_type": "http_header",
+        "reported": "2026-11-25",
+        "reporter": "ThreatDefence review of the Nebula source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-655E1D23",
+      "entity_name": "clpz [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-CLPZ-R142",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Canary request header of the kit's gateway configuration driver; numbered experiment tag",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "CLPZ operators",
+        "framework": "clpz",
+        "ioc_type": "http_header",
+        "reported": "2026-12-09",
+        "reporter": "Private incident response",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
       "fp_id": "AISIG-HDR-6850A2E2",
       "entity_name": "Framework probe markers and AI assistant file paths in the URL, and framework request headers (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -3542,6 +3822,286 @@
       "first_seen": "2026-12-29T11:16:48+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-7350695B",
+      "entity_name": "mergen [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "x-mergen-directory",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Request header every Mergen client sends to a Mergen server (packages/sdk/js/src/client.ts:24; allowed by CORS in packages/mergen/src/server/server.ts:109)",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/sdk/js/src/client.ts#L24",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Mergen operators",
+        "framework": "mergen",
+        "ioc_type": "http_header",
+        "reported": "2026-09-21",
+        "reporter": "ThreatDefence review of the Mergen source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-78A26D57",
+      "entity_name": "blitzstrike [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-BlitzStrike",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Header name Blitz Strike's CRLF probe tries to inject into the response",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/orchestrator.ts#L644",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Blitz Strike operators",
+        "framework": "blitzstrike",
+        "ioc_type": "http_header",
+        "reported": "2026-11-04",
+        "reporter": "ThreatDefence review of the Blitz Strike source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-81C4D333",
+      "entity_name": "burp-ai-agent [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Burp-AI-Agent",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Response header X-Burp-AI-Agent: mcp on its MCP health route /__mcp/health, local mode only (mcp/KtorMcpServerManager.kt:210-218)",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/six2dez/burp-ai-agent/blob/b1738c0ef310faee85c59df45827555a6345376a/src/main/kotlin/com/six2dez/burp/aiagent/mcp/KtorMcpServerManager.kt#L216",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Custom AI Agent operators",
+        "framework": "burp-ai-agent",
+        "ioc_type": "http_header",
+        "reported": "2026-10-21",
+        "reporter": "ThreatDefence review of the burp-ai-agent source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-8D284C60",
+      "entity_name": "neurosploit [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-NeuroSploit-Scan",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Attribution header with the version on every request NeuroSploit's HTTP client sends (lower case x-neurosploit-scan from reqwest), and on every agent curl command per the prompt; kept when the user agent switches to a browser string",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/pipeline.rs#L636",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "NeuroSploit operators",
+        "framework": "neurosploit",
+        "ioc_type": "http_header",
+        "reported": "2026-11-24",
+        "reporter": "ThreatDefence review of the NeuroSploit source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-9FF7B7DC",
+      "entity_name": "clpz [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Clpz-Up",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Response rewrite marker injected by serverless Lua plugins to turn upstream 401/403 into 299",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "CLPZ operators",
+        "framework": "clpz",
+        "ioc_type": "http_header",
+        "reported": "2026-12-23",
+        "reporter": "Private incident response",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-B484A340",
+      "entity_name": "cyberstrikeai neurosploit [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Implant-Token",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Header every CyberStrikeAI implant and curl one-liner request carries, with a fixed value per C2 listener (beacon.go.tmpl:375, payload_oneliner.go:184). Kaspersky used it to identify the implant NeuroSploit's C2 beacons send the same header (JoasASantos/NeuroSploit).",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/AIPentest/CyberStrikeAI",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "CyberStrikeAI operators",
+        "framework": "cyberstrikeai neurosploit",
+        "ioc_type": "http_header",
+        "reported": "2026-11-21",
+        "reporter": "ThreatDefence review of the CyberStrikeAI source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
+    },
+    {
+      "fp_id": "AISIG-HDR-EE734D2B",
+      "entity_name": "burp-ai-agent [http_header]",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "HTTP_HEADER",
+      "match_mode": "contains",
+      "pattern": "X-Mcp-Takeover-Proof",
+      "log_sources": [
+        "WAF_ACCESS",
+        "API_GATEWAY",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "ALERT",
+      "description": "Request header with an HMAC proof the extension sends in POST /__mcp/shutdown to whatever holds its MCP port (mcp/McpTakeoverProof.kt:52)",
+      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "source_id": "threatdefence-agentic-iocs",
+      "source_url": "https://github.com/six2dez/burp-ai-agent/blob/b1738c0ef310faee85c59df45827555a6345376a/src/main/kotlin/com/six2dez/burp/aiagent/mcp/McpTakeoverProof.kt#L52",
+      "sources": [
+        "threatdefence-agentic-iocs"
+      ],
+      "extra": {
+        "actor": "Custom AI Agent operators",
+        "framework": "burp-ai-agent",
+        "ioc_type": "http_header",
+        "reported": "2026-10-21",
+        "reporter": "ThreatDefence review of the burp-ai-agent source code",
+        "review_by": ""
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-STR-B135B1F7",
@@ -5991,8 +6551,7 @@
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AntiFox-AI/antifox",
       "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-agentic-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -7816,8 +8375,7 @@
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-agentic-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -8095,6 +8653,49 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
+    },
+    {
+      "fp_id": "AISIG-UA-B13E807D",
+      "entity_name": "Agentic Attack IOC [user_agent] (Source code review v0.7.2 (9c5069c6); ThreatDefence review of the ARTEX source code (via ThreatDefence))",
+      "category": "AI_PENTEST_TOOL",
+      "feature_type": "USER_AGENT",
+      "match_mode": "contains",
+      "pattern": "ARTEX-Assessment/1.0",
+      "log_sources": [
+        "WAF_ACCESS",
+        "PROXY_DNS",
+        "NDR_HTTP"
+      ],
+      "intent_tier": "MALICIOUS",
+      "confidence": "HIGH",
+      "fp_risk": "MEDIUM",
+      "mitre_attack": [
+        "T1595"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "soc_action": "HUNT",
+      "description": "Source code: config/task_user_agents.go:15; opt-in, self-declared label: confirm the engagement",
+      "noise_guard": "上游建议动作=hunt，置信度=HIGH",
+      "source_id": "stop-artex-iocs",
+      "source_url": "https://github.com/BaaRai/ARTEX https://github.com/BaaRai/ARTEX",
+      "sources": [
+        "stop-artex-iocs"
+      ],
+      "extra": {
+        "actor": "ARTEX operators",
+        "framework": "artex",
+        "ioc_type": "user_agent",
+        "reported": "2026-12-25",
+        "reporter": "Source code review v0.7.2 (9c5069c6); ThreatDefence review of the ARTEX source code (via ThreatDefence)",
+        "review_by": "",
+        "upstream_action": "hunt"
+      },
+      "status": "ACTIVE",
+      "first_seen": "2026-12-29T11:16:50+08:00",
+      "last_verified": "2026-12-29T14:21:39+08:00",
+      "updated_at": "2026-12-29T14:21:39+08:00"
     },
     {
       "fp_id": "AISIG-UA-B22DC5F4",

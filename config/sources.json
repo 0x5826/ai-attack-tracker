@@ -7,6 +7,7 @@
       "type": "seed_file",
       "role": "attack_core",
       "path": "config/seed_signatures.json",
+      "exclude_intent_tiers": ["DUAL_USE"],
       "priority": 100,
       "full_snapshot": true,
       "min_keep_ratio": 0.5,
@@ -20,6 +21,7 @@
       "role": "attack_core",
       "url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "exclude_tiers": ["log", "opt-in"],
+      "exclude_intent_tiers": ["DUAL_USE"],
       "drop_downgraded": true,
       "priority": 98,
       "full_snapshot": true,
@@ -39,6 +41,7 @@
         "file_path", "file_name", "docker_image", "account_name"
       ],
       "min_confidence": "HIGH",
+      "exclude_intent_tiers": ["DUAL_USE"],
       "drop_downgraded": true,
       "allow_medium_ip_reporters": [
         "FBI PSA",
@@ -71,6 +74,7 @@
         "file_path", "file_name", "docker_image", "account_name"
       ],
       "min_confidence": "HIGH",
+      "exclude_intent_tiers": ["DUAL_USE"],
       "drop_downgraded": true,
       "allow_medium_ip_reporters": [
         "FBI PSA",
@@ -120,9 +124,10 @@
       "path_prefix": "rules/",
       "max_files": 80,
       "default_category": "AI_PENTEST_TOOL",
-      "default_intent_tier": "DUAL_USE",
+      "default_intent_tier": "MALICIOUS",
       "default_confidence": "MEDIUM",
       "default_soc_action": "HUNT",
+      "exclude_intent_tiers": ["DUAL_USE"],
       "priority": 80,
       "full_snapshot": true,
       "min_keep_ratio": 0.5,

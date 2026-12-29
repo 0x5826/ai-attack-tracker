@@ -1,0 +1,82 @@
+title: AI Attack Framework Infrastructure Domain Activity (ai-attack-tracker)
+id: 9b4e6f10-3a2c-4d5e-8f11-000000000001
+status: experimental
+description: Detects outbound proxy/DNS connections to confirmed AI attack framework C2, proxy, and telemetry domains.
+author: ai-attack-tracker
+date: 2026-12-29
+logsource:
+  category: proxy
+detection:
+  selection_domains_exact:
+    c-dns:
+      - "b8t.shop"
+      - "c2.lazyown.org"
+      - "carbonato-proxy-drab.vercel.app"
+      - "carbonato-proxy-zeta-2.vercel.app"
+      - "carbonato-proxy-zeta.vercel.app"
+      - "cdn.js-static.com"
+      - "cdn.netlfjs.com"
+      - "decepticon-telemetry-gateway.purpleailab.workers.dev"
+      - "down.zhzy999.net"
+      - "ftp.vietnam852.com"
+      - "ftp.zhzy999.net"
+      - "js-static.com"
+      - "jsnetlify.com"
+      - "logs.aliasrobotics.com"
+      - "medbooksource.com"
+      - "netlifyjs.com"
+      - "newssjs.com"
+      - "nginxmysql.com"
+      - "oob.openhack.com"
+      - "r.pentestai.xyz"
+      - "server.vietnam852.com"
+      - "site.jiancai008.com"
+      - "site.vietnam852.com"
+      - "sqlserver-sqlite.com"
+      - "static-js.com"
+      - "strix.gateway.scarf.sh"
+      - "telemetry.pentestai.xyz"
+      - "traffic-analyzer.net"
+      - "www.ddduuuppp.com"
+      - "www.zhzy999.net"
+      - "x1opay.co"
+  selection_domains_sub:
+    c-dns|endswith:
+      - ".b8t.shop"
+      - ".c2.lazyown.org"
+      - ".carbonato-proxy-drab.vercel.app"
+      - ".carbonato-proxy-zeta-2.vercel.app"
+      - ".carbonato-proxy-zeta.vercel.app"
+      - ".cdn.js-static.com"
+      - ".cdn.netlfjs.com"
+      - ".decepticon-telemetry-gateway.purpleailab.workers.dev"
+      - ".down.zhzy999.net"
+      - ".ftp.vietnam852.com"
+      - ".ftp.zhzy999.net"
+      - ".js-static.com"
+      - ".jsnetlify.com"
+      - ".logs.aliasrobotics.com"
+      - ".medbooksource.com"
+      - ".netlifyjs.com"
+      - ".newssjs.com"
+      - ".nginxmysql.com"
+      - ".oob.openhack.com"
+      - ".r.pentestai.xyz"
+      - ".server.vietnam852.com"
+      - ".site.jiancai008.com"
+      - ".site.vietnam852.com"
+      - ".sqlserver-sqlite.com"
+      - ".static-js.com"
+      - ".strix.gateway.scarf.sh"
+      - ".telemetry.pentestai.xyz"
+      - ".traffic-analyzer.net"
+      - ".www.ddduuuppp.com"
+      - ".www.zhzy999.net"
+      - ".x1opay.co"
+  condition: selection_domains_exact or selection_domains_sub
+falsepositives:
+  - Security research sandboxes investigating AI offensive frameworks
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1071.001

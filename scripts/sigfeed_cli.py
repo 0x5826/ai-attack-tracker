@@ -266,22 +266,23 @@ def cmd_qa(args: argparse.Namespace) -> int:
                         issues["CANDIDATE_LEAK"] += 1
                         details["CANDIDATE_LEAK"].append(f"{fname}:{row.get('fp_id', '')}")
 
-    sigma_proxy = feeds_dir / "sigma" / "proxy_unmanaged_llm_api.yml"
-    if sigma_proxy.is_file():
-        in_sub = False
-        for line in sigma_proxy.read_text(encoding="utf-8").splitlines():
-            s = line.strip()
-            if s == "c-dns|endswith:":
-                in_sub = True
-                continue
-            if in_sub:
-                if s.startswith('- "'):
-                    val = s[3:].rstrip('"')
-                    if not val.startswith("."):
-                        issues["SIGMA_BAD_DOMAIN"] += 1
-                        details["SIGMA_BAD_DOMAIN"].append(val)
-                elif not s.startswith("- "):
-                    in_sub = False
+    sigma_dir = feeds_dir / "sigma"
+    if sigma_dir.is_dir():
+        for sigma_proxy in sorted(sigma_dir.glob("*.yml")):
+            in_sub = False
+            for line in sigma_proxy.read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if s == "c-dns|endswith:":
+                    in_sub = True
+                    continue
+                if in_sub:
+                    if s.startswith('- "'):
+                        val = s[3:].rstrip('"')
+                        if not val.startswith("."):
+                            issues["SIGMA_BAD_DOMAIN"] += 1
+                            details["SIGMA_BAD_DOMAIN"].append(f"{sigma_proxy.name}:{val}")
+                    elif not s.startswith("- "):
+                        in_sub = False
 
     failed = {k: v for k, v in issues.items() if v > 0}
     report = {

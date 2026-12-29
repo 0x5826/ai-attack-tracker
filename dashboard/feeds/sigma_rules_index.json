@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "sigma_rules_index",
   "description": "Community AI attack & agent Sigma detection rule index",
-  "generated_at": "2026-12-29T14:14:09+08:00",
+  "generated_at": "2026-12-29T14:21:39+08:00",
   "count": 92,
   "items": [
     {
@@ -15,7 +15,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -61,7 +61,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -105,7 +105,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -152,7 +152,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -199,7 +199,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -244,7 +244,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -333,7 +333,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -474,7 +474,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -521,7 +521,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -568,7 +568,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -655,7 +655,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -706,7 +706,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -753,7 +753,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -796,7 +796,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -839,7 +839,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -882,7 +882,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -930,7 +930,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -977,7 +977,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1063,7 +1063,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1106,7 +1106,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1149,7 +1149,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1237,7 +1237,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1282,7 +1282,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1328,7 +1328,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1374,7 +1374,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1418,7 +1418,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1464,7 +1464,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1507,7 +1507,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1597,7 +1597,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1727,7 +1727,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1816,7 +1816,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1902,7 +1902,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -1999,7 +1999,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2046,7 +2046,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2094,7 +2094,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2185,7 +2185,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2318,7 +2318,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2365,7 +2365,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2456,7 +2456,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2503,7 +2503,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2549,7 +2549,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2597,7 +2597,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2640,7 +2640,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2687,7 +2687,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2730,7 +2730,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2776,7 +2776,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2861,7 +2861,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2951,7 +2951,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -2998,7 +2998,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3093,7 +3093,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3138,7 +3138,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3187,7 +3187,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3274,7 +3274,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3321,7 +3321,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3508,7 +3508,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3553,7 +3553,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3689,7 +3689,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3736,7 +3736,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3784,7 +3784,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -3960,7 +3960,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -4007,7 +4007,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -4054,7 +4054,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -4101,7 +4101,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
@@ -4144,7 +4144,7 @@
       "log_sources": [
         "SIEM_RULE"
       ],
-      "intent_tier": "DUAL_USE",
+      "intent_tier": "MALICIOUS",
       "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
