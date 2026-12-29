@@ -268,6 +268,28 @@
       }
     },
     {
+      "entity_name": "Anthropic Outbound Official CIDR (153.61.208.0/20)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "match_mode": "ip_cidr",
+      "pattern": "153.61.208.0/20",
+      "log_sources": ["WAF_ACCESS", "PROXY_DNS", "NDR_HTTP"],
+      "intent_tier": "NEUTRAL_INFRA",
+      "confidence": "HIGH",
+      "fp_risk": "LOW",
+      "mitre_attack": ["T1593"],
+      "mitre_atlas": ["AML.T0000"],
+      "soc_action": "ENRICH",
+      "description": "Anthropic 官方声明的固定出站网段（153.61.208.0/20，含 153.61.208.0/21 与 153.61.216.0/21），用于 MCP 工具调用、Webhook 与平台出站连接。",
+      "noise_guard": "Anthropic 官方出站基线网段，用于访问源识别与伪造 UA 核验，严禁直接误判为攻击源",
+      "source_url": "https://docs.anthropic.com/en/api/ip-addresses",
+      "extra": {
+        "operator": "Anthropic",
+        "bot_name": "Claude Outbound / MCP",
+        "role": "outbound_and_fetcher"
+      }
+    },
+    {
       "entity_name": "PerplexityBot (For Spoofed UA Verification)",
       "category": "AI_BOT_AGENT",
       "feature_type": "USER_AGENT",

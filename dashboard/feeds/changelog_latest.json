@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1",
-  "generated_at": "2026-12-29T15:53:56+08:00",
+  "generated_at": "2026-12-29T17:46:37+08:00",
   "batch_id": "batch-20261229T062139Z-0bd100",
   "runs": [
     {
@@ -4842,6 +4842,19 @@
     }
   ],
   "recent_changes": [
+    {
+      "id": 5119,
+      "run_id": 31,
+      "batch_id": "batch-20261229T094637Z-872edd",
+      "fp_id": "AISIG-CIDR-5D1EB86E",
+      "change_type": "added",
+      "entity_name": "Anthropic Outbound Official CIDR (153.61.208.0/20)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "153.61.208.0/20",
+      "diff": {},
+      "changed_at": "2026-12-29T17:46:37+08:00"
+    },
     {
       "id": 5118,
       "run_id": 30,
@@ -12491,24 +12504,6 @@
       "category": "AI_ATTACK_INFRA",
       "feature_type": "IP_ADDR",
       "pattern": "89.117.145.158",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4869,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-DF2DC0DD",
-      "change_type": "updated",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "85.189.58.207",
       "diff": {
         "intent_tier": {
           "old": "DUAL_USE",

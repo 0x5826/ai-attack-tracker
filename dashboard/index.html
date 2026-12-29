@@ -2599,10 +2599,87 @@
     return ((ipNum & mask) >>> 0) === ((netNum & mask) >>> 0);
   }
 
-  function matchesSearchOrCidr(it, q, qIpv4) {
+  function parseIpv6(s) {
+    let raw = String(s || "").trim();
+    if (!raw || !raw.includes(":")) return null;
+    if (raw.startsWith("[") && raw.endsWith("]")) raw = raw.slice(1, -1);
+    const zoneIdx = raw.indexOf("%");
+    if (zoneIdx !== -1) {
+      if (zoneIdx === raw.length - 1) return null;
+      raw = raw.slice(0, zoneIdx);
+    }
+    const dbl = raw.split("::");
+    if (dbl.length > 2) return null;
+
+    function parseGroups(part) {
+      if (!part) return [];
+      const items = part.split(":");
+      const out = [];
+      for (let i = 0; i < items.length; i++) {
+        const g = items[i];
+        if (!g) return null;
+        if (g.includes(".")) {
+          if (i !== items.length - 1) return null;
+          const v4 = parseIpv4(g);
+          if (v4 === null) return null;
+          out.push((v4 >>> 16) & 0xffff, v4 & 0xffff);
+        } else {
+          if (!/^[0-9a-fA-F]{1,4}$/.test(g)) return null;
+          out.push(parseInt(g, 16));
+        }
+      }
+      return out;
+    }
+
+    let groups;
+    if (dbl.length === 2) {
+      const left = parseGroups(dbl[0]);
+      const right = parseGroups(dbl[1]);
+      if (left === null || right === null) return null;
+      const fill = 8 - left.length - right.length;
+      if (fill < 1) return null;
+      groups = left.concat(new Array(fill).fill(0), right);
+    } else {
+      const full = parseGroups(raw);
+      if (full === null || full.length !== 8) return null;
+      groups = full;
+    }
+
+    let val = 0n;
+    for (let i = 0; i < 8; i++) {
+      val = (val << 16n) | BigInt(groups[i]);
+    }
+    return val;
+  }
+
+  function ipv6InCidr(ipBig, cidrStr) {
+    if (ipBig === null) return false;
+    const parts = String(cidrStr || "").trim().split("/");
+    if (parts.length !== 2) return false;
+    const netBig = parseIpv6(parts[0]);
+    if (netBig === null || !/^\d{1,3}$/.test(parts[1])) return false;
+    const prefix = Number(parts[1]);
+    if (prefix < 0 || prefix > 128) return false;
+    if (prefix === 0) return true;
+    const shift = BigInt(128 - prefix);
+    return (ipBig >> shift) === (netBig >> shift);
+  }
+
+  function parseIpQuery(s) {
+    const v4 = parseIpv4(s);
+    if (v4 !== null) return { ver: 4, val: v4 };
+    const v6 = parseIpv6(s);
+    if (v6 !== null) return { ver: 6, val: v6 };
+    return null;
+  }
+
+  function matchesSearchOrCidr(it, q, qIp) {
     if (!q) return true;
     if (it._q.includes(q)) return true;
-    if (qIpv4 !== null && it.ft === "IP_CIDR" && ipv4InCidr(qIpv4, it.pat)) return true;
+    if (qIp && it.ft === "IP_CIDR") {
+      if (qIp.ver === 4 && ipv4InCidr(qIp.val, it.pat)) return true;
+      if (qIp.ver === 6 && ipv6InCidr(qIp.val, it.pat)) return true;
+    }
     return false;
   }
 
@@ -2917,7 +2994,7 @@
   function applyExitIp(opts) {
     const o = opts || {};
     const q = state.exitIpQ.trim().toLowerCase();
-    const qIpv4 = parseIpv4(q);
+    const qIp = parseIpQuery(q);
     const base = ALL_FPS.filter((x) => x._dom === "exit_ip" && inScope(x));
     const out = base.filter((it) => {
       if (state.dateFilter && !String(it.rd || "").startsWith(state.dateFilter)) return false;
@@ -2928,7 +3005,7 @@
       if (state.exitIpFw && !(it.fw || []).includes(state.exitIpFw)) return false;
       if (state.exitIpRep && it.rep !== state.exitIpRep) return false;
       if (state.exitIpConf && it.conf !== state.exitIpConf) return false;
-      if (!matchesSearchOrCidr(it, q, qIpv4)) return false;
+      if (!matchesSearchOrCidr(it, q, qIp)) return false;
       return true;
     });
     sortList(out, state.exitIpSort);
@@ -2983,14 +3060,14 @@
   function applyAccessSrc(opts) {
     const o = opts || {};
     const q = state.accessQ.trim().toLowerCase();
-    const qIpv4 = parseIpv4(q);
+    const qIp = parseIpQuery(q);
     const base = ALL_FPS.filter((x) => x._dom === "access_src");
     const out = base.filter((it) => {
       if (state.accessChip === "openai" && it.src !== "openai-bot-ips") return false;
       if (state.accessChip === "anthropic" && !isAnthropicCidr(it)) return false;
       if (state.accessChip === "perplexity" && it.src !== "perplexity-bot-ips") return false;
       if (state.accessChip === "ua_verify" && it.ft !== "USER_AGENT") return false;
-      if (!matchesSearchOrCidr(it, q, qIpv4)) return false;
+      if (!matchesSearchOrCidr(it, q, qIp)) return false;
       return true;
     });
     state.accessList = out;
