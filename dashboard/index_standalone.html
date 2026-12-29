@@ -1087,7 +1087,7 @@
         <div class="card-head">
           <div>
             <h3 class="card-title">攻击设施域名与载荷 URL</h3>
-            <div class="card-sub">高置信 AI 攻击基础设施域名与恶意载荷分发 URL</div>
+            <div class="card-sub">高置信攻击域名与载荷 URL（多框架共用设施按框架分别计次）</div>
           </div>
           <a class="card-link" id="lnkDomUrl" href="#">进入域名与 URL →</a>
         </div>
@@ -2365,7 +2365,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
           '<h5>' + esc(k) + ' · ' + (isCum ? '累计发现特征' : '当期新增特征') + '</h5>' +
           rowsHtml +
           '<div style="border-top:1px solid var(--border);margin:5px 0;"></div>' +
-          '<div class="tt-row"><span>' + (isCum ? '合计累计' : '当期合计') + '</span><strong>' + sum + '</strong></div>' +
+          '<div class="tt-row"><span>' + (isCum ? '按框架归因累计' : '按框架归因合计') + '</span><strong>' + sum + '</strong></div>' +
           '<div class="tt-hint">点击下钻查看对应框架与时段明细</div>'
         );
       });
@@ -2427,7 +2427,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const fwSigCnt = scopedAll.filter((x) => x._dom === "fw_sig").length;
     const exitIpOnly = scopedAll.filter((x) => x._dom === "exit_ip" && (x.ft === "IP_ADDR" || x.ft === "IP_CIDR"));
     const exitDomUrl = scopedAll.filter((x) => x._dom === "exit_ip" && (x.ft === "DOMAIN_SNI" || x.ft === "URL"));
-    const cleanBlock = scopedNet.filter((x) => x.act === "BLOCK_CANDIDATE" && !x.dg).length;
+    const cleanBlockFw = scopedAll.filter((x) => x._dom === "fw_sig" && x.act === "BLOCK_CANDIDATE" && !x.dg).length;
     const accessCnt = ALL_FPS.filter((x) => x._dom === "access_src").length;
     const sigmaCnt = ALL_FPS.filter((x) => x._dom === "sigma").length;
 
@@ -2435,7 +2435,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
       { key: "fw_sig", label: "AI 攻击框架指纹", val: fwSigCnt, sub: "UA / 路径 / HTTP 头 / 载荷与端口", cls: "" },
       { key: "exit_ip", label: "AI 攻击源 IP", val: exitIpOnly.length, sub: "权威实战披露攻击源 IP 与网段", cls: "c-cyan" },
       { key: "dom_url", label: "攻击域名与 URL", val: exitDomUrl.length, sub: "高置信 C2 域名与载荷 URL", cls: "c-ai" },
-      { key: "block", label: "建议直接阻断", val: cleanBlock, sub: "高信噪网络阻断特征", cls: "c-crit" },
+      { key: "block", label: "建议阻断框架特征", val: cleanBlockFw, sub: "高信噪可直接下发 WAF", cls: "c-crit" },
       { key: "access_src", label: "AI 访问源列表", val: accessCnt, sub: "官方爬虫出口 CIDR 与 UA", cls: "c-low" },
       { key: "sigma", label: "Sigma 规则索引", val: sigmaCnt, sub: "社区 AI 攻击行为检测规则", cls: "c-loss" },
     ];
@@ -2530,7 +2530,7 @@ window.__SIGFEED_DATA__ = {"manifest":{"schema_version":"3.1","project":"ai-atta
     const accCnt = ALL_FPS.filter((x) => x._dom === "access_src").length;
 
     const cards = [
-      { key: "fw_sig", label: "框架流量指纹", val: fwCnt, sub: "UA / 路径 / HTTP 头", cls: "" },
+      { key: "fw_sig", label: "框架流量指纹", val: fwCnt, sub: "UA / 路径 / HTTP 头 / 载荷与端口", cls: "" },
       { key: "waf_block", label: "建议阻断框架特征", val: blkCnt, sub: "高信噪可直接下发 WAF", cls: "c-crit" },
       { key: "exit_ip", label: "AI 攻击源 IP", val: ipCnt, sub: "权威实战披露攻击源 IP 与网段", cls: "c-cyan" },
       { key: "dom_url", label: "攻击域名与 URL", val: domUrlCnt, sub: "高置信 C2 与载荷分发", cls: "c-ai" },
