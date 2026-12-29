@@ -198,6 +198,32 @@ def _is_expired(review_by: str, today_iso: str) -> bool:
     return False
 
 
+_CONF_RANK = {"HIGH": 3, "MEDIUM": 2, "LOW": 1}
+
+
+def _passes_source_quality(item: dict, source_cfg: dict) -> bool:
+    """Enforce optional source-level reliability gates (min_confidence, drop_downgraded, authoritative IP reporters)."""
+    ex = item.get("extra") or {}
+    if source_cfg.get("drop_downgraded") and ex.get("downgraded_reason"):
+        return False
+    min_conf = str(source_cfg.get("min_confidence") or "").strip().upper()
+    if not min_conf or min_conf not in _CONF_RANK:
+        return True
+    conf = str(item.get("confidence") or "MEDIUM").strip().upper()
+    if _CONF_RANK.get(conf, 0) >= _CONF_RANK[min_conf]:
+        return True
+    if (
+        conf == "MEDIUM"
+        and item.get("feature_type") in ("IP_ADDR", "IP_CIDR")
+        and item.get("category") == "AI_ATTACK_INFRA"
+    ):
+        allowed = [str(x).strip().lower() for x in (source_cfg.get("allow_medium_ip_reporters") or []) if str(x).strip()]
+        reporter = str(ex.get("reporter") or "").strip().lower()
+        if reporter and any(tok in reporter for tok in allowed):
+            return True
+    return False
+
+
 def parse_threatdefence_ioc_csv(raw_bytes: bytes, source_cfg: dict, *, today: str | None = None) -> list[dict]:
     """Parse ThreatDefence/agentic-attack-detections iocs/indicators.csv."""
     today_iso = today or date.today().isoformat()
@@ -246,7 +272,7 @@ def parse_threatdefence_ioc_csv(raw_bytes: bytes, source_cfg: dict, *, today: st
             fp_risk = "HIGH"
 
         label = framework or actor or "Agentic Framework"
-        out.append(_apply_fp_guard({
+        item = _apply_fp_guard({
             "entity_name": f"{label} [{raw_type}]"[:140],
             "category": category,
             "feature_type": feature_type,
@@ -270,7 +296,9 @@ def parse_threatdefence_ioc_csv(raw_bytes: bytes, source_cfg: dict, *, today: st
                 "reported": reported,
                 "review_by": review_by,
             },
-        }))
+        })
+        if _passes_source_quality(item, source_cfg):
+            out.append(item)
     return out
 
 
@@ -316,7 +344,7 @@ def parse_stop_artex_ioc_csv(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
 
         intent_tier = "MALICIOUS" if (action_raw == "block" or (conf == "HIGH" and action_raw == "vet-then-block")) else "DUAL_USE"
         fp_risk = "LOW" if (conf == "HIGH" and action_raw == "block") else ("MEDIUM" if conf in ("HIGH", "MEDIUM") else "HIGH")
-        out.append(_apply_fp_guard({
+        item = _apply_fp_guard({
             "entity_name": f"Agentic Attack IOC [{raw_type}] ({reporter})"[:140],
             "category": category,
             "feature_type": feature_type,
@@ -338,13 +366,16 @@ def parse_stop_artex_ioc_csv(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
                 "reporter": reporter,
                 "reported": reported,
             },
-        }))
+        })
+        if _passes_source_quality(item, source_cfg):
+            out.append(item)
     return out
 
 
 def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
     """Lightweight stdlib parser for ThreatDefence waf/signatures.yaml."""
     text = raw_bytes.decode("utf-8", errors="replace")
+    excluded_tiers = {str(x).strip().lower() for x in (source_cfg.get("exclude_tiers") or [])}
     out: list[dict] = []
     cur_group: dict | None = None
     cur_matcher: dict | None = None
@@ -362,6 +393,10 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
         boundary = bool(cur_matcher.get("boundary", False))
         vals = cur_matcher.get("values") or []
         tier = str(cur_group.get("tier") or "challenge").strip().lower()
+        if tier in excluded_tiers:
+            cur_matcher = None
+            in_values = False
+            return
         gid = str(cur_group.get("id") or "waf-group").strip()
         gtitle = str(cur_group.get("title") or gid).strip()
         frameworks = cur_group.get("frameworks") or []
@@ -440,7 +475,7 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
                     )
                 )
             )
-            out.append(_apply_fp_guard({
+            item = _apply_fp_guard({
                 "entity_name": f"{gtitle} ({', '.join(frameworks[:3])})" if frameworks else gtitle,
                 "category": category,
                 "feature_type": item_ftype,
@@ -457,7 +492,9 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
                 "noise_guard": f"WAF 处置等级={tier}；{guard_note}",
                 "source_url": source_cfg.get("url", ""),
                 "extra": extra_obj,
-            }))
+            })
+            if _passes_source_quality(item, source_cfg):
+                out.append(item)
         cur_matcher = None
         in_values = False
 

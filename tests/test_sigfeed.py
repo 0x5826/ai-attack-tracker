@@ -288,6 +288,34 @@ tags:
         self.assertEqual(by_pat["/apiremoting30/webservice.asmx"]["soc_action"], "ALERT")
         self.assertEqual(by_pat["/apiremoting30/webservice.asmx"]["extra"]["downgraded_reason"], "waf_opt_in")
 
+        # Source-level strict quality gates (min_confidence, allow_medium_ip_reporters, drop_downgraded, exclude_tiers)
+        strict_waf = fetch_sources.parse_threatdefence_waf_yaml(
+            waf_yml,
+            {"url": "https://example.test/waf.yaml", "exclude_tiers": ["log", "opt-in"], "drop_downgraded": True},
+        )
+        self.assertEqual(len(strict_waf), 2)
+        self.assertNotIn("/apiremoting30/webservice.asmx", {x["pattern"] for x in strict_waf})
+
+        strict_ioc_csv = (
+            "type,value,confidence,context,actor,source,source_url,reported,review_by,framework\n"
+            "user_agent,artex-pentest/1.0,high,High UA,ARTEX,Datadog,https://example.test/1,2026-11-09,,artex\n"
+            "user_agent,cyber,high,Short UA downgraded,X,Lab,https://example.test/2,2026-11-09,,cyber-harness\n"
+            "user_agent,noisy-med-ua/1.0,medium,Medium UA dropped,X,Lab,https://example.test/3,2026-11-09,,artex\n"
+            "ipv4,203.0.113.11,medium,FBI reported exit IP,ARTEX,FBI PSA I-120526-PSA,https://example.test/4,2026-11-09,,artex\n"
+            "ipv4,203.0.113.12,medium,Unvetted medium IP,ARTEX,RandomBlog,https://example.test/5,2026-11-09,,artex\n"
+        ).encode("utf-8")
+        strict_iocs = fetch_sources.parse_threatdefence_ioc_csv(
+            strict_ioc_csv,
+            {
+                "url": "https://example.test/td",
+                "min_confidence": "HIGH",
+                "drop_downgraded": True,
+                "allow_medium_ip_reporters": ["FBI PSA"],
+            },
+            today="2026-12-29",
+        )
+        self.assertEqual({x["pattern"] for x in strict_iocs}, {"artex-pentest/1.0", "203.0.113.11"})
+
         # github_repo_search isolated as REPO_LEAD / CANDIDATE
         gh_payload = json.dumps({
             "items": [

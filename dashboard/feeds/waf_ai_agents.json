@@ -2,8 +2,8 @@
   "schema_version": "3.0",
   "feed": "waf_ai_agents",
   "description": "WAF AI attack framework & bot spoof-check User-Agent fingerprints only",
-  "generated_at": "2026-12-29T13:33:50+08:00",
-  "count": 213,
+  "generated_at": "2026-12-29T14:06:22+08:00",
+  "count": 152,
   "items": [
     {
       "fp_id": "AISIG-UA-460C3EA1",
@@ -189,90 +189,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-05A28C5D",
-      "entity_name": "cai [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Agents/Python 0.0.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent on CAI's model API requests (its fork of the OpenAI Agents SDK reads the version of a package named agents, absent in a normal install). The upstream SDK run from source sends the same string. Visible only with TLS inspection (src/cai/sdk/agents/models/openai_chatcompletions.py:312)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/sdk/agents/models/openai_chatcompletions.py#L312",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CAI operators",
-        "framework": "cai",
-        "ioc_type": "user_agent",
-        "reported": "2026-08-22",
-        "reporter": "ThreatDefence review of the CAI source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-070F33E9",
-      "entity_name": "cyberstrikeai [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "CyberStrikeAI/1.7.11",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the ramon-victor/CyberStrikeAI fork (English translation and Burp Suite plugin). Watch for any value starting with CyberStrikeAI/",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CyberStrikeAI operators",
-        "framework": "cyberstrikeai",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-14",
-        "reporter": "PenTestIT",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-09A188F4",
       "entity_name": "blitzstrike [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -315,48 +231,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-0A1402D8",
-      "entity_name": "agentic-bug-hunter [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "agentic-bug-hunter/2.1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of its HackerOne MCP server's GraphQL requests to hackerone.com; seen only from the operator host",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/awarexone/Agentic-Bug-Hunter/blob/82f4512ec432765297c36e6b3ef7dc3fe5a58be2/bughunter/mcp/hackerone-mcp/server.py#L74",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Agentic Bug Hunter operators",
-        "framework": "agentic-bug-hunter",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-12",
-        "reporter": "ThreatDefence review of the Agentic Bug Hunter source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-0A14E7A9",
       "entity_name": "Agentic framework user agents (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -385,9 +259,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -559,49 +431,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-0FA0A569",
-      "entity_name": "numasec [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "numasec",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Exact user agent of numasec's page fetch tool when a Cloudflare challenge (403, cf-mitigated: challenge) blocked its first try with a Chrome 143 string. Short word: match the whole value",
-      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/tool/webfetch.ts#L99",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "numasec operators",
-        "downgraded_reason": "short_ua",
-        "framework": "numasec",
-        "ioc_type": "user_agent",
-        "reported": "2026-05-08",
-        "reporter": "ThreatDefence review of the numasec source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-0FAD7E46",
       "entity_name": "pentesterflow [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -636,90 +465,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-08-31",
         "reporter": "ThreatDefence review of the PentesterFlow source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-105BDA80",
-      "entity_name": "openhack [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the OpenHack v0.x web_fetch and keyless search tools (httpx). Real Chrome writes Chrome/125.0.0.0; the two-part version is the tell. web_fetch fetches any URL the model gives it, including target pages",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/openhackai/OpenHack/blob/8fdfdddffa1f493d21e3e6dd98d911e7c531b84b/openhack/tools/web.py#L34",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "OpenHack operators",
-        "framework": "openhack",
-        "ioc_type": "user_agent",
-        "reported": "2026-08-21",
-        "reporter": "ThreatDefence review of the OpenHack source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-10CC07A9",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "raptor-env-verify/0.1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of RAPTOR's environment verification fetches",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/env/verify.py#L657",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -1192,90 +937,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-1CD49A74",
-      "entity_name": "kaligpt [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.127 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Fixed browser user agent KaliGPT's search tool uses to download the top search results (newspaper3k) for its RAG step. Old Chrome 100 string used by much other software: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/agents/utils/tools/opensearchapi.py#L13",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "KaliGPT operators",
-        "framework": "kaligpt",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the KaliGPT source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-1DC177A9",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "cve-diff/0.1 (+https://github.com/cve-diff)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent of RAPTOR's cve-diff package (/cve-diff) when it fetches commit patches; the linked project name is generic",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/cve_diff/cve_diff/diffing/extract_via_patch_url.py#L52",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-1E331FC3",
       "entity_name": "clearwing [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -1409,9 +1070,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -1883,8 +1542,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "HexStrike operators",
@@ -1911,48 +1569,6 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-28D850B9",
-      "entity_name": "ctf-agent [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent of the CTF Agent pull_challenges.py helper on CTFd /login, /challenges and /api/v1/ requests. Taken from es3n1n/Eruditus, which sends the same string, and an old real Chrome string: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/verialabs/ctf-agent/blob/3366d569557c4fda3fd153040632de65e255396d/pull_challenges.py#L35",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CTF Agent operators",
-        "framework": "ctf-agent",
-        "ioc_type": "user_agent",
-        "reported": "2026-03-29",
-        "reporter": "ThreatDefence review of the CTF Agent source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
@@ -2167,48 +1783,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-44155C1B",
-      "entity_name": "pentestcode [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Browser user agent of PentestCode's inject_probe requests and its first webfetch attempt (packages/opencode/src/tool/inject-probe.ts:631, webfetch.ts:71). A real Chrome 143 string, context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/opencode/src/tool/inject-probe.ts#L631",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "PentestCode operators",
-        "framework": "pentestcode",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-05",
-        "reporter": "ThreatDefence review of the PentestCode source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-451A1D04",
       "entity_name": "artex [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -2323,8 +1897,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "Cairn operators",
@@ -2389,48 +1962,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-11-16",
         "reporter": "ThreatDefence review of the Cybermes source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-471F896F",
-      "entity_name": "nyxstrike [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "commonhuman-core/openapi-discover",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the OpenAPI discovery in commonhuman-core, used by NyxStrike's openapi_discover tool: GETs of /openapi.json, /swagger.json, /api-docs, /docs, /redoc and 15 more paths. The library also serves other CommonHuman-Lab tools",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/CommonHuman-Lab/commonhuman-core/blob/ac4ded6333568f3b5a0fbf787eb1e7da0cf6f22a/src/commonhuman_core/openapi.py#L351",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "NyxStrike operators",
-        "framework": "nyxstrike",
-        "ioc_type": "user_agent",
-        "reported": "2026-06-03",
-        "reporter": "ThreatDefence review of the NyxStrike source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -2800,132 +2331,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-59F389A6",
-      "entity_name": "cairn [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Claude-User (claude-code/2.1.98; +https://support.anthropic.com/)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Claude Code 2.1.98 WebFetch user agent, the version pinned in the Cairn worker image. Also sent by ordinary Claude Code users",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/oritera/Cairn",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Cairn operators",
-        "framework": "cairn",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-21",
-        "reporter": "ThreatDefence review of the Cairn source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-5C55BDFA",
-      "entity_name": "pentestswarm [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "pentestswarm-cli",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Pentest Swarm AI upgrade check, run by hand (cli/upgrade.go)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Pentest Swarm AI operators",
-        "framework": "pentestswarm",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-23",
-        "reporter": "ThreatDefence review of the Pentest Swarm AI source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-5C56692B",
-      "entity_name": "decepticon [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Decepticon/1.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent Decepticon's LiteLLM gateway sends to the Vercel AI Gateway for the vercel/anthropic/claude-haiku-4.5 model entry only. Visible only with TLS inspection",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/config/litellm.yaml#L622",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Decepticon operators",
-        "framework": "decepticon",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-20",
-        "reporter": "ThreatDefence review of the Decepticon source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-5E4120FA",
       "entity_name": "clpz [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -2966,49 +2371,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-5EA7156F",
-      "entity_name": "cyber-harness [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "aiscan",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Exact User-Agent of the same Basic-auth check in AIScan builds (cyber-harness before September 15, 2026, up to v1.0.0-rc3). A bare product word: match the whole header",
-      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/chainreactors/cyber-harness/blob/9c5037a03fd25a153928e432706c124ed27ba98e/tools/scan/http_auth.go#L48",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "cyber-harness operators",
-        "downgraded_reason": "short_ua",
-        "framework": "cyber-harness",
-        "ioc_type": "user_agent",
-        "reported": "2026-08-03",
-        "reporter": "ThreatDefence review of the cyber-harness source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-5EDFC881",
@@ -3160,58 +2522,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-UA-60120D21",
-      "entity_name": "AI agent page readers (also legitimate use) (cairn, agent-zero)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Claude-User (claude-code/",
-      "log_sources": [
-        "WAF_ACCESS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595",
-        "T1190"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ThreatDefence WAF 签名组 `ai-agent-readers`（tier=log, op=contains, nocase=False, boundary=False）。",
-      "noise_guard": "WAF 处置等级=log；按上游规则大小写策略匹配",
-      "source_id": "threatdefence-waf-signatures",
-      "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
-      "sources": [
-        "threatdefence-waf-signatures"
-      ],
-      "extra": {
-        "boundary": false,
-        "frameworks": [
-          "cairn",
-          "agent-zero"
-        ],
-        "nocase": false,
-        "op": "contains",
-        "suricata_sids": [
-          "3801010",
-          "3801012",
-          "3801013",
-          "3801014"
-        ],
-        "waf_field": "user_agent",
-        "waf_group": "ai-agent-readers",
-        "waf_tier": "log"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-626B1F4D",
       "entity_name": "zerosecurity [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -3296,91 +2606,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-65EE90BB",
-      "entity_name": "cyber-harness [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "cyber",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Exact User-Agent of the cyber-harness scan pipeline's Basic-auth check: a GET with Connection: close to a URL that spray found answering 401, followed by zombie password guessing against it when the answer is Basic. Go net/http client",
-      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/scan/http_auth.go#L49",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "cyber-harness operators",
-        "downgraded_reason": "short_ua",
-        "framework": "cyber-harness",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the cyber-harness source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-66453BAB",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "raptor-sca",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of RAPTOR's GitHub latest-release lookups (api.github.com) from the operator's host",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/upstream_latest/github_releases.py#L279",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-UA-6700CF70",
@@ -3509,48 +2734,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-6C782E9F",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "raptor-uv-provenance/1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of RAPTOR's OCI registry client when it checks uv provenance during SBOM inventory",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/sca/sbom_inventory/uv_provenance.py#L184",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-6E44EEC7",
       "entity_name": "Agentic framework user agents (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -3625,90 +2808,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-UA-6E9E0FC5",
-      "entity_name": "apex [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Default User-Agent of the Apex Playwright browser. An ordinary Chrome user agent shared by many clients: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/pensarai/apex/blob/6e3c5488d1dcdc63b1c37fd207e65919873489e6/src/core/agents/offSecAgent/tools/playwrightMcp.ts#L345-L346",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Pensar Apex operators",
-        "framework": "apex",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the Pensar Apex source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-6EC766A7",
-      "entity_name": "zerosecurity [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "0security",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "0security Kimi device sign-in, with X-Msh-Platform: 0security",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/state/device-auth.ts#L758",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "0security operators",
-        "framework": "zerosecurity",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the 0security source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-6F5DFBCF",
       "entity_name": "decepticon [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -3743,48 +2842,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-11-20",
         "reporter": "ThreatDefence review of the Decepticon source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-7041E920",
-      "entity_name": "darkmoon [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "dm-edge",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the edge-proxy agent's first request to a target (curl -sSI -A dm-edge). Written in the agent prompt, so the model usually but not always sends it",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/agents/edge-proxy.md#L374",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "DarkMoon operators",
-        "framework": "darkmoon",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-22",
-        "reporter": "ThreatDefence review of the DarkMoon source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -4068,92 +3125,6 @@
       "updated_at": "2026-12-29T11:16:48+08:00"
     },
     {
-      "fp_id": "AISIG-UA-7525459A",
-      "entity_name": "artex [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Botocore/1.43.125",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "SDK version the AntiFox operator's AWS calls carried. Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox operators (IIS web shells and AWS secret theft)",
-        "framework": "artex",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-10",
-        "reporter": "Arctic Wolf Labs",
-        "review_by": "",
-        "upstream_action": "hunt"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-759E93C6",
-      "entity_name": "pentest-agent-suite [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (X11; Linux x86_64; rv:82.0) Gecko/20100101 Firefox/82.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent of Pentest Agent Suite's Bugcrowd login flow (identity.bugcrowd.com, login.hackers.bugcrowd.com, bugcrowd.com) in its bounty-platforms MCP server. Any old Firefox 82 on Linux sends it: only with a bugcrowd.com host",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/mcp-bounty-server/providers/bugcrowd_auth.py#L38",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Pentest Agent Suite operators",
-        "framework": "pentest-agent-suite",
-        "ioc_type": "user_agent",
-        "reported": "2026-05-06",
-        "reporter": "ThreatDefence review of the Pentest Agent Suite source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-75CF460B",
       "entity_name": "artex [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -4240,48 +3211,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-77F3D94C",
-      "entity_name": "neurosploit [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "neurosploit-logship/4.4",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of NeuroSploit's log shipping to a SIEM",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/logship.rs#L270",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "NeuroSploit operators",
-        "framework": "neurosploit",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-24",
-        "reporter": "ThreatDefence review of the NeuroSploit source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-79A0C9F7",
       "entity_name": "clearwing [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -4316,48 +3245,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-11-24",
         "reporter": "ThreatDefence review of the Clearwing source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-7A01BBAF",
-      "entity_name": "decepticon [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "codex_cli_rs/0.0.0 (Unknown 0; unknown) unknown",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Placeholder user agent Decepticon's LiteLLM handler sends to chatgpt.com/backend-api/codex when it runs on a ChatGPT subscription (originator codex_cli_rs). The real Codex CLI sends its version and OS. Override: CHATGPT_USER_AGENT. Visible only with TLS inspection",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/config/codex_chatgpt_handler.py#L54",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Decepticon operators",
-        "framework": "decepticon",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-20",
-        "reporter": "ThreatDefence review of the Decepticon source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -4408,176 +3295,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-7AB0B4D8",
-      "entity_name": "zerosecurity [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "0/1.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "0security agent's DuckDuckGo fallback web search (html.duckduckgo.com); short and generic, so pair with the destination",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/engine/src/agent/tools.ts#L1415",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "0security operators",
-        "framework": "zerosecurity",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the 0security source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-7BD260CC",
-      "entity_name": "cairn [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "claude-cli/2.1.98",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Claude Code 2.1.98 model-request user agent (prefix). Seen at model gateways. Normal on developer machines",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/oritera/Cairn",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Cairn operators",
-        "framework": "cairn",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-21",
-        "reporter": "ThreatDefence review of the Cairn source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-7D3ECF9E",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "raptor-container-evidence/1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of RAPTOR's OCI registry client when it gathers container image evidence",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/core/oci/evidence_source.py#L50",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-7D9662EE",
-      "entity_name": "artex [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (compatible; ArtEx/1.0)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Community-reported ARTEX variant user agent. No second source found for this form",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "ARTEX operators",
-        "framework": "artex",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-17",
-        "reporter": "MalwareMustDie MMD-072-2026",
-        "review_by": "",
-        "upstream_action": "hunt"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-7D9E21EA",
       "entity_name": "clpz [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -4612,48 +3329,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-12-09",
         "reporter": "Private incident response",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-7EDD456D",
-      "entity_name": "nebula [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "nebula-chat",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of Nebula's terminal client (nebula-chat) on every request to a remote Nebula core, with Origin, X-Nebula-CSRF and the nebula_device cookie once paired. HTTPS unless pairing allowed plain HTTP",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/src/nebula/terminal/transport.py#L357",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Nebula operators",
-        "framework": "nebula",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the Nebula source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -4748,90 +3423,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-8318717C",
-      "entity_name": "mitsu [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mitsu/0.1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent of the probe Mitsu sends to its own SearXNG container on 127.0.0.1 (GET /search?q=mitsu%20local%20search&format=json). Loopback only and a short string: context",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/ARCANGEL0/Mitsu/blob/a4844932fd1bd0e7b26a442bd0cc8b4a25460521/services/searxng.py#L181-L184",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Mitsu operators",
-        "framework": "mitsu",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-20",
-        "reporter": "ThreatDefence review of the Mitsu source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-84B9CAE0",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "cve-env/0.1 (agentic CVE env builder)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the web fetch tool in RAPTOR's cve-env package (/cve-env), which builds a vulnerable environment for a CVE",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/cve_env/cve_env/tools/web_fetch.py#L51",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-852769D5",
       "entity_name": "blitzstrike [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -4916,58 +3507,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-86118F19",
-      "entity_name": "AI agent page readers (also legitimate use) (cairn, agent-zero)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "prefix",
-      "pattern": "QwenCode/",
-      "log_sources": [
-        "WAF_ACCESS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595",
-        "T1190"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ThreatDefence WAF 签名组 `ai-agent-readers`（tier=log, op=starts_with, nocase=False, boundary=False）。",
-      "noise_guard": "WAF 处置等级=log；按上游规则大小写策略匹配",
-      "source_id": "threatdefence-waf-signatures",
-      "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
-      "sources": [
-        "threatdefence-waf-signatures"
-      ],
-      "extra": {
-        "boundary": false,
-        "frameworks": [
-          "cairn",
-          "agent-zero"
-        ],
-        "nocase": false,
-        "op": "starts_with",
-        "suricata_sids": [
-          "3801010",
-          "3801012",
-          "3801013",
-          "3801014"
-        ],
-        "waf_field": "user_agent",
-        "waf_group": "ai-agent-readers",
-        "waf_tier": "log"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-8744EBD7",
       "entity_name": "Attack tool user agents seen with agentic frameworks (medium confidence) (artex, cairn, hexstrike)",
       "category": "AI_PENTEST_TOOL",
@@ -4996,9 +3535,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -5186,67 +3723,6 @@
       "first_seen": "2026-12-29T11:16:48+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-8CFDBF28",
-      "entity_name": "AI agent page readers (also legitimate use) (cairn, agent-zero)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "prefix",
-      "pattern": "agent-zero/",
-      "log_sources": [
-        "WAF_ACCESS",
-        "API_GATEWAY",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595",
-        "T1190"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ThreatDefence WAF 签名组 `ai-agent-readers`（tier=log, op=starts_with, nocase=False, boundary=False）。",
-      "noise_guard": "WAF 处置等级=log；按上游规则大小写策略匹配",
-      "source_id": "threatdefence-waf-signatures",
-      "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
-      "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Agent Zero operators",
-        "boundary": false,
-        "framework": "agent-zero",
-        "frameworks": [
-          "cairn",
-          "agent-zero"
-        ],
-        "ioc_type": "user_agent",
-        "nocase": false,
-        "op": "starts_with",
-        "reported": "2026-11-21",
-        "reporter": "ThreatDefence review of the Agent Zero source code",
-        "review_by": "",
-        "suricata_sids": [
-          "3801010",
-          "3801012",
-          "3801013",
-          "3801014"
-        ],
-        "waf_field": "user_agent",
-        "waf_group": "ai-agent-readers",
-        "waf_tier": "log"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-UA-8D152E5A",
@@ -6092,88 +4568,6 @@
       "updated_at": "2026-12-29T11:16:48+08:00"
     },
     {
-      "fp_id": "AISIG-UA-ACEBE1C9",
-      "entity_name": "artemis [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "codex_cli_rs",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent prefix and originator header of the ARTEMIS Codex fork on model API calls (codex_cli_rs/0.0.0 (<OS> <version>; <arch>) <terminal>, version from codex-rs/Cargo.toml:25). Shared with every Codex CLI; visible only with TLS inspection: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/Stanford-Trinity/ARTEMIS/blob/f309242d2a74493cd41aa3f8b02cec4d3fdd479d/codex-rs/core/src/user_agent.rs#L1-L13",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "ARTEMIS operators",
-        "framework": "artemis",
-        "ioc_type": "user_agent",
-        "reported": "2025-12-31",
-        "reporter": "ThreatDefence review of the ARTEMIS source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-B06F863F",
-      "entity_name": "Agentic Attack IOC [user_agent] (Unit 42)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) recon-audit",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Self-describing User-Agent",
-      "noise_guard": "上游建议动作=hunt，置信度=MEDIUM",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "user_agent",
-        "reported": "2026-10-30",
-        "reporter": "Unit 42",
-        "upstream_action": "hunt"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-B0B0290F",
       "entity_name": "pentest-copilot [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -6217,7 +4611,7 @@
     },
     {
       "fp_id": "AISIG-UA-B13E807D",
-      "entity_name": "artex [user_agent]",
+      "entity_name": "Agentic Attack IOC [user_agent] (Source code review v0.7.2 (9c5069c6); ThreatDefence review of the ARTEX source code (via ThreatDefence))",
       "category": "AI_PENTEST_TOOL",
       "feature_type": "USER_AGENT",
       "match_mode": "contains",
@@ -6228,7 +4622,7 @@
         "NDR_HTTP"
       ],
       "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595"
@@ -6237,27 +4631,26 @@
         "AML.T0048"
       ],
       "soc_action": "HUNT",
-      "description": "Opt-in label an operator can turn on per task for authorized assessments, sent as ARTEX-Assessment/1.0 or ARTEX-Assessment/1.0 (engagement=<reference>) by http custom tools (config/task_user_agents.go:15, docs/scanner-user-agent.md, ARTEX 0.7.x). Self-declared: confirm the engagement independently",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/BaaRai/ARTEX",
+      "description": "Source code: config/task_user_agents.go:15; opt-in, self-declared label: confirm the engagement",
+      "noise_guard": "上游建议动作=hunt，置信度=HIGH",
+      "source_id": "stop-artex-iocs",
+      "source_url": "https://github.com/BaaRai/ARTEX https://github.com/BaaRai/ARTEX",
       "sources": [
-        "threatdefence-agentic-iocs",
         "stop-artex-iocs"
       ],
       "extra": {
         "actor": "ARTEX operators",
         "framework": "artex",
         "ioc_type": "user_agent",
-        "reported": "2026-12-13",
-        "reporter": "ThreatDefence review of the ARTEX source code",
+        "reported": "2026-12-25",
+        "reporter": "Source code review v0.7.2 (9c5069c6); ThreatDefence review of the ARTEX source code (via ThreatDefence)",
         "review_by": "",
         "upstream_action": "hunt"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:06:22+08:00",
+      "updated_at": "2026-12-29T14:06:22+08:00"
     },
     {
       "fp_id": "AISIG-UA-B22DC5F4",
@@ -6407,132 +4800,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-B4D1B8B7",
-      "entity_name": "cai [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Default user agent of CAI's fetch_url tool, also used by its curl-cffi Chrome 124 fallback. The two-part Chrome version is not what real Chrome sends (124.0.0.0). CAI_FETCH_USER_AGENT overrides it (src/cai/tools/web/fetch_url.py:224-233)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/tools/web/fetch_url.py#L224-L233",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CAI operators",
-        "framework": "cai",
-        "ioc_type": "user_agent",
-        "reported": "2026-08-22",
-        "reporter": "ThreatDefence review of the CAI source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-B66C363A",
-      "entity_name": "blitzstrike [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (recon-agent)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of Blitz Strike's validate_leaked_key: fetches a leaked secret from a raw blob URL, then calls the API once without and once with the key",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/key-validation.ts#L81",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Blitz Strike operators",
-        "framework": "blitzstrike",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-04",
-        "reporter": "ThreatDefence review of the Blitz Strike source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-B90EF700",
-      "entity_name": "cybermes [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Cybermes-Security-Auditor/1.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent that Cybermes' .cursorrules tells coding agents to set in scripts and PoCs they write (line 8). Chosen by the model: not every run uses it",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/Zyrexnn/Cybermes/blob/149b9a66752244bbb78926dcdc94dfc5b647ed80/.cursorrules#L8",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Cybermes operators",
-        "framework": "cybermes",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-16",
-        "reporter": "ThreatDefence review of the Cybermes source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-B914DFC6",
       "entity_name": "clpz [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -6603,9 +4870,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -6671,48 +4936,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-11-12",
         "reporter": "ThreatDefence review of the Agentic Bug Hunter source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-BB39C736",
-      "entity_name": "pentest-harness [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "deepseek-harness/0.0.1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the DeepSeek, Exa and Perplexity web search providers in Pentest Harness (POST https://api.deepseek.com/anthropic/v1/messages by default). Inherited from the upstream dsh harness, so it also matches that harness and its forks",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/packages/web/web-search-deepseek/src/provider.ts#L50",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Pentest Harness operators",
-        "framework": "pentest-harness",
-        "ioc_type": "user_agent",
-        "reported": "2026-09-11",
-        "reporter": "ThreatDefence review of the Pentest Harness source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -6847,48 +5070,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-BDA9BC4E",
-      "entity_name": "cairn [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "pi/0.73.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Pi coding agent 0.73.0 user agent prefix. Seen at model gateways",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/oritera/Cairn",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Cairn operators",
-        "framework": "cairn",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-21",
-        "reporter": "ThreatDefence review of the Cairn source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-UA-BF065AE2",
@@ -7187,50 +5368,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-C6A2A520",
-      "entity_name": "artex [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Boto3/1.43.125",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "SDK version the AntiFox operator's AWS calls carried. Legitimate scripts use it too: context only, next to a hosting-provider source and broad List/Get/Describe bursts",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox operators (IIS web shells and AWS secret theft)",
-        "framework": "artex",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-10",
-        "reporter": "Arctic Wolf Labs",
-        "review_by": "",
-        "upstream_action": "hunt"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-C73BCD2B",
       "entity_name": "apex [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -7317,48 +5454,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-UA-CB9F76B8",
-      "entity_name": "ctf-agent [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent of the CTF Agent CTFd client on every request to the CTFd platform (challenge list and solves polled every 5 seconds, challenge details, file downloads, flag submissions, login). A Windows 7 string cut off before (KHTML, like Gecko): no browser sends it. Match the whole value: as a substring it is the start of real Windows 7 browser strings",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/verialabs/ctf-agent/blob/3366d569557c4fda3fd153040632de65e255396d/backend/ctfd.py#L14",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CTF Agent operators",
-        "framework": "ctf-agent",
-        "ioc_type": "user_agent",
-        "reported": "2026-03-29",
-        "reporter": "ThreatDefence review of the CTF Agent source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-CC7F7C87",
       "entity_name": "hexstrike hexstrike-redteam [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -7443,48 +5538,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-CDAD3BB3",
-      "entity_name": "neurosploit [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "NeuroSploit",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Bare user agent of NeuroSploit's GitHub, GitLab, Jira, Slack and Microsoft Graph integrations from the operator host",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/neurosploit-rs/crates/harness/src/integrations.rs#L140",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "NeuroSploit operators",
-        "framework": "neurosploit",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-24",
-        "reporter": "ThreatDefence review of the NeuroSploit source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-CED282DC",
       "entity_name": "Agentic framework user agents (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -7546,48 +5599,6 @@
       "first_seen": "2026-12-29T11:16:48+08:00",
       "last_verified": "2026-12-29T11:16:48+08:00",
       "updated_at": "2026-12-29T11:16:48+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-CF0E754E",
-      "entity_name": "autopt [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "AutoPT/1.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the ReadHTML page reader in the upstream AutoPT engine, sent with Python urllib on every page the agent reads (tools/web.py:38)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/Dizzy-K/AutoPT/blob/fb26e0c47d47bd835e2164fe2b485df1c546d017/tools/web.py#L38",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "AutoPT operators",
-        "framework": "autopt",
-        "ioc_type": "user_agent",
-        "reported": "2026-06-01",
-        "reporter": "ThreatDefence review of the AutoPT source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-UA-D025A0D7",
@@ -7666,48 +5677,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-08-20",
         "reporter": "ThreatDefence review of the NyxStrike source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-D0B0BEEA",
-      "entity_name": "cyber-harness [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Default User-Agent of the cyber-harness curl tool, sent with Sec-Ch-Ua \"Chromium\";v=\"133\", \"Google Chrome\";v=\"133\", \"Not(A:Brand\";v=\"24\" and Sec-Ch-Ua-Platform \"Linux\". Real Chrome 133 on Linux sends the same user agent: context only, use the brand list",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/curl/client.go#L37",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "cyber-harness operators",
-        "framework": "cyber-harness",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the cyber-harness source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -8073,58 +6042,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-D7D4A8ED",
-      "entity_name": "AI agent page readers (also legitimate use) (cairn, agent-zero)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "prefix",
-      "pattern": "KimiCLI/",
-      "log_sources": [
-        "WAF_ACCESS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595",
-        "T1190"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ThreatDefence WAF 签名组 `ai-agent-readers`（tier=log, op=starts_with, nocase=False, boundary=False）。",
-      "noise_guard": "WAF 处置等级=log；按上游规则大小写策略匹配",
-      "source_id": "threatdefence-waf-signatures",
-      "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
-      "sources": [
-        "threatdefence-waf-signatures"
-      ],
-      "extra": {
-        "boundary": false,
-        "frameworks": [
-          "cairn",
-          "agent-zero"
-        ],
-        "nocase": false,
-        "op": "starts_with",
-        "suricata_sids": [
-          "3801010",
-          "3801012",
-          "3801013",
-          "3801014"
-        ],
-        "waf_field": "user_agent",
-        "waf_group": "ai-agent-readers",
-        "waf_tier": "log"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-D82A5DE8",
       "entity_name": "numasec [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -8207,89 +6124,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-D8D41417",
-      "entity_name": "mergen [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "mergen",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Exact user agent Mergen's webfetch tool retries with after a 403 with cf-mitigated: challenge (packages/mergen/src/tool/webfetch.ts:69-72). Upstream OpenCode sends opencode here",
-      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Mergen operators",
-        "downgraded_reason": "short_ua",
-        "framework": "mergen",
-        "ioc_type": "user_agent",
-        "reported": "2026-09-21",
-        "reporter": "ThreatDefence review of the Mergen source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-D97EE979",
-      "entity_name": "Agentic Attack IOC [user_agent] (Unit 42)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (security-testing; authorized)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Self-describing User-Agent",
-      "noise_guard": "上游建议动作=hunt，置信度=MEDIUM",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "user_agent",
-        "reported": "2026-10-30",
-        "reporter": "Unit 42",
-        "upstream_action": "hunt"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
       "fp_id": "AISIG-UA-DAD9A1D8",
@@ -8504,48 +6338,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-E0E57869",
-      "entity_name": "virga [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "User agent Virga's generator builds into a beacon when no beacon config is given (internal/cli/generator/binary.go:107); also in configs/server.yaml. A real Chrome 96 string, so use it with the /api/updates check-in",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/r74tech/virga/blob/43773ffea07dc2381cd6730de5521fbf4ceca069/internal/cli/generator/binary.go#L107",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Virga operators",
-        "framework": "virga",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-23",
-        "reporter": "ThreatDefence review of the Virga source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-E3E08D52",
       "entity_name": "pentest-agent-suite [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -8735,132 +6527,6 @@
       "updated_at": "2026-12-29T11:16:48+08:00"
     },
     {
-      "fp_id": "AISIG-UA-E66BF88D",
-      "entity_name": "kaligpt [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "LocalScraper/1.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of KaliGPT's get_local_server_content tool (GET, then page text extraction). Meant for local servers, callable with any URL. Short generic name: other scrapers may use it",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/SudoHopeX/KaliGPT/blob/b15b8d48367f9d2b9b3bd7edc40daa42445a1228/agents/utils/tools/locals.py#L35",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "KaliGPT operators",
-        "framework": "kaligpt",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the KaliGPT source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-E7D6E94C",
-      "entity_name": "numasec [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "numasec/",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Start of the user agents numasec sends from the operator's host: numasec/<channel>/<version>/<client> to models.dev/api.json (for example numasec/latest/1.2.1/cli) and numasec/<version> to model APIs. Inherited from OpenCode with the name changed. HTTPS: proxy logs with TLS inspection",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/installation/installation.ts#L57",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "numasec operators",
-        "framework": "numasec",
-        "ioc_type": "user_agent",
-        "reported": "2026-05-08",
-        "reporter": "ThreatDefence review of the numasec source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-E9E42277",
-      "entity_name": "openhack [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "openhack",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Exact user agent the OpenHack v0.x agent sends on its model list call to api.openhack.com/v1/models, collector polls to oob.openhack.com, ChatGPT token calls to auth.openai.com and the models.dev catalog fetch. Short, so match it exactly, not as a substring",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/openhackai/OpenHack/blob/8fdfdddffa1f493d21e3e6dd98d911e7c531b84b/openhack/agents/llm.py#L92",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "OpenHack operators",
-        "framework": "openhack",
-        "ioc_type": "user_agent",
-        "reported": "2026-08-21",
-        "reporter": "ThreatDefence review of the OpenHack source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-EB2FA33C",
       "entity_name": "Agentic framework user agents (artex, hexstrike, cyberstrikeai)",
       "category": "AI_PENTEST_TOOL",
@@ -8958,48 +6624,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-11-12",
         "reporter": "ThreatDefence review of the Agentic Bug Hunter source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-ED6587B2",
-      "entity_name": "raptor [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "raptor-nvd/0.1",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of RAPTOR's NVD client (services.nvd.nist.gov) from the operator's host",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/gadievron/raptor/blob/ac734352c8d00c40678ff74b58d18cff4e8a37a1/packages/nvd/client.py#L87",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "RAPTOR operators",
-        "framework": "raptor",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the RAPTOR source code",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -9197,184 +6821,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-UA-F1F0E97A",
-      "entity_name": "lazyown [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Firefox/120.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "One of four user agents in the runtime configuration the LazyOwn C2 builds for its BlackSandBeacon Linux client (served on /stage/config). Chrome and Firefox tokens together: no real browser sends it",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/modules/bof_delivery.py#L326",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "LazyOwn operators",
-        "framework": "lazyown",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-25",
-        "reporter": "ThreatDefence review of the LazyOwn source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-F3857CBD",
-      "entity_name": "pentestswarm [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "pentestswarm-webhook/1.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Pentest Swarm AI webhook deliveries, with X-PentestSwarm-Signature or X-Autopentest-Event (internal/integrations/webhook.go)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Pentest Swarm AI operators",
-        "framework": "pentestswarm",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-23",
-        "reporter": "ThreatDefence review of the Pentest Swarm AI source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-F6365F9C",
-      "entity_name": "cairn [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "codex_exec/0.118.0",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Codex 0.118.0 user agent prefix for codex exec, as Cairn runs it. Seen at model gateways",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/oritera/Cairn",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Cairn operators",
-        "framework": "cairn",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-21",
-        "reporter": "ThreatDefence review of the Cairn source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-F72DECD3",
-      "entity_name": "AI agent page readers (also legitimate use) (cairn, agent-zero)",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "prefix",
-      "pattern": "opencode/",
-      "log_sources": [
-        "WAF_ACCESS",
-        "API_GATEWAY"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595",
-        "T1190"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ThreatDefence WAF 签名组 `ai-agent-readers`（tier=log, op=starts_with, nocase=False, boundary=False）。",
-      "noise_guard": "WAF 处置等级=log；按上游规则大小写策略匹配",
-      "source_id": "threatdefence-waf-signatures",
-      "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
-      "sources": [
-        "threatdefence-waf-signatures"
-      ],
-      "extra": {
-        "boundary": false,
-        "frameworks": [
-          "cairn",
-          "agent-zero"
-        ],
-        "nocase": false,
-        "op": "starts_with",
-        "suricata_sids": [
-          "3801010",
-          "3801012",
-          "3801013",
-          "3801014"
-        ],
-        "waf_field": "user_agent",
-        "waf_group": "ai-agent-readers",
-        "waf_tier": "log"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
-    },
-    {
       "fp_id": "AISIG-UA-F77D6F07",
       "entity_name": "kaligpt [user_agent]",
       "category": "AI_PENTEST_TOOL",
@@ -9409,48 +6855,6 @@
         "ioc_type": "user_agent",
         "reported": "2026-11-25",
         "reporter": "ThreatDefence review of the KaliGPT source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-F7B0BBAA",
-      "entity_name": "cyberstrikeai [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "CyberStrikeAI-Docker-build",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "User agent of the ramon-victor/CyberStrikeAI fork's Docker build",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CyberStrikeAI operators",
-        "framework": "cyberstrikeai",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-14",
-        "reporter": "PenTestIT",
         "review_by": ""
       },
       "status": "ACTIVE",
@@ -9573,9 +6977,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -9691,48 +7093,6 @@
       "first_seen": "2026-12-29T11:16:48+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-UA-FEDC6488",
-      "entity_name": "decepticon [user_agent]",
-      "category": "AI_PENTEST_TOOL",
-      "feature_type": "USER_AGENT",
-      "match_mode": "contains",
-      "pattern": "Mozilla/5.0 (compatible; Decepticon/1.0)",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Default user agent of Decepticon's http_recon helper. The helper is in the package but not bound to any agent at 6b15092d or v2.2.2, so expect it only from forks or plugins",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon/tools/network/protocols.py#L84",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Decepticon operators",
-        "framework": "decepticon",
-        "ioc_type": "user_agent",
-        "reported": "2026-11-20",
-        "reporter": "ThreatDefence review of the Decepticon source code",
-        "review_by": ""
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "waf_attack_signatures",
   "description": "High-signal inbound AI attack WAF signatures (MALICIOUS tier)",
-  "generated_at": "2026-12-29T13:33:50+08:00",
+  "generated_at": "2026-12-29T14:06:22+08:00",
   "count": 223,
   "items": [
     {
@@ -3439,9 +3439,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -3507,9 +3505,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -3750,9 +3746,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -4563,9 +4557,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -5037,8 +5029,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "HexStrike operators",
@@ -5393,8 +5384,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "Cairn operators",
@@ -7032,9 +7022,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -8326,9 +8314,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",
@@ -10435,9 +10421,7 @@
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
-        "threatdefence-waf-signatures",
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
+        "threatdefence-waf-signatures"
       ],
       "extra": {
         "actor": "ARTEX operators",

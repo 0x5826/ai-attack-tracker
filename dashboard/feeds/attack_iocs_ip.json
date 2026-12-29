@@ -2,8 +2,8 @@
   "schema_version": "3.0",
   "feed": "attack_iocs_ip",
   "description": "Observed AI attack framework source/infrastructure IP addresses & CIDRs",
-  "generated_at": "2026-12-29T13:33:50+08:00",
-  "count": 281,
+  "generated_at": "2026-12-29T14:06:22+08:00",
+  "count": 227,
   "items": [
     {
       "fp_id": "AISIG-IP-00D6101F",
@@ -138,48 +138,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-034EFDB8",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "213.136.83.197",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "LLM gateway for the bots (Contabo)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.threatdown.com/blog/carbonato/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Carbonato Docker botnet (Costa Rica, assessed)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "ThreatDown",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-0396E3D8",
       "entity_name": "clpz [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -215,48 +173,6 @@
         "reported": "2026-12-09",
         "reporter": "Private incident response",
         "review_by": "2027-06-07"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-044E6959",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "104.234.26.163",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "C2 for payload delivery and the CyberStrikeAI Linux beacon",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://securelist.com/cyberstrikeai-attacks/121715/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CyberStrikeAI attacks on education organizations (Africa, Latin America)",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "Kaspersky",
-        "review_by": "2027-05-01"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
@@ -306,46 +222,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-062AE05C",
-      "entity_name": "Agentic Attack IOC [ipv4] (Amazon Threat Intelligence)",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "104.28.219.97",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
-      "noise_guard": "上游建议动作=monitor，置信度=LOW",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Amazon Threat Intelligence",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-068DE3DC",
@@ -478,90 +354,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-08802E4B",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "38.54.56.121",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "AI-agent attack source on Japanese sites confirmed by Scutum's WAF, Oct 10-14, 2026. Not attributed to Cairn specifically",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.scutum.jp/information/waf_tech_blog/2026/10/waf-blog-085.html",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Japanese breach wave AI-agent operators",
-        "framework": "cairn",
-        "ioc_type": "ipv4",
-        "reported": "2026-10-14",
-        "reporter": "Scutum (BitForest) WAF Tech Blog",
-        "review_by": "2027-04-12"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-08961A11",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "43.240.29.11",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "CyberStrikeAI console (CN=CyberStrikeAI certificate, title CyberStrikeAI, port 8080) and source of every AWS API call in an intrusion that used eight AWS identities across four accounts, Sep 30 to Oct 16, 2026 (AS133199, Hong Kong)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "AI-run AWS intrusion from a CyberStrikeAI server",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Elastic Security Labs",
-        "review_by": "2027-05-12"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-09210790",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -648,48 +440,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-0A4CF15A",
-      "entity_name": "pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "23.226.135.117",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed PentAGI console renamed xhackai, port 8443. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-0A5AF878",
@@ -954,50 +704,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-11C2638C",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "64.83.41.91",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-11F62D77",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -1168,48 +874,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-IP-160F10C7",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "118.107.222.232",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Same CN=www certificate family as the staging server; AS55720, Malaysia",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Hermes operator against Thailand's Ministry of Finance (Hades, VShell)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-07-23",
-        "reporter": "Hunt.io",
-        "review_by": "2027-01-19"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-173382BB",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -1342,48 +1006,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-1C580A4E",
-      "entity_name": "pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "124.223.104.170",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed PentAGI console, port 8443. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-1FC5A161",
       "entity_name": "cairn [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -1512,92 +1134,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-2299BFE2",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "45.204.71.197",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-242E15B4",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "202.181.27.115",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Hades Linux C2 on 12443; AS134196, Hong Kong",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Hermes operator against Thailand's Ministry of Finance (Hades, VShell)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-07-23",
-        "reporter": "Hunt.io",
-        "review_by": "2027-01-19"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-2449A186",
@@ -1902,48 +1438,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-2CB49F60",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "38.76.169.207",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed CyberStrikeAI workspace served on TCP 8010 (/CyberStrikeAI/data/conversations.db) after a session of 221 tool runs with the approval gate turned off, Nov 16, 2026. The operator and authorization are unknown",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://huntback.io/blog/inside-cyberstrikeai-221-tool-executions-disabled-approval-gate",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CyberStrikeAI operators",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-17",
-        "reporter": "Huntback",
-        "review_by": "2027-05-16"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-2CD85DBF",
@@ -2254,48 +1748,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-366C280A",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "45.79.183.61",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "C2 hub (Linode)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.threatdown.com/blog/carbonato/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Carbonato Docker botnet (Costa Rica, assessed)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "ThreatDown",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-36AB550C",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -2385,7 +1837,7 @@
     },
     {
       "fp_id": "AISIG-IP-3783C398",
-      "entity_name": "artex [ipv4]",
+      "entity_name": "Agentic Attack IOC [ipv4] (Wiz Research (via ThreatDefence))",
       "category": "AI_ATTACK_INFRA",
       "feature_type": "IP_ADDR",
       "match_mode": "exact",
@@ -2404,13 +1856,12 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Attacks on IT and software vendors",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
+      "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
+      "source_id": "stop-artex-iocs",
       "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
       "sources": [
-        "threatdefence-agentic-iocs",
         "stop-artex-iocs"
       ],
       "extra": {
@@ -2418,14 +1869,14 @@
         "framework": "artex",
         "ioc_type": "ipv4",
         "reported": "2026-10-22",
-        "reporter": "Wiz Research",
+        "reporter": "Wiz Research (via ThreatDefence)",
         "review_by": "2027-04-20",
         "upstream_action": "vet-then-block"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:06:22+08:00",
+      "updated_at": "2026-12-29T14:06:22+08:00"
     },
     {
       "fp_id": "AISIG-IP-37BE206C",
@@ -3032,92 +2483,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-4185853E",
-      "entity_name": "artex pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "51.158.154.152",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "artex pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-421F5550",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "103.97.0.57",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "SSH client of the Hermes environment, connecting to 43.246.208.207; AS133073, Hong Kong",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Hermes operator against Thailand's Ministry of Finance (Hades, VShell)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-07-23",
-        "reporter": "Hunt.io",
-        "review_by": "2027-01-19"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-42FE16B4",
       "entity_name": "clpz [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -3286,46 +2651,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-446E23B9",
-      "entity_name": "Agentic Attack IOC [ipv4] (Amazon Threat Intelligence)",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "104.28.251.99",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
-      "noise_guard": "上游建议动作=monitor，置信度=LOW",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Amazon Threat Intelligence",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-451E989B",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -3414,134 +2739,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-474D42DE",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "186.240.202.69",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-482C0653",
-      "entity_name": "pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "45.142.193.132",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Orchestration host of a PaperCut exploitation operator; presented a PentAGI CA certificate on port 33333 from April 7 to July 6, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://hunt.io/blog/papercut-attacker-ai-toolkit-exploit-code-second-rce",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "PaperCut exploitation operator (Hunt.io)",
-        "framework": "pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-10-15",
-        "reporter": "Hunt.io",
-        "review_by": "2027-04-13"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-482E4BDC",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "43.240.29.33",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "CyberStrikeAI console in the same /24 serving the same certificate as 43.240.29.11; not seen in the AWS activity",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "AI-run AWS intrusion from a CyberStrikeAI server",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Elastic Security Labs",
-        "review_by": "2027-05-12"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-49101253",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -3584,48 +2781,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-4D67AEF8",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "185.196.220.130",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "AI-agent attack source on Japanese sites confirmed by Scutum's WAF, Oct 10-14, 2026. Not attributed to Cairn specifically",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.scutum.jp/information/waf_tech_blog/2026/10/waf-blog-085.html",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Japanese breach wave AI-agent operators",
-        "framework": "cairn",
-        "ioc_type": "ipv4",
-        "reported": "2026-10-14",
-        "reporter": "Scutum (BitForest) WAF Tech Blog",
-        "review_by": "2027-04-12"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-4E061F92",
@@ -3672,92 +2827,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-50A9D468",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "158.220.114.59",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "CyberStrikeAI console seen by ONYPHE (favicon SHA-256 and title match). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://github.com/D4-project/Plum-Antibodies/issues/530",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CyberStrikeAI operators",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-20",
-        "reporter": "D4 Project Plum",
-        "review_by": "2027-05-19"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-50BFE0FD",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "192.163.172.91",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-5177196C",
       "entity_name": "Agentic Attack IOC [ipv4] (Amazon Threat Intelligence)",
       "category": "AI_ATTACK_INFRA",
@@ -3796,48 +2865,6 @@
       "first_seen": "2026-12-29T11:16:52+08:00",
       "last_verified": "2026-12-29T12:26:04+08:00",
       "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-518AA958",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "192.236.229.229",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "AI-agent attack source on Japanese sites confirmed by Scutum's WAF, Oct 10-14, 2026. Not attributed to Cairn specifically",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.scutum.jp/information/waf_tech_blog/2026/10/waf-blog-085.html",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Japanese breach wave AI-agent operators",
-        "framework": "cairn",
-        "ioc_type": "ipv4",
-        "reported": "2026-10-14",
-        "reporter": "Scutum (BitForest) WAF Tech Blog",
-        "review_by": "2027-04-12"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-51F52822",
@@ -4060,50 +3087,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-5981AED3",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "149.104.29.60",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-5A9BDBD2",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -4234,48 +3217,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-5EFC4E61",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "190.211.124.187",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Reverse SSH tunnel sink, AS262145 Costa Rica",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.threatdown.com/blog/carbonato/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Carbonato Docker botnet (Costa Rica, assessed)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "ThreatDown",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-5F7CE028",
@@ -4492,48 +3433,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-63ABADD3",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "199.247.25.25",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "AIA0002 staging server",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://norforge.com/blog/inside_cairn",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "NorForge AIA0002 (English-language, card and crypto theft)",
-        "framework": "cairn",
-        "ioc_type": "ipv4",
-        "reported": "2026-10-19",
-        "reporter": "NorForge",
-        "review_by": "2027-04-17"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-65B18A71",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -4576,48 +3475,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-65F4F2A8",
-      "entity_name": "cairn strix hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "213.21.239.62",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "C2",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
-        "framework": "cairn strix hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "Gambit Security",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-669B501D",
@@ -4706,48 +3563,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-676E241F",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "43.240.29.28",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "CyberStrikeAI console in the same /24 serving the same certificate as 43.240.29.11; not seen in the AWS activity",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "AI-run AWS intrusion from a CyberStrikeAI server",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Elastic Security Labs",
-        "review_by": "2027-05-12"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-6785C683",
@@ -5274,92 +4089,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-6E7E2212",
-      "entity_name": "artex pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "84.247.152.233",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "artex pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-7029FC9C",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "213.136.79.115",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Beacon and reverse shell, ports 8080 and 4444 (Contabo)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.threatdown.com/blog/carbonato/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Carbonato Docker botnet (Costa Rica, assessed)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "ThreatDown",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-734A5FDD",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -5752,48 +4481,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-7B5BB1DC",
-      "entity_name": "pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "23.95.170.215",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed PentAGI console, port 8443. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-7C95A09E",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -5926,48 +4613,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-818D3CB6",
-      "entity_name": "pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "82.25.190.221",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed PentAGI console, port 8443. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-81C19050",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -6010,46 +4655,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-82E1EA75",
-      "entity_name": "Agentic Attack IOC [ipv4] (Unit 42)",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "152.233.51.12",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
-      "noise_guard": "上游建议动作=monitor，置信度=LOW",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "ipv4",
-        "reported": "2026-10-30",
-        "reporter": "Unit 42",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-82E80763",
@@ -6184,50 +4789,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-84BB06BC",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "45.199.130.20",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-84C2B786",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -6314,48 +4875,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-864C2443",
-      "entity_name": "cairn strix hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "172.245.224.188",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "C2",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
-        "framework": "cairn strix hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "Gambit Security",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-87223FDD",
@@ -6565,48 +5084,6 @@
         "reported": "2026-12-09",
         "reporter": "Private incident response",
         "review_by": "2027-06-07"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-8A6B7233",
-      "entity_name": "pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "119.45.26.102",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed renamed PentAGI console, port 18089. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
@@ -7098,48 +5575,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-94936025",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "43.246.208.207",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Staging server with open directories (Hermes results, Hades and VShell builds), VShell C2 on 21083, Hades Windows C2 on 443, Hermes web UI on 8878; AS132883 TOPIDC, Hong Kong",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Hermes operator against Thailand's Ministry of Finance (Hades, VShell)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-07-23",
-        "reporter": "Hunt.io",
-        "review_by": "2027-01-19"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-9579C2D5",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -7221,50 +5656,6 @@
         "reporter": "Microsoft",
         "review_by": "2027-04-19",
         "upstream_action": "vet-then-block"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-99F2A7A4",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "64.83.42.68",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
@@ -7532,46 +5923,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-A6A14FA9",
-      "entity_name": "Agentic Attack IOC [ipv4] (Amazon Threat Intelligence)",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "104.28.251.98",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
-      "noise_guard": "上游建议动作=monitor，置信度=LOW",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Amazon Threat Intelligence",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-A813D211",
@@ -8049,7 +6400,7 @@
     },
     {
       "fp_id": "AISIG-IP-B44474A2",
-      "entity_name": "artex [ipv4]",
+      "entity_name": "Agentic Attack IOC [ipv4] (Arctic Wolf Labs (via ThreatDefence))",
       "category": "AI_ATTACK_INFRA",
       "feature_type": "IP_ADDR",
       "match_mode": "exact",
@@ -8068,13 +6419,12 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "AntiFox console on Alibaba Cloud, source of IIS web shell activity and AWS enumeration that read a production secret",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
+      "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
+      "source_id": "stop-artex-iocs",
       "source_url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md",
       "sources": [
-        "threatdefence-agentic-iocs",
         "stop-artex-iocs"
       ],
       "extra": {
@@ -8082,14 +6432,14 @@
         "framework": "artex",
         "ioc_type": "ipv4",
         "reported": "2026-11-10",
-        "reporter": "Arctic Wolf Labs",
+        "reporter": "Arctic Wolf Labs (via ThreatDefence)",
         "review_by": "2027-05-09",
         "upstream_action": "vet-then-block"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:06:22+08:00",
+      "updated_at": "2026-12-29T14:06:22+08:00"
     },
     {
       "fp_id": "AISIG-IP-B478010C",
@@ -8132,50 +6482,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-B5204A6C",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "134.175.236.45",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
       "fp_id": "AISIG-IP-B5B6DA56",
@@ -8354,46 +6660,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-B6B021CB",
-      "entity_name": "Agentic Attack IOC [ipv4] (Unit 42)",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "103.100.158.103",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
-      "noise_guard": "上游建议动作=monitor，置信度=LOW",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "ipv4",
-        "reported": "2026-10-30",
-        "reporter": "Unit 42",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-B6CEB456",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -8520,50 +6786,6 @@
       "first_seen": "2026-12-29T11:16:52+08:00",
       "last_verified": "2026-12-29T12:26:04+08:00",
       "updated_at": "2026-12-29T12:26:04+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-B788EEF7",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "18.216.44.64",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
       "fp_id": "AISIG-IP-B79363D8",
@@ -8779,50 +7001,6 @@
         "reporter": "FBI PSA I-120526-PSA",
         "review_by": "2027-06-03",
         "upstream_action": "vet-then-block"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-BD7DA9AA",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "103.244.149.40",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
@@ -9180,94 +7358,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-C6EFE53B",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "192.163.172.90",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-C9762745",
-      "entity_name": "artex pentagi [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "1.14.104.208",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "Unattributed console operators",
-        "framework": "artex pentagi",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "RST Cloud",
-        "review_by": "2027-05-01",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-CAF2C297",
       "entity_name": "clpz [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -9431,50 +7521,6 @@
         "reporter": "CrowdStrike",
         "review_by": "2027-04-05",
         "upstream_action": "vet-then-block"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-CCD79D75",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "186.240.202.78",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
@@ -10360,48 +8406,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-DA66E671",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "199.247.27.2",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "AIA0002 staging server",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://norforge.com/blog/inside_cairn",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "NorForge AIA0002 (English-language, card and crypto theft)",
-        "framework": "cairn",
-        "ioc_type": "ipv4",
-        "reported": "2026-10-19",
-        "reporter": "NorForge",
-        "review_by": "2027-04-17"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-DB140697",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -10444,48 +8448,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-DBE0DA1F",
-      "entity_name": "hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "91.99.195.164",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "fsociety-era C2 (Hetzner)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://www.threatdown.com/blog/carbonato/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Carbonato Docker botnet (Costa Rica, assessed)",
-        "framework": "hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "ThreatDown",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-DC7678B0",
@@ -10916,48 +8878,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-E8426224",
-      "entity_name": "cairn strix hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "155.254.22.215",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Staging and command server, AI console",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
-        "framework": "cairn strix hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "Gambit Security",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-E8CCBE12",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -11044,48 +8964,6 @@
       "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
-      "fp_id": "AISIG-IP-EAC54528",
-      "entity_name": "cyberstrikeai [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "185.186.245.144",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "C2 for the CyberStrikeAI Windows beacon and target of the p1.ps1 reverse shell on port 5501",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://securelist.com/cyberstrikeai-attacks/121715/",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "CyberStrikeAI attacks on education organizations (Africa, Latin America)",
-        "framework": "cyberstrikeai",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-02",
-        "reporter": "Kaspersky",
-        "review_by": "2027-05-01"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-EAD3978D",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -11128,48 +9006,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:52+08:00",
       "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-EBE174F9",
-      "entity_name": "cairn strix hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "209.126.4.170",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "DNS exfiltration, catch-all mail, HTTP listeners",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
-        "framework": "cairn strix hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "Gambit Security",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
     },
     {
       "fp_id": "AISIG-IP-EC3861D2",
@@ -11217,7 +9053,7 @@
     },
     {
       "fp_id": "AISIG-IP-ECE2CF8E",
-      "entity_name": "artex [ipv4]",
+      "entity_name": "Agentic Attack IOC [ipv4] (Wiz Research (via ThreatDefence))",
       "category": "AI_ATTACK_INFRA",
       "feature_type": "IP_ADDR",
       "match_mode": "exact",
@@ -11236,13 +9072,12 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Attacks on IT and software vendors",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
+      "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
+      "source_id": "stop-artex-iocs",
       "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
       "sources": [
-        "threatdefence-agentic-iocs",
         "stop-artex-iocs"
       ],
       "extra": {
@@ -11250,18 +9085,18 @@
         "framework": "artex",
         "ioc_type": "ipv4",
         "reported": "2026-10-22",
-        "reporter": "Wiz Research",
+        "reporter": "Wiz Research (via ThreatDefence)",
         "review_by": "2027-04-20",
         "upstream_action": "vet-then-block"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:06:22+08:00",
+      "updated_at": "2026-12-29T14:06:22+08:00"
     },
     {
       "fp_id": "AISIG-IP-ED320088",
-      "entity_name": "artex [ipv4]",
+      "entity_name": "Agentic Attack IOC [ipv4] (Arctic Wolf Labs (via ThreatDefence))",
       "category": "AI_ATTACK_INFRA",
       "feature_type": "IP_ADDR",
       "match_mode": "exact",
@@ -11280,13 +9115,12 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "AntiFox console on Alibaba Cloud, source of IIS web shell activity and AWS enumeration that read a production secret",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
+      "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
+      "source_id": "stop-artex-iocs",
       "source_url": "https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md",
       "sources": [
-        "threatdefence-agentic-iocs",
         "stop-artex-iocs"
       ],
       "extra": {
@@ -11294,14 +9128,14 @@
         "framework": "artex",
         "ioc_type": "ipv4",
         "reported": "2026-11-10",
-        "reporter": "Arctic Wolf Labs",
+        "reporter": "Arctic Wolf Labs (via ThreatDefence)",
         "review_by": "2027-05-09",
         "upstream_action": "vet-then-block"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T14:06:22+08:00",
+      "updated_at": "2026-12-29T14:06:22+08:00"
     },
     {
       "fp_id": "AISIG-IP-EF605B68",
@@ -11524,48 +9358,6 @@
       "updated_at": "2026-12-29T11:16:52+08:00"
     },
     {
-      "fp_id": "AISIG-IP-F6C40E9C",
-      "entity_name": "cairn strix hermes [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "172.245.89.137",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "HUNT",
-      "description": "Skimmer host",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
-      "sources": [
-        "threatdefence-agentic-iocs"
-      ],
-      "extra": {
-        "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
-        "framework": "cairn strix hermes",
-        "ioc_type": "ipv4",
-        "reported": "2026-09-22",
-        "reporter": "Gambit Security",
-        "review_by": "2027-03-21"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
       "fp_id": "AISIG-IP-F6C79D29",
       "entity_name": "artex [ipv4]",
       "category": "AI_ATTACK_INFRA",
@@ -11650,46 +9442,6 @@
       "first_seen": "2026-12-29T11:16:50+08:00",
       "last_verified": "2026-12-29T11:16:50+08:00",
       "updated_at": "2026-12-29T11:16:50+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-F73CEEF2",
-      "entity_name": "Agentic Attack IOC [ipv4] (Amazon Threat Intelligence)",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "104.28.225.223",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
-      "noise_guard": "上游建议动作=monitor，置信度=LOW",
-      "source_id": "stop-artex-iocs",
-      "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
-      "sources": [
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Amazon Threat Intelligence",
-        "upstream_action": "monitor"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T12:26:04+08:00",
-      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-F79D5E4A",
@@ -11905,50 +9657,6 @@
         "reporter": "FBI PSA I-120526-PSA",
         "review_by": "2027-06-03",
         "upstream_action": "vet-then-block"
-      },
-      "status": "ACTIVE",
-      "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
-    },
-    {
-      "fp_id": "AISIG-IP-FA367009",
-      "entity_name": "artex [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "match_mode": "exact",
-      "pattern": "38.76.182.7",
-      "log_sources": [
-        "WAF_ACCESS",
-        "PROXY_DNS",
-        "NDR_HTTP"
-      ],
-      "intent_tier": "DUAL_USE",
-      "confidence": "LOW",
-      "fp_risk": "HIGH",
-      "mitre_attack": [
-        "T1595"
-      ],
-      "mitre_atlas": [
-        "AML.T0048"
-      ],
-      "soc_action": "ENRICH",
-      "description": "Exposed AntiFox console (sample list). An exposed console is not proof of malicious use",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
-      "source_id": "threatdefence-agentic-iocs",
-      "source_url": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "sources": [
-        "threatdefence-agentic-iocs",
-        "stop-artex-iocs"
-      ],
-      "extra": {
-        "actor": "AntiFox console operators",
-        "framework": "artex",
-        "ioc_type": "ipv4",
-        "reported": "2026-11-13",
-        "reporter": "Threat Landscape",
-        "review_by": "2027-05-12",
-        "upstream_action": "monitor"
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
