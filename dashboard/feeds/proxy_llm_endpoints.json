@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "proxy_llm_endpoints",
   "description": "Proxy / DNS / NDR AI attack URLs, domains, exploit paths, headers & ports",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 523,
   "items": [
     {
@@ -7773,7 +7773,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of Vigilo's grey-box soft-404 baseline path /vgl-<8 hex> at the site root. Only meaningful with the 8 hex characters",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短路径易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/certeu/vigilo/blob/82c2d353abe6b6e639a958a3e719a8efb9f43ff3/src/greybox_web/tools/exposure.py#L134",
       "sources": [
@@ -7781,6 +7781,7 @@
       ],
       "extra": {
         "actor": "Vigilo operators",
+        "downgraded_reason": "short_path",
         "framework": "vigilo",
         "ioc_type": "uri_string",
         "reported": "2026-11-25",
@@ -7789,8 +7790,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-56882966",
@@ -8904,7 +8905,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Sandcat implant check-in path on the Incalmo C2, POST every 3 seconds with a base64 JSON body (agent_routes.py:31-92). Caldera uses the same path; common word, use with the answer prefix eyJwYXciOiAi",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短路径易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/c2server/routes/agent_routes.py#L31",
       "sources": [
@@ -8912,6 +8913,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "short_path",
         "framework": "incalmo",
         "ioc_type": "uri_string",
         "reported": "2026-11-02",
@@ -8920,8 +8922,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-B2FEA004",
@@ -11852,7 +11854,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the numasec API server (numasec serve, numasec acp), on 127.0.0.1 unless --hostname or --mdns is given; a random port if 4096 is taken. The same default as OpenCode and its other forks: use only with a numasec response fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/server/adapter.bun.ts#L24",
       "sources": [
@@ -11860,6 +11862,7 @@
       ],
       "extra": {
         "actor": "numasec operators",
+        "downgraded_reason": "bare_port",
         "framework": "numasec pentestcode",
         "ioc_type": "port",
         "reported": "2026-05-08",
@@ -11868,8 +11871,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-03143F86",
@@ -11884,14 +11887,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Default ARTEX console port ARIA-X's console listens on 8787 too (01NGVI-QINGYI/ARIA-X config.py:135). Clearwing's sourcehunt webhook binds 0.0.0.0:8787 by default (Lazarus-AI-OSS/clearwing).",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://censys.com/blog/artex-agentic-asbestos/",
       "sources": [
@@ -11900,6 +11903,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "bare_port",
         "framework": "artex aria-x clearwing",
         "ioc_type": "port",
         "reported": "2026-11-05",
@@ -11909,8 +11913,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-061E8653",
@@ -11932,7 +11936,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Port of the operator bridge in BreachWeave's skills: NPS file downloads (/files/...) and cascaded npc connections",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/m-sec-org/BreachWeave/blob/bc2d9502a2625c5ef354adc30243bd091341cc51/packages/core/src/config/skills/builtin/intranet-pentest/SKILL.md#L416",
       "sources": [
@@ -11940,6 +11944,7 @@
       ],
       "extra": {
         "actor": "BreachWeave operators",
+        "downgraded_reason": "bare_port",
         "framework": "breachweave",
         "ioc_type": "port",
         "reported": "2026-10-09",
@@ -11948,8 +11953,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-0AAC7BFD",
@@ -11971,7 +11976,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Langfuse web port the Cyber-AutoAgent compose file publishes on 0.0.0.0, with the seeded login admin@cyber-autoagent.com / changeme. Any Langfuse uses it: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/westonbrown/Cyber-AutoAgent/blob/54897ff91d16ed05bacfb9b96526021d7aaa3026/docker/docker-compose.yml#L118",
       "sources": [
@@ -11979,6 +11984,7 @@
       ],
       "extra": {
         "actor": "Cyber-AutoAgent operators",
+        "downgraded_reason": "bare_port",
         "framework": "cyber-autoagent",
         "ioc_type": "port",
         "reported": "2025-11-29",
@@ -11987,8 +11993,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-19BCE00A",
@@ -12010,7 +12016,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the LazyOwn MCP server in SSE mode (skills/lazyown_mcp.py --sse), bound to 127.0.0.1",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/skills/lazyown_mcp.py#L1045",
       "sources": [
@@ -12018,6 +12024,7 @@
       ],
       "extra": {
         "actor": "LazyOwn operators",
+        "downgraded_reason": "bare_port",
         "framework": "lazyown",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -12026,8 +12033,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-246286CB",
@@ -12049,7 +12056,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the Arize Phoenix trace UI Sage starts with no login (main.py:114, README.md:1016). TensorBoard and every other Phoenix use the same port; context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/MythicAgents/sage/blob/cbff42f0abc54d3c64b40d3a71cffce01a057023/Payload_Type/sage/main.py#L114",
       "sources": [
@@ -12057,6 +12064,7 @@
       ],
       "extra": {
         "actor": "Sage operators",
+        "downgraded_reason": "bare_port",
         "framework": "sage-mythic",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -12065,8 +12073,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-29D236BB",
@@ -12088,7 +12096,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Temporal Web UI that Shannon publishes on 127.0.0.1:8233; it lists every scan with its target (docker-compose.yml:12). Temporal's own default port: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/KeygraphHQ/shannon/blob/3760d2f9df9f3afa374a8eb2473adadfbf9ed991/docker-compose.yml#L12",
       "sources": [
@@ -12096,6 +12104,7 @@
       ],
       "extra": {
         "actor": "Shannon operators",
+        "downgraded_reason": "bare_port",
         "framework": "shannon",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -12104,8 +12113,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-331889C6",
@@ -12127,7 +12136,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default Xalgorix dashboard port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -12135,6 +12144,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "bare_port",
         "framework": "xalgorix",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -12143,8 +12153,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-3C2B10EB",
@@ -12166,7 +12176,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "MinIO console port the Cyber-AutoAgent compose file publishes on all interfaces (S3 API on 9090), login minio / miniosecret. Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/westonbrown/Cyber-AutoAgent/blob/54897ff91d16ed05bacfb9b96526021d7aaa3026/docker/docker-compose.yml#L340",
       "sources": [
@@ -12174,6 +12184,7 @@
       ],
       "extra": {
         "actor": "Cyber-AutoAgent operators",
+        "downgraded_reason": "bare_port",
         "framework": "cyber-autoagent",
         "ioc_type": "port",
         "reported": "2025-11-29",
@@ -12182,8 +12193,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-5A005CE1",
@@ -12205,7 +12216,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Caido proxy port inside the Strix sandbox (containers/docker-entrypoint.sh)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/usestrix/strix",
       "sources": [
@@ -12213,6 +12224,7 @@
       ],
       "extra": {
         "actor": "Strix operators",
+        "downgraded_reason": "bare_port",
         "framework": "strix",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -12221,8 +12233,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-5F9DA4B3",
@@ -12244,7 +12256,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the sapper-v2 board (sapper view --serve --port). Many other services use it; the one exposed board seen in November 2026 used 2333. Context only Nebula's headless core defaults to 8765 (BerylliumSec/nebula).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/N1nEmAn/sapper-v2/blob/7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb/lib/sapper.py#L4549-L4551",
       "sources": [
@@ -12252,6 +12264,7 @@
       ],
       "extra": {
         "actor": "sapper-v2 operators",
+        "downgraded_reason": "bare_port",
         "framework": "sapper-v2 pentest-ai cyber-harness nebula",
         "ioc_type": "port",
         "reported": "2026-11-11",
@@ -12260,8 +12273,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-61A7EDBA",
@@ -12283,7 +12296,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Hermes dashboard default port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/NousResearch/hermes-agent",
       "sources": [
@@ -12291,6 +12304,7 @@
       ],
       "extra": {
         "actor": "Hermes Agent operators",
+        "downgraded_reason": "bare_port",
         "framework": "hermes",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -12299,8 +12313,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-630148CE",
@@ -12315,14 +12329,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Default port of the ARTEX recording MITM proxy (go-mitmproxy), unauthenticated, on every interface in the Docker image. AntiFox keeps it on 8788 (cmd/antifox/main.go:62); Threat Landscape found it exposed",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -12331,6 +12345,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "bare_port",
         "framework": "artex",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -12340,8 +12355,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-65613B06",
@@ -12363,7 +12378,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Decepticon sandbox daemon port inside the sandbox container (SANDBOX_DAEMON_PORT)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon_sandbox/server/__main__.py#L26",
       "sources": [
@@ -12371,6 +12386,7 @@
       ],
       "extra": {
         "actor": "Decepticon operators",
+        "downgraded_reason": "bare_port",
         "framework": "decepticon pentesterflow",
         "ioc_type": "port",
         "reported": "2026-11-20",
@@ -12379,8 +12395,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-66BA7382",
@@ -12402,7 +12418,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Agent Zero web UI port in the stock compose file (docker/run/docker-compose.yml)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/agent0ai/agent-zero",
       "sources": [
@@ -12410,6 +12426,7 @@
       ],
       "extra": {
         "actor": "Agent Zero operators",
+        "downgraded_reason": "bare_port",
         "framework": "agent-zero",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -12418,8 +12435,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-6D676F45",
@@ -12441,7 +12458,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of its Hunt Dashboard (Python http.server, no auth, bound to 127.0.0.1 unless --host is set). Use with the title or footer",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/awarexone/Agentic-Bug-Hunter/blob/82f4512ec432765297c36e6b3ef7dc3fe5a58be2/bughunter/tools/hunt_dashboard.py#L575",
       "sources": [
@@ -12449,6 +12466,7 @@
       ],
       "extra": {
         "actor": "Agentic Bug Hunter operators",
+        "downgraded_reason": "bare_port",
         "framework": "agentic-bug-hunter",
         "ioc_type": "port",
         "reported": "2026-11-12",
@@ -12457,8 +12475,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-751A82D1",
@@ -12480,7 +12498,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "DarkMoon MCP server port (streamable HTTP, /mcp, no authentication), on 127.0.0.1 inside the opencode container by default. Common port, use only with the response fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/entrypoint-opencode.sh#L161",
       "sources": [
@@ -12488,6 +12506,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "bare_port",
         "framework": "darkmoon",
         "ioc_type": "port",
         "reported": "2026-11-22",
@@ -12496,8 +12515,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-84EE9361",
@@ -12519,7 +12538,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default CyberStrikeAI console port, HTTPS with a self-signed certificate on 0.0.0.0 (config.example.yaml) CHYing-agent's dashboard binds 0.0.0.0:8080 with no login (yhy0/CHYing-agent).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -12527,6 +12546,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "bare_port",
         "framework": "cyberstrikeai chying-agent cyber-harness",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -12535,8 +12555,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-8DD1F745",
@@ -12558,7 +12578,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "HexStrike server port, bound to 0.0.0.0 regardless of HEXSTRIKE_HOST (hexstrike_server.py:98,17289). Common port, use only with the /health fingerprint Incalmo's Flask C2 server is published on 0.0.0.0:8888 with no auth (cylabcyberautonomy/Incalmo docker-compose.yml:41).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0x4m4/hexstrike-ai",
       "sources": [
@@ -12566,6 +12586,7 @@
       ],
       "extra": {
         "actor": "HexStrike operators",
+        "downgraded_reason": "bare_port",
         "framework": "hexstrike nyxstrike hexstrike-redteam incalmo pentest-ai",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -12574,8 +12595,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-8DEA1F60",
@@ -12597,7 +12618,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "VulnBot Streamlit knowledge base page, bound to 0.0.0.0 (config/config.py:54); Streamlit's default port, shared with every Streamlit app",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/KHenryAegis/VulnBot/blob/9a12effa43e265e7278d678b3cd42037d0fecac6/config/config.py#L54",
       "sources": [
@@ -12605,6 +12626,7 @@
       ],
       "extra": {
         "actor": "VulnBot operators",
+        "downgraded_reason": "bare_port",
         "framework": "vulnbot",
         "ioc_type": "port",
         "reported": "2026-11-08",
@@ -12613,8 +12635,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-A320A655",
@@ -12636,7 +12658,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Virga MCP Streamable HTTP server, bound to every interface in the shipped config with no authentication (configs/server.yaml:31)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/r74tech/virga/blob/43773ffea07dc2381cd6730de5521fbf4ceca069/configs/server.yaml#L31",
       "sources": [
@@ -12644,6 +12666,7 @@
       ],
       "extra": {
         "actor": "Virga operators",
+        "downgraded_reason": "bare_port",
         "framework": "virga",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -12652,8 +12675,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-A6D6792E",
@@ -12675,7 +12698,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default c2_port of the LazyOwn C2 web UI, operator API and HTTP beacon listener (payload.json, docker-compose.yml). Common port, use only with the page fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/payload.example.json#L21",
       "sources": [
@@ -12683,6 +12706,7 @@
       ],
       "extra": {
         "actor": "LazyOwn operators",
+        "downgraded_reason": "bare_port",
         "framework": "lazyown",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -12691,8 +12715,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-AECC27E3",
@@ -12714,7 +12738,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Virga MCP SSE server, bound to every interface in the shipped config with no authentication (configs/server.yaml:28)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/r74tech/virga/blob/43773ffea07dc2381cd6730de5521fbf4ceca069/configs/server.yaml#L28",
       "sources": [
@@ -12722,6 +12746,7 @@
       ],
       "extra": {
         "actor": "Virga operators",
+        "downgraded_reason": "bare_port",
         "framework": "virga",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -12730,8 +12755,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-AF35C17C",
@@ -12753,7 +12778,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "VulnBot knowledge base API port, bound to 0.0.0.0 on Linux and macOS (config/config.py:50-52). Also Langchain-Chatchat's API port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/KHenryAegis/VulnBot/blob/9a12effa43e265e7278d678b3cd42037d0fecac6/config/config.py#L52",
       "sources": [
@@ -12761,6 +12786,7 @@
       ],
       "extra": {
         "actor": "VulnBot operators",
+        "downgraded_reason": "bare_port",
         "framework": "vulnbot",
         "ioc_type": "port",
         "reported": "2026-11-08",
@@ -12769,8 +12795,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-B1013413",
@@ -12792,7 +12818,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the OpenHack v2 dashboard (Bun, bound to 127.0.0.1 only)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/openhackai/OpenHack/blob/f94e153c5e6cc55218692ff6827ca1ac4e17e6a9/src/server/index.ts#L80",
       "sources": [
@@ -12800,6 +12826,7 @@
       ],
       "extra": {
         "actor": "OpenHack operators",
+        "downgraded_reason": "bare_port",
         "framework": "openhack",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -12808,8 +12835,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-B107D65C",
@@ -12831,7 +12858,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of its MCP server (SSE at /sse and /message), bound to 127.0.0.1 unless external access is on (config/AgentSettings.kt:1305-1306). Other Burp MCP extensions are documented on the same port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/six2dez/burp-ai-agent/blob/b1738c0ef310faee85c59df45827555a6345376a/src/main/kotlin/com/six2dez/burp/aiagent/config/AgentSettings.kt#L1306",
       "sources": [
@@ -12839,6 +12866,7 @@
       ],
       "extra": {
         "actor": "Custom AI Agent operators",
+        "downgraded_reason": "bare_port",
         "framework": "burp-ai-agent",
         "ioc_type": "port",
         "reported": "2026-10-21",
@@ -12847,8 +12875,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-BBF39486",
@@ -12870,7 +12898,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "RedAmon agent API (uvicorn), published on every interface in the stock compose file. Common port, use only with the response fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -12878,6 +12906,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "bare_port",
         "framework": "redamon",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -12886,8 +12915,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-BC494F7E",
@@ -12909,7 +12938,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the Pentest Harness web UI and /api gateway, bound to 127.0.0.1. Common port, use only with the page fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/packages/bundle/web-app/cordis.patch.yml#L126",
       "sources": [
@@ -12917,6 +12946,7 @@
       ],
       "extra": {
         "actor": "Pentest Harness operators",
+        "downgraded_reason": "bare_port",
         "framework": "pentest-harness",
         "ioc_type": "port",
         "reported": "2026-09-11",
@@ -12925,8 +12955,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-C77013AA",
@@ -12948,7 +12978,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Loopback TCP port Ares binds as a host-wide lock while ntlmrelayx holds 445 and 80; seen only on the attack box (ares-tools/src/coercion.rs:722-760)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/dreadnode/ares/blob/786b2987bfeb08284b93802c3f533c54738e1e48/ares-tools/src/coercion.rs#L722-L760",
       "sources": [
@@ -12956,6 +12986,7 @@
       ],
       "extra": {
         "actor": "Ares operators",
+        "downgraded_reason": "bare_port",
         "framework": "ares",
         "ioc_type": "port",
         "reported": "2026-10-28",
@@ -12964,8 +12995,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-CCD9604D",
@@ -12987,7 +13018,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default AutoPT console port, bound on 0.0.0.0 (app.py:624). Flask's default port, so only context MCP Kali Server's API listens on 127.0.0.1:5000 by default and is documented with --ip 0.0.0.0 (Wh0am123/MCP-Kali-Server server.py:31).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/evenhu9/AutoPT/blob/e38e208612e15bce94c828c2eb919ab1171332d6/app.py#L624",
       "sources": [
@@ -12995,6 +13026,7 @@
       ],
       "extra": {
         "actor": "AutoPT operators",
+        "downgraded_reason": "bare_port",
         "framework": "autopt mcp-kali-server",
         "ioc_type": "port",
         "reported": "2026-04-18",
@@ -13003,8 +13035,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-D262335E",
@@ -13065,7 +13097,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "TLS port of the Alias gateway CAI uses for its default model and licence check (api.aliasrobotics.com:666). Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/util/llm_api_base.py#L8",
       "sources": [
@@ -13073,6 +13105,7 @@
       ],
       "extra": {
         "actor": "CAI operators",
+        "downgraded_reason": "bare_port",
         "framework": "cai",
         "ioc_type": "port",
         "reported": "2026-08-22",
@@ -13081,8 +13114,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-DED370A9",
@@ -13104,7 +13137,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default PentAGI console port (HTTPS); RST Cloud also sees clusters on 8666 and 8765",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/vxcontrol/pentagi",
       "sources": [
@@ -13112,6 +13145,7 @@
       ],
       "extra": {
         "actor": "PentAGI operators",
+        "downgraded_reason": "bare_port",
         "framework": "pentagi",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -13120,8 +13154,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-E151A2B6",
@@ -13143,7 +13177,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the Clearwing web UI and API (FastAPI on uvicorn, 127.0.0.1 unless --host is given)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/Lazarus-AI-OSS/clearwing/blob/08fe47d24d69b2f7352515f22b22d0f81be7ad15/clearwing/ui/commands/webui.py#L7",
       "sources": [
@@ -13151,6 +13185,7 @@
       ],
       "extra": {
         "actor": "Clearwing operators",
+        "downgraded_reason": "bare_port",
         "framework": "clearwing",
         "ioc_type": "port",
         "reported": "2026-11-24",
@@ -13159,8 +13194,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-E47C4DAD",
@@ -13182,7 +13217,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the camofox-browser REST server that Pentest Agent Suite drives as its stealth browser (localhost:9377). camofox-browser is a separate project with this default: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/docs/stealth-browsing.md#L7",
       "sources": [
@@ -13190,6 +13225,7 @@
       ],
       "extra": {
         "actor": "Pentest Agent Suite operators",
+        "downgraded_reason": "bare_port",
         "framework": "pentest-agent-suite",
         "ioc_type": "port",
         "reported": "2026-05-06",
@@ -13198,8 +13234,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-ED0261B5",
@@ -13221,7 +13257,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "TLS port of the Alias private package index CAI updates from (packages.aliasrobotics.com:664). Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/util_ext.py#L251",
       "sources": [
@@ -13229,6 +13265,7 @@
       ],
       "extra": {
         "actor": "CAI operators",
+        "downgraded_reason": "bare_port",
         "framework": "cai",
         "ioc_type": "port",
         "reported": "2026-08-22",
@@ -13237,8 +13274,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-F2655505",
@@ -13260,7 +13297,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default NeuroSploit web console port (NEUROSPLOIT_WEB_PORT), all interfaces. Also the default vite preview port: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/web/server.js#L160",
       "sources": [
@@ -13268,6 +13305,7 @@
       ],
       "extra": {
         "actor": "NeuroSploit operators",
+        "downgraded_reason": "bare_port",
         "framework": "neurosploit",
         "ioc_type": "port",
         "reported": "2026-11-24",
@@ -13276,8 +13314,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-F66FF1E4",
@@ -13299,7 +13337,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default Cairn server port; docker-compose publishes it on all interfaces. Common port, use only with the page fingerprint CAI's API backend (cai --api) listens on 127.0.0.1:8000 by default (aliasrobotics/cai src/cai/api/server.py:46). H-Pentest's FastAPI backend is published on 0.0.0.0:8000 by its compose file (hexian2001/H-Pentest docker-compose.yml). Nebul",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/oritera/Cairn",
       "sources": [
@@ -13307,6 +13345,7 @@
       ],
       "extra": {
         "actor": "Cairn operators",
+        "downgraded_reason": "bare_port",
         "framework": "cairn cai h-pentest nebula",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -13315,8 +13354,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-FE980818",
@@ -13338,7 +13377,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the 0security web console",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/commands/dashboard.ts#L101",
       "sources": [
@@ -13346,6 +13385,7 @@
       ],
       "extra": {
         "actor": "0security operators",
+        "downgraded_reason": "bare_port",
         "framework": "zerosecurity",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -13354,8 +13394,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-016826C2",
@@ -13825,7 +13865,7 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
@@ -13834,7 +13874,7 @@
       ],
       "soc_action": "HUNT",
       "description": "Exact user agent of numasec's page fetch tool when a Cloudflare challenge (403, cf-mitigated: challenge) blocked its first try with a Chrome 143 string. Short word: match the whole value",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/tool/webfetch.ts#L99",
       "sources": [
@@ -13842,6 +13882,7 @@
       ],
       "extra": {
         "actor": "numasec operators",
+        "downgraded_reason": "short_ua",
         "framework": "numasec",
         "ioc_type": "user_agent",
         "reported": "2026-05-08",
@@ -13850,8 +13891,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-0FAD7E46",
@@ -15855,7 +15896,7 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
@@ -15864,7 +15905,7 @@
       ],
       "soc_action": "HUNT",
       "description": "Exact User-Agent of the same Basic-auth check in AIScan builds (cyber-harness before September 15, 2026, up to v1.0.0-rc3). A bare product word: match the whole header",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/chainreactors/cyber-harness/blob/9c5037a03fd25a153928e432706c124ed27ba98e/tools/scan/http_auth.go#L48",
       "sources": [
@@ -15872,6 +15913,7 @@
       ],
       "extra": {
         "actor": "cyber-harness operators",
+        "downgraded_reason": "short_ua",
         "framework": "cyber-harness",
         "ioc_type": "user_agent",
         "reported": "2026-08-03",
@@ -15880,8 +15922,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-5EDFC881",
@@ -16067,18 +16109,18 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "intent_tier": "DUAL_USE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "HUNT",
       "description": "Exact User-Agent of the cyber-harness scan pipeline's Basic-auth check: a GET with Connection: close to a URL that spray found answering 401, followed by zombie password guessing against it when the answer is Basic. Go net/http client",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/scan/http_auth.go#L49",
       "sources": [
@@ -16086,6 +16128,7 @@
       ],
       "extra": {
         "actor": "cyber-harness operators",
+        "downgraded_reason": "short_ua",
         "framework": "cyber-harness",
         "ioc_type": "user_agent",
         "reported": "2026-11-25",
@@ -16094,8 +16137,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-66453BAB",
@@ -20432,18 +20475,18 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "intent_tier": "DUAL_USE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "HUNT",
       "description": "Exact user agent Mergen's webfetch tool retries with after a 403 with cf-mitigated: challenge (packages/mergen/src/tool/webfetch.ts:69-72). Upstream OpenCode sends opencode here",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72",
       "sources": [
@@ -20451,6 +20494,7 @@
       ],
       "extra": {
         "actor": "Mergen operators",
+        "downgraded_reason": "short_ua",
         "framework": "mergen",
         "ioc_type": "user_agent",
         "reported": "2026-09-21",
@@ -20459,8 +20503,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-D97EE979",

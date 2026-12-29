@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "edr_ai_tools",
   "description": "Confirmed EDR AI offensive tools, malware artifacts & local inference processes",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 394,
   "items": [
     {
@@ -3508,7 +3508,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Name Incalmo's lateral-movement, privilege-escalation and Metasploit prompts tell the model to save the Sandcat implant under (~/splunkd or /tmp/splunkd, run with -server <C2> -group red); the repository's example run shows /tmp/splunkd. Splunk's own daemon lives in <SPLUNK_HOME>/bin/",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "通用短文件名易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/core/actions/HighLevel/llm_agents/lateral_movement/preprompt.txt#L10",
       "sources": [
@@ -3516,6 +3516,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "generic_artifact",
         "framework": "incalmo",
         "ioc_type": "file_name",
         "reported": "2026-11-02",
@@ -3524,8 +3525,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-ART-368EC057",
@@ -10630,7 +10631,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "RedAI launcher: a TypeScript file with #!/usr/bin/env bun, linked as <prefix>/bin/redai by bun install -g, so the process is bun <...>/bin/redai. A short common word: pair with bun (package.json:6-8, src/tui/main.tsx:1)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "通用短文件名易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/package.json#L7",
       "sources": [
@@ -10638,6 +10639,7 @@
       ],
       "extra": {
         "actor": "RedAI operators",
+        "downgraded_reason": "generic_artifact",
         "framework": "redai",
         "ioc_type": "file_name",
         "reported": "2026-04-26",
@@ -10646,8 +10648,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-ART-AE826AD2",

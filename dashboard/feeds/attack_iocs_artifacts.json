@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "attack_iocs_artifacts",
   "description": "AI attack file paths, filenames, docker images, accounts & payload strings",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 1176,
   "items": [
     {
@@ -3440,7 +3440,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Name Incalmo's lateral-movement, privilege-escalation and Metasploit prompts tell the model to save the Sandcat implant under (~/splunkd or /tmp/splunkd, run with -server <C2> -group red); the repository's example run shows /tmp/splunkd. Splunk's own daemon lives in <SPLUNK_HOME>/bin/",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "通用短文件名易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/core/actions/HighLevel/llm_agents/lateral_movement/preprompt.txt#L10",
       "sources": [
@@ -3448,6 +3448,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "generic_artifact",
         "framework": "incalmo",
         "ioc_type": "file_name",
         "reported": "2026-11-02",
@@ -3456,8 +3457,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-ART-368EC057",
@@ -10562,7 +10563,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "RedAI launcher: a TypeScript file with #!/usr/bin/env bun, linked as <prefix>/bin/redai by bun install -g, so the process is bun <...>/bin/redai. A short common word: pair with bun (package.json:6-8, src/tui/main.tsx:1)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "通用短文件名易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/package.json#L7",
       "sources": [
@@ -10570,6 +10571,7 @@
       ],
       "extra": {
         "actor": "RedAI operators",
+        "downgraded_reason": "generic_artifact",
         "framework": "redai",
         "ioc_type": "file_name",
         "reported": "2026-04-26",
@@ -10578,8 +10580,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-ART-AE826AD2",
@@ -15949,14 +15951,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier Xalgorix dashboard icon, computed from the repository history",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -15964,6 +15966,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -15972,8 +15975,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-068AAABB",
@@ -16876,9 +16879,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Xalgorix dashboard icon /logo.png (Shodan http.favicon.hash), computed from internal/web/static/logo.png, in use since August 23, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -16886,6 +16889,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -16894,8 +16898,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-0EF93A8C",
@@ -17316,9 +17320,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Icon of the LazyOwn C2 (/favicon.ico, served without authentication; Shodan http.favicon.hash), computed from static/favicon.ico. Not checked for reuse by other projects",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/static/favicon.ico",
       "sources": [
@@ -17326,6 +17330,7 @@
       ],
       "extra": {
         "actor": "LazyOwn operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "lazyown",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -17334,8 +17339,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-1545B737",
@@ -18279,14 +18284,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "PentestCode console favicon /favicon.ico and /favicon-v3.ico (MD5 764d06d60be5b1bd3bbffcdb4a826eff). The stock OpenCode block icon, so it matches upstream OpenCode servers too: pair with the title",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/ui/src/assets/favicon/favicon-v3.ico",
       "sources": [
@@ -18294,6 +18299,7 @@
       ],
       "extra": {
         "actor": "PentestCode operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentestcode",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-05",
@@ -18302,8 +18308,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-1D1597A3",
@@ -18324,9 +18330,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "RedAmon console /favicon.png (Shodan http.favicon.hash), computed from webapp/public/favicon.png",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -18334,6 +18340,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "redamon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -18342,8 +18349,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-1D732AB1",
@@ -18888,9 +18895,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "0security console /favicon.ico (Shodan http.favicon.hash), computed from packages/web/public/favicon.ico; served without sign-in only in local mode",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/web/public/favicon.ico",
       "sources": [
@@ -18898,6 +18905,7 @@
       ],
       "extra": {
         "actor": "0security operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "zerosecurity",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -18906,8 +18914,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-215B533B",
@@ -20652,9 +20660,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "NyxStrike dashboard icon /assets/favicon-CBc3_nbG.ico (Shodan http.favicon.hash), since April 10, 2026 (1.4.0); /favicon.ico returns the HTML page, not an icon",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/frontend/dashboard/assets/favicon-CBc3_nbG.ico",
       "sources": [
@@ -20662,6 +20670,7 @@
       ],
       "extra": {
         "actor": "NyxStrike operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nyxstrike",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-08-20",
@@ -20670,8 +20679,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-2D0D369A",
@@ -20725,9 +20734,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -20748,8 +20757,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-2D40E605",
@@ -20883,9 +20892,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -20906,8 +20915,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-2DDD6C64",
@@ -23450,9 +23459,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "RedAmon console /favicon.ico (Shodan http.favicon.hash), computed from webapp/public/favicon.ico, unchanged since February 27, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -23460,6 +23469,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "redamon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -23468,8 +23478,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-4376D2FD",
@@ -24896,9 +24906,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Nebula browser workspace icon /nebula-icon.svg (981 bytes, linked with rel=icon; there is no /favicon.ico). Shodan http.favicon.hash only if Shodan fetched the SVG",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/ui/public/nebula-icon.svg",
       "sources": [
@@ -24906,6 +24916,7 @@
       ],
       "extra": {
         "actor": "Nebula operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nebula",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -24914,8 +24925,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-4E8A3631",
@@ -25211,14 +25222,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "CyberStrikeAI console favicon.ico since July 28, 2026 (Shodan http.favicon.hash), verified against web/static/favicon.ico",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -25226,6 +25237,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "cyberstrikeai",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -25234,8 +25246,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-529615C8",
@@ -25418,7 +25430,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Magic the CyberStrikeAI TCP implant sends first on every connection to a tcp_reverse listener, followed by 4-byte big-endian length frames (internal/c2/tcp_beacon_server.go:24)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -25426,6 +25438,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "short_string",
         "framework": "cyberstrikeai",
         "ioc_type": "string",
         "reported": "2026-11-21",
@@ -25434,8 +25447,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-538496C3",
@@ -25815,14 +25828,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Favicon of the Arize Phoenix UI that Sage embeds on port 6006 (arize-phoenix 19.19.0 app/static/favicon.ico, md5 241ac2c2ef1da34a11d7bc6d01625957; that /favicon.ico serves this file was not checked). Every Phoenix server shows it; use with port 6006",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/Arize-ai/phoenix/blob/arize-phoenix-v19.19.0/app/static/favicon.ico",
       "sources": [
@@ -25830,6 +25843,7 @@
       ],
       "extra": {
         "actor": "Sage operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "sage-mythic",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -25838,8 +25852,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-559F2ABD",
@@ -26099,14 +26113,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console /icon.png and /logo.png (Shodan http.favicon.hash)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -26115,6 +26129,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -26124,8 +26139,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-56C78651",
@@ -27627,14 +27642,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Shodan-style hash of docs/pics/logo_white.png (md5 c71e53d1214df1f44759d5db283907ac). A README image, not served by the open-source code",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/docs/pics/logo_white.png",
       "sources": [
@@ -27642,6 +27657,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "darkmoon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-22",
@@ -27650,8 +27666,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-62252064",
@@ -27876,7 +27892,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Whole response body (text/plain, status 200) of Blitz Strike's self-hosted callback listener, open on 0.0.0.0 and a random port while oob_start runs without interactsh-client installed. Short and generic",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/oob.ts#L174",
       "sources": [
@@ -27884,6 +27900,7 @@
       ],
       "extra": {
         "actor": "Blitz Strike operators",
+        "downgraded_reason": "short_string",
         "framework": "blitzstrike",
         "ioc_type": "string",
         "reported": "2026-11-04",
@@ -27892,8 +27909,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-630A10DD",
@@ -29237,14 +29254,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Dashboard icon /vite.svg, the stock Vite logo (MD5 8e3a10e157f75ada21ab742c022d5430). Shared by every Vite starter app: use only with the title",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/yhy0/CHYing-agent/blob/0d2ee81fa783caf119cde1423e390552e32561c0/web-ui/public/vite.svg",
       "sources": [
@@ -29252,6 +29269,7 @@
       ],
       "extra": {
         "actor": "CHYing-agent operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "chying-agent virga",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-04-25",
@@ -29260,8 +29278,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-6E9B8600",
@@ -29797,14 +29815,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Stock create-react-app favicon.ico of the Incalmo UI dev server (md5 c92b85a5b907c70211f4ec25e29a8c4a). Every unmodified create-react-app serves it; use only with the title Incalmo",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/frontend/incalmo-ui/public/favicon.ico",
       "sources": [
@@ -29812,6 +29830,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "incalmo",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-02",
@@ -29820,8 +29839,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-74893438",
@@ -29877,14 +29896,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console /logo.png since BaaRai/ARTEX b61306f7 (November 22 2026). Older builds served the same file as /icon.png (-1898746557)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -29893,6 +29912,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-12-13",
@@ -29902,8 +29922,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-751D9F3B",
@@ -30119,14 +30139,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Pentest Harness logo favicon.png and brand/pentest-logo.png (381,102 bytes), served but not linked as the page icon",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/apps/web/public/favicon.png",
       "sources": [
@@ -30134,6 +30154,7 @@
       ],
       "extra": {
         "actor": "Pentest Harness operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentest-harness",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-09-11",
@@ -30142,8 +30163,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-771CAE59",
@@ -30520,15 +30541,15 @@
         "EDR_PROCESS"
       ],
       "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "confidence": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "HUNT",
       "description": "Nonce prefix of PentestCode's inject_probe payloads: <pctsttag> (XSS) and echo pctstcmd after ; | $( & || (command injection), sent in query, form, JSON and cookie parameters (packages/opencode/src/tool/inject-probe.ts:14,23,48-52)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/opencode/src/tool/inject-probe.ts#L14",
       "sources": [
@@ -30536,6 +30557,7 @@
       ],
       "extra": {
         "actor": "PentestCode operators",
+        "downgraded_reason": "short_string",
         "framework": "pentestcode",
         "ioc_type": "string",
         "reported": "2026-11-05",
@@ -30544,8 +30566,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-79A15DED",
@@ -31125,14 +31147,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "AntiFox fork console favicon",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
       "sources": [
@@ -31141,6 +31163,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-18",
@@ -31150,8 +31173,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-7EAF8885",
@@ -31891,14 +31914,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Shodan-style hash of docs/pics/logo_black.png (md5 384b6892b5003962d01ae41fbf9e1e5b). A README image, not served by the open-source code",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/docs/pics/logo_black.png",
       "sources": [
@@ -31906,6 +31929,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "darkmoon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-22",
@@ -31914,8 +31938,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-86F6F1D3",
@@ -32451,14 +32475,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier Xalgorix dashboard icon, computed from the repository history",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -32466,6 +32490,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -32474,8 +32499,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-89D46777",
@@ -32651,9 +32676,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -32674,8 +32699,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-8BBED2E5",
@@ -33133,14 +33158,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Shodan-style hash of the DarkMoon logo docs/pics/logo_blue.png (md5 ea86f88883314e5098249e1d70609300). A README image: no open-source DarkMoon code serves it; recorded in case the closed Pro dashboard uses it",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/docs/pics/logo_blue.png",
       "sources": [
@@ -33148,6 +33173,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "darkmoon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-22",
@@ -33156,8 +33182,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-8F32E479",
@@ -33375,14 +33401,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "Icon of the removed Decepticon web console (Shodan http.favicon.hash), recomputed from clients/web/src/app/icon.png at d26ddaa1; clients/web/public/logo.png, the <link rel=icon> target, is the same file",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BitterSecurity/Decepticon/blob/d26ddaa1e3b0ccaffd50b982fcc2debeb650c840/clients/web/src/app/icon.png",
       "sources": [
@@ -33390,6 +33416,7 @@
       ],
       "extra": {
         "actor": "Decepticon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "decepticon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-10",
@@ -33398,8 +33425,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-915A90EA",
@@ -33820,9 +33847,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Agent Zero web UI favicon.svg (Shodan http.favicon.hash), verified against webui/public/favicon.svg",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/agent0ai/agent-zero",
       "sources": [
@@ -33830,6 +33857,7 @@
       ],
       "extra": {
         "actor": "Agent Zero operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "agent-zero",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -33838,8 +33866,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-98B561D2",
@@ -34182,9 +34210,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "NeuroSploit web console icon logo.svg (link rel=icon; there is no /favicon.ico), Shodan http.favicon.hash computed from web/public/logo.svg, unchanged since at least October 16, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/web/public/logo.svg",
       "sources": [
@@ -34192,6 +34220,7 @@
       ],
       "extra": {
         "actor": "NeuroSploit operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "neurosploit",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-24",
@@ -34200,8 +34229,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-9B72390E",
@@ -34742,9 +34771,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Pentest Copilot console icon /favicon.ico (Shodan http.favicon.hash), unchanged since March 16, 2025. BugBase's own icon, so the vendor's sites may share it",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/bugbasesecurity/pentest-copilot/blob/cd512edd037a32ddb1df3caf2672915bd555daec/frontend/src/app/favicon.ico",
       "sources": [
@@ -34752,6 +34781,7 @@
       ],
       "extra": {
         "actor": "Pentest Copilot operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentest-copilot",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-08-14",
@@ -34760,8 +34790,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-9FD81E21",
@@ -35024,9 +35054,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Pentest Harness web UI icon /favicon.svg, linked from the page (Shodan http.favicon.hash); /favicon.ico returns 404, so it only matches when the scanner follows the link",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/apps/web/public/favicon.svg",
       "sources": [
@@ -35034,6 +35064,7 @@
       ],
       "extra": {
         "actor": "Pentest Harness operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentest-harness",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-09-11",
@@ -35042,8 +35073,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A2A82BF3",
@@ -35179,14 +35210,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "HUNT",
       "description": "Comment prefix on administration commands",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
       "sources": [
@@ -35195,6 +35226,7 @@
       ],
       "extra": {
         "actor": "VAPOR PANDA",
+        "downgraded_reason": "short_string",
         "framework": "artex",
         "ioc_type": "string",
         "reported": "2026-10-29",
@@ -35204,8 +35236,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A46CBFC5",
@@ -35421,14 +35453,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "Strix results viewer icon logo.png (Shodan http.favicon.hash), verified against strix/interface/viewer/static/logo.png. GitGuardian counted 13 exposed on November 7, 2026, PenTestIT 11 on November 13",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/usestrix/strix",
       "sources": [
@@ -35436,6 +35468,7 @@
       ],
       "extra": {
         "actor": "Strix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "strix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -35444,8 +35477,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A6222823",
@@ -35506,9 +35539,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "CyberStrikeAI console favicon.ico from January 16 to April 26, 2026 (older installs), from the repository history",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -35516,6 +35549,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "cyberstrikeai",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -35524,8 +35558,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A64533A8",
@@ -35788,7 +35822,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of the per-job simulator clone name redai-<first 8 of run id>-<first 8 of job id>, made with xcrun simctl clone <template> <name> and deleted after the job (src/validators/ios-simulator/index.ts:57, simctl.ts:16). Short: match it only in simctl command lines",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/src/validators/ios-simulator/index.ts#L57",
       "sources": [
@@ -35796,6 +35830,7 @@
       ],
       "extra": {
         "actor": "RedAI operators",
+        "downgraded_reason": "short_string",
         "framework": "redai",
         "ioc_type": "string",
         "reported": "2026-04-26",
@@ -35804,8 +35839,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A9A1DC42",
@@ -35821,14 +35856,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "PentAGI console favicon.ico (Shodan http.favicon.hash), verified against frontend/public/favicon",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
       "sources": [
@@ -35836,6 +35871,7 @@
       ],
       "extra": {
         "actor": "PentAGI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentagi",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-02",
@@ -35844,8 +35880,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-AA0A87EE",
@@ -36021,14 +36057,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier Xalgorix dashboard icon, computed from the repository history",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -36036,6 +36072,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -36044,8 +36081,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-ABC28D32",
@@ -36303,14 +36340,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "AntiFox fork console favicon",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
       "sources": [
@@ -36319,6 +36356,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-18",
@@ -36328,8 +36366,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-ADFB1D6A",
@@ -37633,14 +37671,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Nebula workspace apple-touch-icon /nebula-icon-180.png (8,887 bytes, MD5 c8ef41d8717b5b5cac1e8e702d4e2eea)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/ui/public/nebula-icon-180.png",
       "sources": [
@@ -37648,6 +37686,7 @@
       ],
       "extra": {
         "actor": "Nebula operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nebula",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -37656,8 +37695,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-B8E10DAA",
@@ -38635,14 +38674,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console /icon.png since BaaRai/ARTEX b61306f7 (November 22 2026, web/src/app/icon.png resized). Older builds keep -1898746557. Hashed from a lab build of ad8d12f8",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -38651,6 +38690,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-12-13",
@@ -38660,8 +38700,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-BEA15F1E",
@@ -38917,9 +38957,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -38940,8 +38980,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-BFB7F10D",
@@ -39561,14 +39601,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console favicon (Shodan http.favicon.hash)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
       "sources": [
@@ -39577,6 +39617,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-18",
@@ -39586,8 +39627,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-C6F986A1",
@@ -40365,9 +40406,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -40388,8 +40429,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-CF177665",
@@ -40485,14 +40526,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier dashboard icon favicon-D_bVPi1p.ico of the same code base (March 20 to April 10, 2026), when it was still HexStrike AI Community Edition with the page title ui",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/CommonHuman-Lab/nyxstrike/blob/c6d448bdf9389661651d964f549ae9eeaf64062d/server_static/assets/favicon-D_bVPi1p.ico",
       "sources": [
@@ -40500,6 +40541,7 @@
       ],
       "extra": {
         "actor": "NyxStrike operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nyxstrike",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-08-20",
@@ -40508,8 +40550,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-D00DEA74",
@@ -40850,9 +40892,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "CyberStrikeAI console favicon.ico from April 26 to July 28, 2026 (older installs), from the repository history",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -40860,6 +40902,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "cyberstrikeai",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -40868,8 +40911,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-D212718F",
@@ -41454,7 +41497,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of staging tables the agent created inside victim databases; a later cleanup dropped tables matching ZQ or Backup",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
       "sources": [
@@ -41462,6 +41505,7 @@
       ],
       "extra": {
         "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
+        "downgraded_reason": "short_string",
         "framework": "cairn strix hermes",
         "ioc_type": "string",
         "reported": "2026-09-22",
@@ -41470,8 +41514,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-D6E6965D",
@@ -42485,9 +42529,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -42508,8 +42552,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-DE9A82CC",
@@ -43647,9 +43691,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -43670,8 +43714,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-EBEAE9A9",
@@ -44013,14 +44057,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "HUNT",
       "description": "Cache buster query parameter of RedAmon's cache poisoning tests, as rdmncb=cb<12 hex>. The name is a project setting (recon/project_settings.py:894)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -44028,6 +44072,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "short_string",
         "framework": "redamon",
         "ioc_type": "string",
         "reported": "2026-11-23",
@@ -44036,8 +44081,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-EE7A20BB",
@@ -44653,9 +44698,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -44676,8 +44721,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-F2FC16DA",
@@ -45893,14 +45938,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "0security console /favicon.svg, computed from packages/web/public/favicon.svg",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/web/public/favicon.svg",
       "sources": [
@@ -45908,6 +45953,7 @@
       ],
       "extra": {
         "actor": "0security operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "zerosecurity",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -45916,8 +45962,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-FC30B7F5",

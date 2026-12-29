@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "feed": "all_fingerprints",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 2633,
   "items": [
     {
@@ -5710,7 +5710,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -5726,8 +5726,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-068DE3DC",
@@ -6488,7 +6488,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -6504,8 +6504,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-14BC84B3",
@@ -8350,7 +8350,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -8366,8 +8366,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-3FC640ED",
@@ -8562,7 +8562,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -8578,8 +8578,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-43974CDB",
@@ -8688,7 +8688,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -8704,8 +8704,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-451E989B",
@@ -9160,7 +9160,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -9176,8 +9176,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-518AA958",
@@ -9680,7 +9680,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "FBI FLASH: historically observed infrastructure; the FBI says to validate before blocking",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -9696,8 +9696,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-5FCD2C1A",
@@ -10982,7 +10982,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -10998,8 +10998,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-79BA66BE",
@@ -11414,7 +11414,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -11430,8 +11430,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-82E80763",
@@ -12936,7 +12936,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -12952,8 +12952,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-A813D211",
@@ -13152,7 +13152,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -13168,8 +13168,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-AF50CC07",
@@ -13366,7 +13366,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "FBI FLASH: historically observed infrastructure; the FBI says to validate before blocking",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -13382,8 +13382,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-B36D5CF4",
@@ -13756,7 +13756,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -13772,8 +13772,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-B6CEB456",
@@ -13884,7 +13884,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -13900,8 +13900,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-B788EEF7",
@@ -14712,7 +14712,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -14728,8 +14728,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-CB335E4B",
@@ -16108,7 +16108,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "FBI FLASH: historically observed infrastructure; the FBI says to validate before blocking",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -16124,8 +16124,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-E33F73D2",
@@ -16234,7 +16234,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -16250,8 +16250,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-E79E218F",
@@ -17054,7 +17054,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -17070,8 +17070,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-F79D5E4A",
@@ -17530,7 +17530,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Hosting range with more than 200 ARTEX-associated addresses in the Cisco Talos and ReversingLabs lists | Whole hosting range: monitor, do not block without review",
       "noise_guard": "上游建议动作=monitor，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -17546,8 +17546,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-URL-0A77D6E5",
@@ -40169,7 +40169,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of Vigilo's grey-box soft-404 baseline path /vgl-<8 hex> at the site root. Only meaningful with the 8 hex characters",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短路径易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/certeu/vigilo/blob/82c2d353abe6b6e639a958a3e719a8efb9f43ff3/src/greybox_web/tools/exposure.py#L134",
       "sources": [
@@ -40177,6 +40177,7 @@
       ],
       "extra": {
         "actor": "Vigilo operators",
+        "downgraded_reason": "short_path",
         "framework": "vigilo",
         "ioc_type": "uri_string",
         "reported": "2026-11-25",
@@ -40185,8 +40186,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-56882966",
@@ -40527,8 +40528,8 @@
         "WAF_ACCESS",
         "API_GATEWAY"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595",
@@ -40537,9 +40538,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "ALERT",
       "description": "ThreatDefence WAF 签名组 `wsus-from-internet`（tier=opt-in, op=contains, nocase=True, boundary=False）。",
-      "noise_guard": "WAF 处置等级=opt-in；建议先观察再切阻断",
+      "noise_guard": "WAF 处置等级=opt-in；可选加固规则，需确认业务不依赖后再启用阻断",
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
@@ -40547,6 +40548,7 @@
       ],
       "extra": {
         "boundary": false,
+        "downgraded_reason": "waf_opt_in",
         "frameworks": [
           "cairn"
         ],
@@ -40561,8 +40563,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-6C134415",
@@ -40780,8 +40782,8 @@
         "WAF_ACCESS",
         "API_GATEWAY"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595",
@@ -40790,9 +40792,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "ALERT",
       "description": "ThreatDefence WAF 签名组 `wsus-from-internet`（tier=opt-in, op=contains, nocase=True, boundary=False）。",
-      "noise_guard": "WAF 处置等级=opt-in；建议先观察再切阻断",
+      "noise_guard": "WAF 处置等级=opt-in；可选加固规则，需确认业务不依赖后再启用阻断",
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
@@ -40800,6 +40802,7 @@
       ],
       "extra": {
         "boundary": false,
+        "downgraded_reason": "waf_opt_in",
         "frameworks": [
           "cairn"
         ],
@@ -40814,8 +40817,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-81951BBA",
@@ -41480,8 +41483,8 @@
         "WAF_ACCESS",
         "API_GATEWAY"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595",
@@ -41490,9 +41493,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "ALERT",
       "description": "ThreatDefence WAF 签名组 `wsus-from-internet`（tier=opt-in, op=contains, nocase=True, boundary=False）。",
-      "noise_guard": "WAF 处置等级=opt-in；建议先观察再切阻断",
+      "noise_guard": "WAF 处置等级=opt-in；可选加固规则，需确认业务不依赖后再启用阻断",
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
@@ -41500,6 +41503,7 @@
       ],
       "extra": {
         "boundary": false,
+        "downgraded_reason": "waf_opt_in",
         "frameworks": [
           "cairn"
         ],
@@ -41514,8 +41518,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-A694D8F1",
@@ -41903,7 +41907,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Sandcat implant check-in path on the Incalmo C2, POST every 3 seconds with a base64 JSON body (agent_routes.py:31-92). Caldera uses the same path; common word, use with the answer prefix eyJwYXciOiAi",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短路径易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/c2server/routes/agent_routes.py#L31",
       "sources": [
@@ -41911,6 +41915,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "short_path",
         "framework": "incalmo",
         "ioc_type": "uri_string",
         "reported": "2026-11-02",
@@ -41919,8 +41924,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-B2FEA004",
@@ -47402,7 +47407,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Name Incalmo's lateral-movement, privilege-escalation and Metasploit prompts tell the model to save the Sandcat implant under (~/splunkd or /tmp/splunkd, run with -server <C2> -group red); the repository's example run shows /tmp/splunkd. Splunk's own daemon lives in <SPLUNK_HOME>/bin/",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "通用短文件名易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/core/actions/HighLevel/llm_agents/lateral_movement/preprompt.txt#L10",
       "sources": [
@@ -47410,6 +47415,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "generic_artifact",
         "framework": "incalmo",
         "ioc_type": "file_name",
         "reported": "2026-11-02",
@@ -47418,8 +47424,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-ART-368EC057",
@@ -54524,7 +54530,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "RedAI launcher: a TypeScript file with #!/usr/bin/env bun, linked as <prefix>/bin/redai by bun install -g, so the process is bun <...>/bin/redai. A short common word: pair with bun (package.json:6-8, src/tui/main.tsx:1)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "通用短文件名易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/package.json#L7",
       "sources": [
@@ -54532,6 +54538,7 @@
       ],
       "extra": {
         "actor": "RedAI operators",
+        "downgraded_reason": "generic_artifact",
         "framework": "redai",
         "ioc_type": "file_name",
         "reported": "2026-04-26",
@@ -54540,8 +54547,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-ART-AE826AD2",
@@ -61282,14 +61289,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier Xalgorix dashboard icon, computed from the repository history",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -61297,6 +61304,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -61305,8 +61313,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-068AAABB",
@@ -62209,9 +62217,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Xalgorix dashboard icon /logo.png (Shodan http.favicon.hash), computed from internal/web/static/logo.png, in use since August 23, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -62219,6 +62227,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -62227,8 +62236,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-0EF93A8C",
@@ -62649,9 +62658,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Icon of the LazyOwn C2 (/favicon.ico, served without authentication; Shodan http.favicon.hash), computed from static/favicon.ico. Not checked for reuse by other projects",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/static/favicon.ico",
       "sources": [
@@ -62659,6 +62668,7 @@
       ],
       "extra": {
         "actor": "LazyOwn operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "lazyown",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -62667,8 +62677,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-1545B737",
@@ -63612,14 +63622,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "PentestCode console favicon /favicon.ico and /favicon-v3.ico (MD5 764d06d60be5b1bd3bbffcdb4a826eff). The stock OpenCode block icon, so it matches upstream OpenCode servers too: pair with the title",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/ui/src/assets/favicon/favicon-v3.ico",
       "sources": [
@@ -63627,6 +63637,7 @@
       ],
       "extra": {
         "actor": "PentestCode operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentestcode",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-05",
@@ -63635,8 +63646,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-1D1597A3",
@@ -63657,9 +63668,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "RedAmon console /favicon.png (Shodan http.favicon.hash), computed from webapp/public/favicon.png",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -63667,6 +63678,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "redamon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -63675,8 +63687,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-1D732AB1",
@@ -64221,9 +64233,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "0security console /favicon.ico (Shodan http.favicon.hash), computed from packages/web/public/favicon.ico; served without sign-in only in local mode",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/web/public/favicon.ico",
       "sources": [
@@ -64231,6 +64243,7 @@
       ],
       "extra": {
         "actor": "0security operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "zerosecurity",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -64239,8 +64252,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-215B533B",
@@ -65985,9 +65998,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "NyxStrike dashboard icon /assets/favicon-CBc3_nbG.ico (Shodan http.favicon.hash), since April 10, 2026 (1.4.0); /favicon.ico returns the HTML page, not an icon",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/CommonHuman-Lab/nyxstrike/blob/3ac74499b8d77785d1b496791a4aab32a253a9cb/frontend/dashboard/assets/favicon-CBc3_nbG.ico",
       "sources": [
@@ -65995,6 +66008,7 @@
       ],
       "extra": {
         "actor": "NyxStrike operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nyxstrike",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-08-20",
@@ -66003,8 +66017,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-2D0D369A",
@@ -66058,9 +66072,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -66081,8 +66095,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-2D40E605",
@@ -66216,9 +66230,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -66239,8 +66253,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-2DDD6C64",
@@ -68783,9 +68797,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "RedAmon console /favicon.ico (Shodan http.favicon.hash), computed from webapp/public/favicon.ico, unchanged since February 27, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -68793,6 +68807,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "redamon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -68801,8 +68816,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-4376D2FD",
@@ -70229,9 +70244,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Nebula browser workspace icon /nebula-icon.svg (981 bytes, linked with rel=icon; there is no /favicon.ico). Shodan http.favicon.hash only if Shodan fetched the SVG",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/ui/public/nebula-icon.svg",
       "sources": [
@@ -70239,6 +70254,7 @@
       ],
       "extra": {
         "actor": "Nebula operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nebula",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -70247,8 +70263,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-4E8A3631",
@@ -70544,14 +70560,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "CyberStrikeAI console favicon.ico since July 28, 2026 (Shodan http.favicon.hash), verified against web/static/favicon.ico",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -70559,6 +70575,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "cyberstrikeai",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -70567,8 +70584,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-529615C8",
@@ -70751,7 +70768,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Magic the CyberStrikeAI TCP implant sends first on every connection to a tcp_reverse listener, followed by 4-byte big-endian length frames (internal/c2/tcp_beacon_server.go:24)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -70759,6 +70776,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "short_string",
         "framework": "cyberstrikeai",
         "ioc_type": "string",
         "reported": "2026-11-21",
@@ -70767,8 +70785,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-538496C3",
@@ -71148,14 +71166,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Favicon of the Arize Phoenix UI that Sage embeds on port 6006 (arize-phoenix 19.19.0 app/static/favicon.ico, md5 241ac2c2ef1da34a11d7bc6d01625957; that /favicon.ico serves this file was not checked). Every Phoenix server shows it; use with port 6006",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/Arize-ai/phoenix/blob/arize-phoenix-v19.19.0/app/static/favicon.ico",
       "sources": [
@@ -71163,6 +71181,7 @@
       ],
       "extra": {
         "actor": "Sage operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "sage-mythic",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -71171,8 +71190,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-559F2ABD",
@@ -71432,14 +71451,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console /icon.png and /logo.png (Shodan http.favicon.hash)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -71448,6 +71467,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -71457,8 +71477,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-56C78651",
@@ -72960,14 +72980,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Shodan-style hash of docs/pics/logo_white.png (md5 c71e53d1214df1f44759d5db283907ac). A README image, not served by the open-source code",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/docs/pics/logo_white.png",
       "sources": [
@@ -72975,6 +72995,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "darkmoon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-22",
@@ -72983,8 +73004,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-62252064",
@@ -73209,7 +73230,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Whole response body (text/plain, status 200) of Blitz Strike's self-hosted callback listener, open on 0.0.0.0 and a random port while oob_start runs without interactsh-client installed. Short and generic",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/shinthink/blitzstrike/blob/9d7a6ecba034793fd757899de9a6424339fc9470/src/oob.ts#L174",
       "sources": [
@@ -73217,6 +73238,7 @@
       ],
       "extra": {
         "actor": "Blitz Strike operators",
+        "downgraded_reason": "short_string",
         "framework": "blitzstrike",
         "ioc_type": "string",
         "reported": "2026-11-04",
@@ -73225,8 +73247,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-630A10DD",
@@ -74570,14 +74592,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Dashboard icon /vite.svg, the stock Vite logo (MD5 8e3a10e157f75ada21ab742c022d5430). Shared by every Vite starter app: use only with the title",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/yhy0/CHYing-agent/blob/0d2ee81fa783caf119cde1423e390552e32561c0/web-ui/public/vite.svg",
       "sources": [
@@ -74585,6 +74607,7 @@
       ],
       "extra": {
         "actor": "CHYing-agent operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "chying-agent virga",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-04-25",
@@ -74593,8 +74616,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-6E9B8600",
@@ -75130,14 +75153,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Stock create-react-app favicon.ico of the Incalmo UI dev server (md5 c92b85a5b907c70211f4ec25e29a8c4a). Every unmodified create-react-app serves it; use only with the title Incalmo",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/frontend/incalmo-ui/public/favicon.ico",
       "sources": [
@@ -75145,6 +75168,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "incalmo",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-02",
@@ -75153,8 +75177,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-74893438",
@@ -75210,14 +75234,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console /logo.png since BaaRai/ARTEX b61306f7 (November 22 2026). Older builds served the same file as /icon.png (-1898746557)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -75226,6 +75250,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-12-13",
@@ -75235,8 +75260,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-751D9F3B",
@@ -75452,14 +75477,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Pentest Harness logo favicon.png and brand/pentest-logo.png (381,102 bytes), served but not linked as the page icon",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/apps/web/public/favicon.png",
       "sources": [
@@ -75467,6 +75492,7 @@
       ],
       "extra": {
         "actor": "Pentest Harness operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentest-harness",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-09-11",
@@ -75475,8 +75501,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-771CAE59",
@@ -75853,15 +75879,15 @@
         "EDR_PROCESS"
       ],
       "intent_tier": "DUAL_USE",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "confidence": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "HUNT",
       "description": "Nonce prefix of PentestCode's inject_probe payloads: <pctsttag> (XSS) and echo pctstcmd after ; | $( & || (command injection), sent in query, form, JSON and cookie parameters (packages/opencode/src/tool/inject-probe.ts:14,23,48-52)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/opencode/src/tool/inject-probe.ts#L14",
       "sources": [
@@ -75869,6 +75895,7 @@
       ],
       "extra": {
         "actor": "PentestCode operators",
+        "downgraded_reason": "short_string",
         "framework": "pentestcode",
         "ioc_type": "string",
         "reported": "2026-11-05",
@@ -75877,8 +75904,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-79A15DED",
@@ -76458,14 +76485,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "AntiFox fork console favicon",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
       "sources": [
@@ -76474,6 +76501,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-18",
@@ -76483,8 +76511,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-7EAF8885",
@@ -77224,14 +77252,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Shodan-style hash of docs/pics/logo_black.png (md5 384b6892b5003962d01ae41fbf9e1e5b). A README image, not served by the open-source code",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/docs/pics/logo_black.png",
       "sources": [
@@ -77239,6 +77267,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "darkmoon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-22",
@@ -77247,8 +77276,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-86F6F1D3",
@@ -77784,14 +77813,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier Xalgorix dashboard icon, computed from the repository history",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -77799,6 +77828,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -77807,8 +77837,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-89D46777",
@@ -77984,9 +78014,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -78007,8 +78037,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-8BBED2E5",
@@ -78466,14 +78496,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Shodan-style hash of the DarkMoon logo docs/pics/logo_blue.png (md5 ea86f88883314e5098249e1d70609300). A README image: no open-source DarkMoon code serves it; recorded in case the closed Pro dashboard uses it",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/docs/pics/logo_blue.png",
       "sources": [
@@ -78481,6 +78511,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "darkmoon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-22",
@@ -78489,8 +78520,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-8F32E479",
@@ -78708,14 +78739,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "Icon of the removed Decepticon web console (Shodan http.favicon.hash), recomputed from clients/web/src/app/icon.png at d26ddaa1; clients/web/public/logo.png, the <link rel=icon> target, is the same file",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BitterSecurity/Decepticon/blob/d26ddaa1e3b0ccaffd50b982fcc2debeb650c840/clients/web/src/app/icon.png",
       "sources": [
@@ -78723,6 +78754,7 @@
       ],
       "extra": {
         "actor": "Decepticon operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "decepticon",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-10",
@@ -78731,8 +78763,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-915A90EA",
@@ -79153,9 +79185,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Agent Zero web UI favicon.svg (Shodan http.favicon.hash), verified against webui/public/favicon.svg",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/agent0ai/agent-zero",
       "sources": [
@@ -79163,6 +79195,7 @@
       ],
       "extra": {
         "actor": "Agent Zero operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "agent-zero",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -79171,8 +79204,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-98B561D2",
@@ -79515,9 +79548,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "NeuroSploit web console icon logo.svg (link rel=icon; there is no /favicon.ico), Shodan http.favicon.hash computed from web/public/logo.svg, unchanged since at least October 16, 2026",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/web/public/logo.svg",
       "sources": [
@@ -79525,6 +79558,7 @@
       ],
       "extra": {
         "actor": "NeuroSploit operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "neurosploit",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-24",
@@ -79533,8 +79567,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-9B72390E",
@@ -80075,9 +80109,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Pentest Copilot console icon /favicon.ico (Shodan http.favicon.hash), unchanged since March 16, 2025. BugBase's own icon, so the vendor's sites may share it",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/bugbasesecurity/pentest-copilot/blob/cd512edd037a32ddb1df3caf2672915bd555daec/frontend/src/app/favicon.ico",
       "sources": [
@@ -80085,6 +80119,7 @@
       ],
       "extra": {
         "actor": "Pentest Copilot operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentest-copilot",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-08-14",
@@ -80093,8 +80128,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-9FD81E21",
@@ -80357,9 +80392,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Pentest Harness web UI icon /favicon.svg, linked from the page (Shodan http.favicon.hash); /favicon.ico returns 404, so it only matches when the scanner follows the link",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/apps/web/public/favicon.svg",
       "sources": [
@@ -80367,6 +80402,7 @@
       ],
       "extra": {
         "actor": "Pentest Harness operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentest-harness",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-09-11",
@@ -80375,8 +80411,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A2A82BF3",
@@ -80512,14 +80548,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "HUNT",
       "description": "Comment prefix on administration commands",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
       "sources": [
@@ -80528,6 +80564,7 @@
       ],
       "extra": {
         "actor": "VAPOR PANDA",
+        "downgraded_reason": "short_string",
         "framework": "artex",
         "ioc_type": "string",
         "reported": "2026-10-29",
@@ -80537,8 +80574,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A46CBFC5",
@@ -80754,14 +80791,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "Strix results viewer icon logo.png (Shodan http.favicon.hash), verified against strix/interface/viewer/static/logo.png. GitGuardian counted 13 exposed on November 7, 2026, PenTestIT 11 on November 13",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/usestrix/strix",
       "sources": [
@@ -80769,6 +80806,7 @@
       ],
       "extra": {
         "actor": "Strix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "strix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -80777,8 +80815,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A6222823",
@@ -80839,9 +80877,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "CyberStrikeAI console favicon.ico from January 16 to April 26, 2026 (older installs), from the repository history",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -80849,6 +80887,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "cyberstrikeai",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -80857,8 +80896,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A64533A8",
@@ -81121,7 +81160,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of the per-job simulator clone name redai-<first 8 of run id>-<first 8 of job id>, made with xcrun simctl clone <template> <name> and deleted after the job (src/validators/ios-simulator/index.ts:57, simctl.ts:16). Short: match it only in simctl command lines",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/kpolley/redai/blob/3ba2a98fb70e0855a28f97951af82ece9ecfe633/src/validators/ios-simulator/index.ts#L57",
       "sources": [
@@ -81129,6 +81168,7 @@
       ],
       "extra": {
         "actor": "RedAI operators",
+        "downgraded_reason": "short_string",
         "framework": "redai",
         "ioc_type": "string",
         "reported": "2026-04-26",
@@ -81137,8 +81177,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-A9A1DC42",
@@ -81154,14 +81194,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "PentAGI console favicon.ico (Shodan http.favicon.hash), verified against frontend/public/favicon",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/",
       "sources": [
@@ -81169,6 +81209,7 @@
       ],
       "extra": {
         "actor": "PentAGI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "pentagi",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-02",
@@ -81177,8 +81218,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-AA0A87EE",
@@ -81354,14 +81395,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier Xalgorix dashboard icon, computed from the repository history",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -81369,6 +81410,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "xalgorix",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-23",
@@ -81377,8 +81419,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-ABC28D32",
@@ -81636,14 +81678,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "AntiFox fork console favicon",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
       "sources": [
@@ -81652,6 +81694,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-18",
@@ -81661,8 +81704,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-ADFB1D6A",
@@ -82966,14 +83009,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Nebula workspace apple-touch-icon /nebula-icon-180.png (8,887 bytes, MD5 c8ef41d8717b5b5cac1e8e702d4e2eea)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BerylliumSec/nebula/blob/409bf4f9f8b5d6e31ce952d58be72d9375224bba/ui/public/nebula-icon-180.png",
       "sources": [
@@ -82981,6 +83024,7 @@
       ],
       "extra": {
         "actor": "Nebula operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nebula",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -82989,8 +83033,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-B8E10DAA",
@@ -83968,14 +84012,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console /icon.png since BaaRai/ARTEX b61306f7 (November 22 2026, web/src/app/icon.png resized). Older builds keep -1898746557. Hashed from a lab build of ad8d12f8",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -83984,6 +84028,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-12-13",
@@ -83993,8 +84038,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-BEA15F1E",
@@ -84250,9 +84295,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -84273,8 +84318,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-BFB7F10D",
@@ -84894,14 +84939,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "ALERT",
+      "soc_action": "ENRICH",
       "description": "ARTEX console favicon (Shodan http.favicon.hash)",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
       "sources": [
@@ -84910,6 +84955,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "artex",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-18",
@@ -84919,8 +84965,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-C6F986A1",
@@ -85698,9 +85744,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -85721,8 +85767,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-CF177665",
@@ -85818,14 +85864,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "Earlier dashboard icon favicon-D_bVPi1p.ico of the same code base (March 20 to April 10, 2026), when it was still HexStrike AI Community Edition with the page title ui",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/CommonHuman-Lab/nyxstrike/blob/c6d448bdf9389661651d964f549ae9eeaf64062d/server_static/assets/favicon-D_bVPi1p.ico",
       "sources": [
@@ -85833,6 +85879,7 @@
       ],
       "extra": {
         "actor": "NyxStrike operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "nyxstrike",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-08-20",
@@ -85841,8 +85888,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-D00DEA74",
@@ -86183,9 +86230,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "CyberStrikeAI console favicon.ico from April 26 to July 28, 2026 (older installs), from the repository history",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -86193,6 +86240,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "cyberstrikeai",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-21",
@@ -86201,8 +86249,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-D212718F",
@@ -86787,7 +86835,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of staging tables the agent created inside victim databases; a later cleanup dropped tables matching ZQ or Backup",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company",
       "sources": [
@@ -86795,6 +86843,7 @@
       ],
       "extra": {
         "actor": "Gambit retail card-theft operator (Hermes, Strix and Cairn)",
+        "downgraded_reason": "short_string",
         "framework": "cairn strix hermes",
         "ioc_type": "string",
         "reported": "2026-09-22",
@@ -86803,8 +86852,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-D6E6965D",
@@ -87818,9 +87867,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -87841,8 +87890,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-DE9A82CC",
@@ -88980,9 +89029,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -89003,8 +89052,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-EBEAE9A9",
@@ -89346,14 +89395,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "HUNT",
       "description": "Cache buster query parameter of RedAmon's cache poisoning tests, as rdmncb=cb<12 hex>. The name is a project setting (recon/project_settings.py:894)",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短特征串易误报，已自动降级；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -89361,6 +89410,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "short_string",
         "framework": "redamon",
         "ioc_type": "string",
         "reported": "2026-11-23",
@@ -89369,8 +89419,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-EE7A20BB",
@@ -89986,9 +90036,9 @@
         "NDR_HTTP",
         "EDR_PROCESS"
       ],
-      "intent_tier": "MALICIOUS",
+      "intent_tier": "DUAL_USE",
       "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
@@ -90009,8 +90059,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-F2FC16DA",
@@ -91226,14 +91276,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "LOW",
-      "fp_risk": "HIGH",
+      "fp_risk": "MEDIUM",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
       "soc_action": "ENRICH",
       "description": "0security console /favicon.svg, computed from packages/web/public/favicon.svg",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "Favicon mmh3 哈希仅作测绘富化，不用于阻断；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/web/public/favicon.svg",
       "sources": [
@@ -91241,6 +91291,7 @@
       ],
       "extra": {
         "actor": "0security operators",
+        "downgraded_reason": "favicon_hash",
         "framework": "zerosecurity",
         "ioc_type": "favicon_mmh3",
         "reported": "2026-11-25",
@@ -91249,8 +91300,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-STR-FC30B7F5",
@@ -91752,7 +91803,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the numasec API server (numasec serve, numasec acp), on 127.0.0.1 unless --hostname or --mdns is given; a random port if 4096 is taken. The same default as OpenCode and its other forks: use only with a numasec response fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/server/adapter.bun.ts#L24",
       "sources": [
@@ -91760,6 +91811,7 @@
       ],
       "extra": {
         "actor": "numasec operators",
+        "downgraded_reason": "bare_port",
         "framework": "numasec pentestcode",
         "ioc_type": "port",
         "reported": "2026-05-08",
@@ -91768,8 +91820,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-03143F86",
@@ -91784,14 +91836,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Default ARTEX console port ARIA-X's console listens on 8787 too (01NGVI-QINGYI/ARIA-X config.py:135). Clearwing's sourcehunt webhook binds 0.0.0.0:8787 by default (Lazarus-AI-OSS/clearwing).",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://censys.com/blog/artex-agentic-asbestos/",
       "sources": [
@@ -91800,6 +91852,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "bare_port",
         "framework": "artex aria-x clearwing",
         "ioc_type": "port",
         "reported": "2026-11-05",
@@ -91809,8 +91862,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-061E8653",
@@ -91832,7 +91885,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Port of the operator bridge in BreachWeave's skills: NPS file downloads (/files/...) and cascaded npc connections",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/m-sec-org/BreachWeave/blob/bc2d9502a2625c5ef354adc30243bd091341cc51/packages/core/src/config/skills/builtin/intranet-pentest/SKILL.md#L416",
       "sources": [
@@ -91840,6 +91893,7 @@
       ],
       "extra": {
         "actor": "BreachWeave operators",
+        "downgraded_reason": "bare_port",
         "framework": "breachweave",
         "ioc_type": "port",
         "reported": "2026-10-09",
@@ -91848,8 +91902,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-0AAC7BFD",
@@ -91871,7 +91925,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Langfuse web port the Cyber-AutoAgent compose file publishes on 0.0.0.0, with the seeded login admin@cyber-autoagent.com / changeme. Any Langfuse uses it: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/westonbrown/Cyber-AutoAgent/blob/54897ff91d16ed05bacfb9b96526021d7aaa3026/docker/docker-compose.yml#L118",
       "sources": [
@@ -91879,6 +91933,7 @@
       ],
       "extra": {
         "actor": "Cyber-AutoAgent operators",
+        "downgraded_reason": "bare_port",
         "framework": "cyber-autoagent",
         "ioc_type": "port",
         "reported": "2025-11-29",
@@ -91887,8 +91942,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-19BCE00A",
@@ -91910,7 +91965,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the LazyOwn MCP server in SSE mode (skills/lazyown_mcp.py --sse), bound to 127.0.0.1",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/skills/lazyown_mcp.py#L1045",
       "sources": [
@@ -91918,6 +91973,7 @@
       ],
       "extra": {
         "actor": "LazyOwn operators",
+        "downgraded_reason": "bare_port",
         "framework": "lazyown",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -91926,8 +91982,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-246286CB",
@@ -91949,7 +92005,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the Arize Phoenix trace UI Sage starts with no login (main.py:114, README.md:1016). TensorBoard and every other Phoenix use the same port; context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/MythicAgents/sage/blob/cbff42f0abc54d3c64b40d3a71cffce01a057023/Payload_Type/sage/main.py#L114",
       "sources": [
@@ -91957,6 +92013,7 @@
       ],
       "extra": {
         "actor": "Sage operators",
+        "downgraded_reason": "bare_port",
         "framework": "sage-mythic",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -91965,8 +92022,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-29D236BB",
@@ -91988,7 +92045,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Temporal Web UI that Shannon publishes on 127.0.0.1:8233; it lists every scan with its target (docker-compose.yml:12). Temporal's own default port: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/KeygraphHQ/shannon/blob/3760d2f9df9f3afa374a8eb2473adadfbf9ed991/docker-compose.yml#L12",
       "sources": [
@@ -91996,6 +92053,7 @@
       ],
       "extra": {
         "actor": "Shannon operators",
+        "downgraded_reason": "bare_port",
         "framework": "shannon",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -92004,8 +92062,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-331889C6",
@@ -92027,7 +92085,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default Xalgorix dashboard port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/xalgorix/xalgorix",
       "sources": [
@@ -92035,6 +92093,7 @@
       ],
       "extra": {
         "actor": "Xalgorix operators",
+        "downgraded_reason": "bare_port",
         "framework": "xalgorix",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -92043,8 +92102,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-3C2B10EB",
@@ -92066,7 +92125,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "MinIO console port the Cyber-AutoAgent compose file publishes on all interfaces (S3 API on 9090), login minio / miniosecret. Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/westonbrown/Cyber-AutoAgent/blob/54897ff91d16ed05bacfb9b96526021d7aaa3026/docker/docker-compose.yml#L340",
       "sources": [
@@ -92074,6 +92133,7 @@
       ],
       "extra": {
         "actor": "Cyber-AutoAgent operators",
+        "downgraded_reason": "bare_port",
         "framework": "cyber-autoagent",
         "ioc_type": "port",
         "reported": "2025-11-29",
@@ -92082,8 +92142,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-5A005CE1",
@@ -92105,7 +92165,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Caido proxy port inside the Strix sandbox (containers/docker-entrypoint.sh)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/usestrix/strix",
       "sources": [
@@ -92113,6 +92173,7 @@
       ],
       "extra": {
         "actor": "Strix operators",
+        "downgraded_reason": "bare_port",
         "framework": "strix",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -92121,8 +92182,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-5F9DA4B3",
@@ -92144,7 +92205,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the sapper-v2 board (sapper view --serve --port). Many other services use it; the one exposed board seen in November 2026 used 2333. Context only Nebula's headless core defaults to 8765 (BerylliumSec/nebula).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/N1nEmAn/sapper-v2/blob/7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb/lib/sapper.py#L4549-L4551",
       "sources": [
@@ -92152,6 +92213,7 @@
       ],
       "extra": {
         "actor": "sapper-v2 operators",
+        "downgraded_reason": "bare_port",
         "framework": "sapper-v2 pentest-ai cyber-harness nebula",
         "ioc_type": "port",
         "reported": "2026-11-11",
@@ -92160,8 +92222,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-61A7EDBA",
@@ -92183,7 +92245,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Hermes dashboard default port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/NousResearch/hermes-agent",
       "sources": [
@@ -92191,6 +92253,7 @@
       ],
       "extra": {
         "actor": "Hermes Agent operators",
+        "downgraded_reason": "bare_port",
         "framework": "hermes",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -92199,8 +92262,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-630148CE",
@@ -92215,14 +92278,14 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Default port of the ARTEX recording MITM proxy (go-mitmproxy), unauthenticated, on every interface in the Docker image. AntiFox keeps it on 8788 (cmd/antifox/main.go:62); Threat Landscape found it exposed",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BaaRai/ARTEX",
       "sources": [
@@ -92231,6 +92294,7 @@
       ],
       "extra": {
         "actor": "ARTEX operators",
+        "downgraded_reason": "bare_port",
         "framework": "artex",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -92240,8 +92304,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-65613B06",
@@ -92263,7 +92327,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Decepticon sandbox daemon port inside the sandbox container (SANDBOX_DAEMON_PORT)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/BitterSecurity/Decepticon/blob/6b15092d2e0b41f2ef5af79a16333582cc3fb353/packages/decepticon/decepticon_sandbox/server/__main__.py#L26",
       "sources": [
@@ -92271,6 +92335,7 @@
       ],
       "extra": {
         "actor": "Decepticon operators",
+        "downgraded_reason": "bare_port",
         "framework": "decepticon pentesterflow",
         "ioc_type": "port",
         "reported": "2026-11-20",
@@ -92279,8 +92344,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-66BA7382",
@@ -92302,7 +92367,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Agent Zero web UI port in the stock compose file (docker/run/docker-compose.yml)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/agent0ai/agent-zero",
       "sources": [
@@ -92310,6 +92375,7 @@
       ],
       "extra": {
         "actor": "Agent Zero operators",
+        "downgraded_reason": "bare_port",
         "framework": "agent-zero",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -92318,8 +92384,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-6D676F45",
@@ -92341,7 +92407,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of its Hunt Dashboard (Python http.server, no auth, bound to 127.0.0.1 unless --host is set). Use with the title or footer",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/awarexone/Agentic-Bug-Hunter/blob/82f4512ec432765297c36e6b3ef7dc3fe5a58be2/bughunter/tools/hunt_dashboard.py#L575",
       "sources": [
@@ -92349,6 +92415,7 @@
       ],
       "extra": {
         "actor": "Agentic Bug Hunter operators",
+        "downgraded_reason": "bare_port",
         "framework": "agentic-bug-hunter",
         "ioc_type": "port",
         "reported": "2026-11-12",
@@ -92357,8 +92424,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-751A82D1",
@@ -92380,7 +92447,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "DarkMoon MCP server port (streamable HTTP, /mcp, no authentication), on 127.0.0.1 inside the opencode container by default. Common port, use only with the response fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/ASCIT31/Dark-Moon/blob/bb1b70cef54c01344e90b373d48bd9a7f91e5dfe/conf/entrypoint-opencode.sh#L161",
       "sources": [
@@ -92388,6 +92455,7 @@
       ],
       "extra": {
         "actor": "DarkMoon operators",
+        "downgraded_reason": "bare_port",
         "framework": "darkmoon",
         "ioc_type": "port",
         "reported": "2026-11-22",
@@ -92396,8 +92464,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-84EE9361",
@@ -92419,7 +92487,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default CyberStrikeAI console port, HTTPS with a self-signed certificate on 0.0.0.0 (config.example.yaml) CHYing-agent's dashboard binds 0.0.0.0:8080 with no login (yhy0/CHYing-agent).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/AIPentest/CyberStrikeAI",
       "sources": [
@@ -92427,6 +92495,7 @@
       ],
       "extra": {
         "actor": "CyberStrikeAI operators",
+        "downgraded_reason": "bare_port",
         "framework": "cyberstrikeai chying-agent cyber-harness",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -92435,8 +92504,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-8DD1F745",
@@ -92458,7 +92527,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "HexStrike server port, bound to 0.0.0.0 regardless of HEXSTRIKE_HOST (hexstrike_server.py:98,17289). Common port, use only with the /health fingerprint Incalmo's Flask C2 server is published on 0.0.0.0:8888 with no auth (cylabcyberautonomy/Incalmo docker-compose.yml:41).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0x4m4/hexstrike-ai",
       "sources": [
@@ -92466,6 +92535,7 @@
       ],
       "extra": {
         "actor": "HexStrike operators",
+        "downgraded_reason": "bare_port",
         "framework": "hexstrike nyxstrike hexstrike-redteam incalmo pentest-ai",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -92474,8 +92544,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-8DEA1F60",
@@ -92497,7 +92567,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "VulnBot Streamlit knowledge base page, bound to 0.0.0.0 (config/config.py:54); Streamlit's default port, shared with every Streamlit app",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/KHenryAegis/VulnBot/blob/9a12effa43e265e7278d678b3cd42037d0fecac6/config/config.py#L54",
       "sources": [
@@ -92505,6 +92575,7 @@
       ],
       "extra": {
         "actor": "VulnBot operators",
+        "downgraded_reason": "bare_port",
         "framework": "vulnbot",
         "ioc_type": "port",
         "reported": "2026-11-08",
@@ -92513,8 +92584,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-A320A655",
@@ -92536,7 +92607,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Virga MCP Streamable HTTP server, bound to every interface in the shipped config with no authentication (configs/server.yaml:31)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/r74tech/virga/blob/43773ffea07dc2381cd6730de5521fbf4ceca069/configs/server.yaml#L31",
       "sources": [
@@ -92544,6 +92615,7 @@
       ],
       "extra": {
         "actor": "Virga operators",
+        "downgraded_reason": "bare_port",
         "framework": "virga",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -92552,8 +92624,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-A6D6792E",
@@ -92575,7 +92647,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default c2_port of the LazyOwn C2 web UI, operator API and HTTP beacon listener (payload.json, docker-compose.yml). Common port, use only with the page fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/grisuno/LazyOwn/blob/f4e54de958740c421071ac20c98eff1bd6ab7957/payload.example.json#L21",
       "sources": [
@@ -92583,6 +92655,7 @@
       ],
       "extra": {
         "actor": "LazyOwn operators",
+        "downgraded_reason": "bare_port",
         "framework": "lazyown",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -92591,8 +92664,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-AECC27E3",
@@ -92614,7 +92687,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Virga MCP SSE server, bound to every interface in the shipped config with no authentication (configs/server.yaml:28)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/r74tech/virga/blob/43773ffea07dc2381cd6730de5521fbf4ceca069/configs/server.yaml#L28",
       "sources": [
@@ -92622,6 +92695,7 @@
       ],
       "extra": {
         "actor": "Virga operators",
+        "downgraded_reason": "bare_port",
         "framework": "virga",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -92630,8 +92704,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-AF35C17C",
@@ -92653,7 +92727,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "VulnBot knowledge base API port, bound to 0.0.0.0 on Linux and macOS (config/config.py:50-52). Also Langchain-Chatchat's API port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/KHenryAegis/VulnBot/blob/9a12effa43e265e7278d678b3cd42037d0fecac6/config/config.py#L52",
       "sources": [
@@ -92661,6 +92735,7 @@
       ],
       "extra": {
         "actor": "VulnBot operators",
+        "downgraded_reason": "bare_port",
         "framework": "vulnbot",
         "ioc_type": "port",
         "reported": "2026-11-08",
@@ -92669,8 +92744,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-B1013413",
@@ -92692,7 +92767,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the OpenHack v2 dashboard (Bun, bound to 127.0.0.1 only)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/openhackai/OpenHack/blob/f94e153c5e6cc55218692ff6827ca1ac4e17e6a9/src/server/index.ts#L80",
       "sources": [
@@ -92700,6 +92775,7 @@
       ],
       "extra": {
         "actor": "OpenHack operators",
+        "downgraded_reason": "bare_port",
         "framework": "openhack",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -92708,8 +92784,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-B107D65C",
@@ -92731,7 +92807,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of its MCP server (SSE at /sse and /message), bound to 127.0.0.1 unless external access is on (config/AgentSettings.kt:1305-1306). Other Burp MCP extensions are documented on the same port",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/six2dez/burp-ai-agent/blob/b1738c0ef310faee85c59df45827555a6345376a/src/main/kotlin/com/six2dez/burp/aiagent/config/AgentSettings.kt#L1306",
       "sources": [
@@ -92739,6 +92815,7 @@
       ],
       "extra": {
         "actor": "Custom AI Agent operators",
+        "downgraded_reason": "bare_port",
         "framework": "burp-ai-agent",
         "ioc_type": "port",
         "reported": "2026-10-21",
@@ -92747,8 +92824,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-BBF39486",
@@ -92770,7 +92847,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "RedAmon agent API (uvicorn), published on every interface in the stock compose file. Common port, use only with the response fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/samugit83/redamon",
       "sources": [
@@ -92778,6 +92855,7 @@
       ],
       "extra": {
         "actor": "RedAmon operators",
+        "downgraded_reason": "bare_port",
         "framework": "redamon",
         "ioc_type": "port",
         "reported": "2026-11-23",
@@ -92786,8 +92864,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-BC494F7E",
@@ -92809,7 +92887,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the Pentest Harness web UI and /api gateway, bound to 127.0.0.1. Common port, use only with the page fingerprint",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/S1N6H/pentest-harness/blob/4638f38082bdf37cea03ad151905c4bb8662f6e9/packages/bundle/web-app/cordis.patch.yml#L126",
       "sources": [
@@ -92817,6 +92895,7 @@
       ],
       "extra": {
         "actor": "Pentest Harness operators",
+        "downgraded_reason": "bare_port",
         "framework": "pentest-harness",
         "ioc_type": "port",
         "reported": "2026-09-11",
@@ -92825,8 +92904,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-C77013AA",
@@ -92848,7 +92927,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Loopback TCP port Ares binds as a host-wide lock while ntlmrelayx holds 445 and 80; seen only on the attack box (ares-tools/src/coercion.rs:722-760)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/dreadnode/ares/blob/786b2987bfeb08284b93802c3f533c54738e1e48/ares-tools/src/coercion.rs#L722-L760",
       "sources": [
@@ -92856,6 +92935,7 @@
       ],
       "extra": {
         "actor": "Ares operators",
+        "downgraded_reason": "bare_port",
         "framework": "ares",
         "ioc_type": "port",
         "reported": "2026-10-28",
@@ -92864,8 +92944,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-CCD9604D",
@@ -92887,7 +92967,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default AutoPT console port, bound on 0.0.0.0 (app.py:624). Flask's default port, so only context MCP Kali Server's API listens on 127.0.0.1:5000 by default and is documented with --ip 0.0.0.0 (Wh0am123/MCP-Kali-Server server.py:31).",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/evenhu9/AutoPT/blob/e38e208612e15bce94c828c2eb919ab1171332d6/app.py#L624",
       "sources": [
@@ -92895,6 +92975,7 @@
       ],
       "extra": {
         "actor": "AutoPT operators",
+        "downgraded_reason": "bare_port",
         "framework": "autopt mcp-kali-server",
         "ioc_type": "port",
         "reported": "2026-04-18",
@@ -92903,8 +92984,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-D262335E",
@@ -92965,7 +93046,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "TLS port of the Alias gateway CAI uses for its default model and licence check (api.aliasrobotics.com:666). Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/util/llm_api_base.py#L8",
       "sources": [
@@ -92973,6 +93054,7 @@
       ],
       "extra": {
         "actor": "CAI operators",
+        "downgraded_reason": "bare_port",
         "framework": "cai",
         "ioc_type": "port",
         "reported": "2026-08-22",
@@ -92981,8 +93063,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-DED370A9",
@@ -93004,7 +93086,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default PentAGI console port (HTTPS); RST Cloud also sees clusters on 8666 and 8765",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/vxcontrol/pentagi",
       "sources": [
@@ -93012,6 +93094,7 @@
       ],
       "extra": {
         "actor": "PentAGI operators",
+        "downgraded_reason": "bare_port",
         "framework": "pentagi",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -93020,8 +93103,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-E151A2B6",
@@ -93043,7 +93126,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the Clearwing web UI and API (FastAPI on uvicorn, 127.0.0.1 unless --host is given)",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/Lazarus-AI-OSS/clearwing/blob/08fe47d24d69b2f7352515f22b22d0f81be7ad15/clearwing/ui/commands/webui.py#L7",
       "sources": [
@@ -93051,6 +93134,7 @@
       ],
       "extra": {
         "actor": "Clearwing operators",
+        "downgraded_reason": "bare_port",
         "framework": "clearwing",
         "ioc_type": "port",
         "reported": "2026-11-24",
@@ -93059,8 +93143,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-E47C4DAD",
@@ -93082,7 +93166,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the camofox-browser REST server that Pentest Agent Suite drives as its stealth browser (localhost:9377). camofox-browser is a separate project with this default: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/H-mmer/pentest-agents/blob/41d49b644e1bc0f3031819410fc5406918360c4e/docs/stealth-browsing.md#L7",
       "sources": [
@@ -93090,6 +93174,7 @@
       ],
       "extra": {
         "actor": "Pentest Agent Suite operators",
+        "downgraded_reason": "bare_port",
         "framework": "pentest-agent-suite",
         "ioc_type": "port",
         "reported": "2026-05-06",
@@ -93098,8 +93183,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-ED0261B5",
@@ -93121,7 +93206,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "TLS port of the Alias private package index CAI updates from (packages.aliasrobotics.com:664). Context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/aliasrobotics/cai/blob/6dc79257777f5f1c9500b4d2319935d34a47412e/src/cai/util_ext.py#L251",
       "sources": [
@@ -93129,6 +93214,7 @@
       ],
       "extra": {
         "actor": "CAI operators",
+        "downgraded_reason": "bare_port",
         "framework": "cai",
         "ioc_type": "port",
         "reported": "2026-08-22",
@@ -93137,8 +93223,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-F2655505",
@@ -93160,7 +93246,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default NeuroSploit web console port (NEUROSPLOIT_WEB_PORT), all interfaces. Also the default vite preview port: context only",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/JoasASantos/NeuroSploit/blob/54d8e86039c0821017ced8c79e4fb9b55a9c4614/web/server.js#L160",
       "sources": [
@@ -93168,6 +93254,7 @@
       ],
       "extra": {
         "actor": "NeuroSploit operators",
+        "downgraded_reason": "bare_port",
         "framework": "neurosploit",
         "ioc_type": "port",
         "reported": "2026-11-24",
@@ -93176,8 +93263,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-F66FF1E4",
@@ -93199,7 +93286,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default Cairn server port; docker-compose publishes it on all interfaces. Common port, use only with the page fingerprint CAI's API backend (cai --api) listens on 127.0.0.1:8000 by default (aliasrobotics/cai src/cai/api/server.py:46). H-Pentest's FastAPI backend is published on 0.0.0.0:8000 by its compose file (hexian2001/H-Pentest docker-compose.yml). Nebul",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/oritera/Cairn",
       "sources": [
@@ -93207,6 +93294,7 @@
       ],
       "extra": {
         "actor": "Cairn operators",
+        "downgraded_reason": "bare_port",
         "framework": "cairn cai h-pentest nebula",
         "ioc_type": "port",
         "reported": "2026-11-21",
@@ -93215,8 +93303,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PORT-FE980818",
@@ -93238,7 +93326,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Default port of the 0security web console",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "纯端口号仅作富化与暴露面排查；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/0sec-labs/0security/blob/eec0d4c74e8bba71a158ff1f8309c4565786f764/packages/cli/src/commands/dashboard.ts#L101",
       "sources": [
@@ -93246,6 +93334,7 @@
       ],
       "extra": {
         "actor": "0security operators",
+        "downgraded_reason": "bare_port",
         "framework": "zerosecurity",
         "ioc_type": "port",
         "reported": "2026-11-25",
@@ -93254,8 +93343,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-SIG-01ADBC30",
@@ -97901,7 +97990,7 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
@@ -97910,7 +97999,7 @@
       ],
       "soc_action": "HUNT",
       "description": "Exact user agent of numasec's page fetch tool when a Cloudflare challenge (403, cf-mitigated: challenge) blocked its first try with a Chrome 143 string. Short word: match the whole value",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/tool/webfetch.ts#L99",
       "sources": [
@@ -97918,6 +98007,7 @@
       ],
       "extra": {
         "actor": "numasec operators",
+        "downgraded_reason": "short_ua",
         "framework": "numasec",
         "ioc_type": "user_agent",
         "reported": "2026-05-08",
@@ -97926,8 +98016,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-0FAD7E46",
@@ -100309,7 +100399,7 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
@@ -100318,7 +100408,7 @@
       ],
       "soc_action": "HUNT",
       "description": "Exact User-Agent of the same Basic-auth check in AIScan builds (cyber-harness before September 15, 2026, up to v1.0.0-rc3). A bare product word: match the whole header",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/chainreactors/cyber-harness/blob/9c5037a03fd25a153928e432706c124ed27ba98e/tools/scan/http_auth.go#L48",
       "sources": [
@@ -100326,6 +100416,7 @@
       ],
       "extra": {
         "actor": "cyber-harness operators",
+        "downgraded_reason": "short_ua",
         "framework": "cyber-harness",
         "ioc_type": "user_agent",
         "reported": "2026-08-03",
@@ -100334,8 +100425,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-5EDFC881",
@@ -100636,18 +100727,18 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "intent_tier": "DUAL_USE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "HUNT",
       "description": "Exact User-Agent of the cyber-harness scan pipeline's Basic-auth check: a GET with Connection: close to a URL that spray found answering 401, followed by zombie password guessing against it when the answer is Basic. Go net/http client",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/scan/http_auth.go#L49",
       "sources": [
@@ -100655,6 +100746,7 @@
       ],
       "extra": {
         "actor": "cyber-harness operators",
+        "downgraded_reason": "short_ua",
         "framework": "cyber-harness",
         "ioc_type": "user_agent",
         "reported": "2026-11-25",
@@ -100663,8 +100755,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-66453BAB",
@@ -105546,18 +105638,18 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "intent_tier": "DUAL_USE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "HUNT",
       "description": "Exact user agent Mergen's webfetch tool retries with after a 403 with cf-mitigated: challenge (packages/mergen/src/tool/webfetch.ts:69-72). Upstream OpenCode sends opencode here",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72",
       "sources": [
@@ -105565,6 +105657,7 @@
       ],
       "extra": {
         "actor": "Mergen operators",
+        "downgraded_reason": "short_ua",
         "framework": "mergen",
         "ioc_type": "user_agent",
         "reported": "2026-09-21",
@@ -105573,8 +105666,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-D97EE979",

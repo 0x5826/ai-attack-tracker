@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "api_gateway_signatures",
   "description": "API Gateway AI exploit paths, MCP endpoints & attack headers",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 204,
   "items": [
     {
@@ -2145,7 +2145,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Prefix of Vigilo's grey-box soft-404 baseline path /vgl-<8 hex> at the site root. Only meaningful with the 8 hex characters",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短路径易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/certeu/vigilo/blob/82c2d353abe6b6e639a958a3e719a8efb9f43ff3/src/greybox_web/tools/exposure.py#L134",
       "sources": [
@@ -2153,6 +2153,7 @@
       ],
       "extra": {
         "actor": "Vigilo operators",
+        "downgraded_reason": "short_path",
         "framework": "vigilo",
         "ioc_type": "uri_string",
         "reported": "2026-11-25",
@@ -2161,8 +2162,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-56882966",
@@ -2503,8 +2504,8 @@
         "WAF_ACCESS",
         "API_GATEWAY"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595",
@@ -2513,9 +2514,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "ALERT",
       "description": "ThreatDefence WAF 签名组 `wsus-from-internet`（tier=opt-in, op=contains, nocase=True, boundary=False）。",
-      "noise_guard": "WAF 处置等级=opt-in；建议先观察再切阻断",
+      "noise_guard": "WAF 处置等级=opt-in；可选加固规则，需确认业务不依赖后再启用阻断",
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
@@ -2523,6 +2524,7 @@
       ],
       "extra": {
         "boundary": false,
+        "downgraded_reason": "waf_opt_in",
         "frameworks": [
           "cairn"
         ],
@@ -2537,8 +2539,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-6C134415",
@@ -2756,8 +2758,8 @@
         "WAF_ACCESS",
         "API_GATEWAY"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595",
@@ -2766,9 +2768,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "ALERT",
       "description": "ThreatDefence WAF 签名组 `wsus-from-internet`（tier=opt-in, op=contains, nocase=True, boundary=False）。",
-      "noise_guard": "WAF 处置等级=opt-in；建议先观察再切阻断",
+      "noise_guard": "WAF 处置等级=opt-in；可选加固规则，需确认业务不依赖后再启用阻断",
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
@@ -2776,6 +2778,7 @@
       ],
       "extra": {
         "boundary": false,
+        "downgraded_reason": "waf_opt_in",
         "frameworks": [
           "cairn"
         ],
@@ -2790,8 +2793,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-81951BBA",
@@ -3456,8 +3459,8 @@
         "WAF_ACCESS",
         "API_GATEWAY"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
+      "intent_tier": "DUAL_USE",
+      "confidence": "MEDIUM",
       "fp_risk": "MEDIUM",
       "mitre_attack": [
         "T1595",
@@ -3466,9 +3469,9 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "ALERT",
       "description": "ThreatDefence WAF 签名组 `wsus-from-internet`（tier=opt-in, op=contains, nocase=True, boundary=False）。",
-      "noise_guard": "WAF 处置等级=opt-in；建议先观察再切阻断",
+      "noise_guard": "WAF 处置等级=opt-in；可选加固规则，需确认业务不依赖后再启用阻断",
       "source_id": "threatdefence-waf-signatures",
       "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/waf/signatures.yaml",
       "sources": [
@@ -3476,6 +3479,7 @@
       ],
       "extra": {
         "boundary": false,
+        "downgraded_reason": "waf_opt_in",
         "frameworks": [
           "cairn"
         ],
@@ -3490,8 +3494,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-A694D8F1",
@@ -3879,7 +3883,7 @@
       ],
       "soc_action": "ENRICH",
       "description": "Sandcat implant check-in path on the Incalmo C2, POST every 3 seconds with a base64 JSON body (agent_routes.py:31-92). Caldera uses the same path; common word, use with the answer prefix eyJwYXciOiAi",
-      "noise_guard": "上游置信度=LOW；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短路径易误报，已自动降级为狩猎；上游置信度=LOW；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/cylabcyberautonomy/Incalmo/blob/8cd02e0e94889461bd04924c1db5b79cf7dc256c/incalmo/c2server/routes/agent_routes.py#L31",
       "sources": [
@@ -3887,6 +3891,7 @@
       ],
       "extra": {
         "actor": "Incalmo operators",
+        "downgraded_reason": "short_path",
         "framework": "incalmo",
         "ioc_type": "uri_string",
         "reported": "2026-11-02",
@@ -3895,8 +3900,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-PATH-B2FEA004",

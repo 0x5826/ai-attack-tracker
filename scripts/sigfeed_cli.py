@@ -199,9 +199,27 @@ def cmd_qa(args: argparse.Namespace) -> int:
     }
     details: dict[str, list[str]] = {k: [] for k in issues}
 
+    warnings = {
+        "SHORT_BLOCK_RISK": 0,
+        "OPT_IN_BLOCK": 0,
+        "DOWNGRADED_COUNT": 0,
+    }
+    warn_samples: dict[str, list[str]] = {k: [] for k in warnings}
+
     for r in rows:
         fid = r["fp_id"]
-        if not (r["pattern"] or "").strip():
+        pat = (r["pattern"] or "").strip()
+        ex = json.loads(r["extra_json"] or "{}")
+        if ex.get("downgraded_reason"):
+            warnings["DOWNGRADED_COUNT"] += 1
+        if r["soc_action"] == "BLOCK_CANDIDATE":
+            if ex.get("waf_tier") == "opt-in":
+                warnings["OPT_IN_BLOCK"] += 1
+                warn_samples["OPT_IN_BLOCK"].append(f"{fid}:{pat}")
+            if r["feature_type"] in ("USER_AGENT", "PAYLOAD_STRING", "API_PATH") and len(pat) <= 6:
+                warnings["SHORT_BLOCK_RISK"] += 1
+                warn_samples["SHORT_BLOCK_RISK"].append(f"{fid}:{pat}")
+        if not pat:
             issues["EMPTY_PAT"] += 1
             details["EMPTY_PAT"].append(fid)
         if not (r["entity_name"] or "").strip():
@@ -269,8 +287,10 @@ def cmd_qa(args: argparse.Namespace) -> int:
     report = {
         "active": len(rows),
         "checks": issues,
+        "warnings": warnings,
         "status": "OK" if (len(rows) > 0 and not failed) else "FAIL",
         "samples": {k: details[k][:5] for k in failed},
+        "warning_samples": {k: warn_samples[k][:5] for k in warnings if warn_samples[k]},
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["status"] == "OK" else 1

@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "attack_iocs_ip",
   "description": "Observed AI attack framework source/infrastructure IP addresses & CIDRs",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 281,
   "items": [
     {
@@ -328,7 +328,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -344,8 +344,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-068DE3DC",
@@ -1106,7 +1106,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -1122,8 +1122,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-14BC84B3",
@@ -2968,7 +2968,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -2984,8 +2984,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-3FC640ED",
@@ -3180,7 +3180,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -3196,8 +3196,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-43974CDB",
@@ -3306,7 +3306,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -3322,8 +3322,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-451E989B",
@@ -3778,7 +3778,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -3794,8 +3794,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-518AA958",
@@ -4298,7 +4298,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "FBI FLASH: historically observed infrastructure; the FBI says to validate before blocking",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -4314,8 +4314,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-5FCD2C1A",
@@ -5600,7 +5600,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -5616,8 +5616,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-79BA66BE",
@@ -6032,7 +6032,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -6048,8 +6048,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-82E80763",
@@ -7554,7 +7554,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -7570,8 +7570,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-A813D211",
@@ -7770,7 +7770,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -7786,8 +7786,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-AF50CC07",
@@ -7984,7 +7984,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "FBI FLASH: historically observed infrastructure; the FBI says to validate before blocking",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -8000,8 +8000,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-B36D5CF4",
@@ -8374,7 +8374,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Unit 42: activity assessed as ARTEX; not all of it is malicious",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -8390,8 +8390,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-B6CEB456",
@@ -8502,7 +8502,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -8518,8 +8518,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-B788EEF7",
@@ -9330,7 +9330,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -9346,8 +9346,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-CB335E4B",
@@ -10726,7 +10726,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "FBI FLASH: historically observed infrastructure; the FBI says to validate before blocking",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -10742,8 +10742,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-E33F73D2",
@@ -10852,7 +10852,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ALERT",
       "description": "Captured by MadPot (Oct-Nov 2026)",
       "noise_guard": "上游建议动作=vet-then-block，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -10868,8 +10868,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-E79E218F",
@@ -11672,7 +11672,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Captured by MadPot (Oct-Nov 2026) | Shared Cloudflare egress range: do NOT block",
       "noise_guard": "上游建议动作=monitor，置信度=LOW",
       "source_id": "stop-artex-iocs",
@@ -11688,8 +11688,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-IP-F79D5E4A",
@@ -12148,7 +12148,7 @@
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "HUNT",
+      "soc_action": "ENRICH",
       "description": "Hosting range with more than 200 ARTEX-associated addresses in the Cisco Talos and ReversingLabs lists | Whole hosting range: monitor, do not block without review",
       "noise_guard": "上游建议动作=monitor，置信度=MEDIUM",
       "source_id": "stop-artex-iocs",
@@ -12164,8 +12164,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:52+08:00",
-      "last_verified": "2026-12-29T11:16:52+08:00",
-      "updated_at": "2026-12-29T11:16:52+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     }
   ]
 }

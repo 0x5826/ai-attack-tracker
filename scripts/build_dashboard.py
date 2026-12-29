@@ -18,8 +18,46 @@ DATA_SCRIPT_TAG = '<script src="./data.js"></script>'
 MAX_CHANGES_PREVIEW = 200
 
 
+_PROMOTED_EXTRA_KEYS = frozenset({
+    "ioc_type",
+    "waf_field",
+    "framework",
+    "frameworks",
+    "reporter",
+    "reported",
+    "review_by",
+    "waf_tier",
+    "upstream_action",
+    "boundary",
+    "nocase",
+    "downgraded_reason",
+})
+
+
+def _extract_frameworks(ex: dict) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    fw_str = str(ex.get("framework") or "").strip()
+    if fw_str:
+        for tok in fw_str.split():
+            k = tok.strip().lower()
+            if k and k not in seen:
+                seen.add(k)
+                out.append(k)
+    fw_list = ex.get("frameworks")
+    if isinstance(fw_list, list):
+        for tok in fw_list:
+            k = str(tok or "").strip().lower()
+            if k and k not in seen:
+                seen.add(k)
+                out.append(k)
+    return out
+
+
 def _compact_fp(it: dict) -> dict:
-    return {
+    ex_raw = it.get("extra") or {}
+    ex_rest = {k: v for k, v in ex_raw.items() if k not in _PROMOTED_EXTRA_KEYS and v not in ("", None, [], {})}
+    row = {
         "id": it["fp_id"],
         "name": it["entity_name"],
         "cat": it["category"],
@@ -38,9 +76,33 @@ def _compact_fp(it: dict) -> dict:
         "src": it["source_id"],
         "srcs": it.get("sources") or [it["source_id"]],
         "url": it.get("source_url") or "",
-        "ex": it.get("extra") or {},
         "lv": it.get("last_verified") or "",
     }
+    sub = str(ex_raw.get("ioc_type") or ex_raw.get("waf_field") or "").strip().lower()
+    if sub:
+        row["sub"] = sub
+    fws = _extract_frameworks(ex_raw)
+    if fws:
+        row["fw"] = fws
+    if ex_raw.get("reporter"):
+        row["rep"] = str(ex_raw["reporter"]).strip()
+    if ex_raw.get("reported"):
+        row["rd"] = str(ex_raw["reported"]).strip()[:10]
+    if ex_raw.get("review_by"):
+        row["rb"] = str(ex_raw["review_by"]).strip()[:10]
+    if ex_raw.get("waf_tier"):
+        row["wt"] = str(ex_raw["waf_tier"]).strip().lower()
+    if ex_raw.get("upstream_action"):
+        row["ua"] = str(ex_raw["upstream_action"]).strip().lower()
+    if ex_raw.get("boundary") is True:
+        row["bd"] = 1
+    if ex_raw.get("nocase") is False:
+        row["nc"] = 0
+    if ex_raw.get("downgraded_reason"):
+        row["dg"] = str(ex_raw["downgraded_reason"]).strip()
+    if ex_rest:
+        row["ex"] = ex_rest
+    return row
 
 
 def _safe_js_json(obj: object) -> str:
@@ -106,6 +168,7 @@ def build_dashboard(
         + list(changelog.get("updated") or [])
         + list(changelog.get("added") or [])
     )
+    recent_changes = list(changelog.get("recent_changes") or [])
 
     tier_rank = {"MALICIOUS": 0, "DUAL_USE": 1, "CANDIDATE": 2, "NEUTRAL_INFRA": 3}
     act_rank = {"BLOCK_CANDIDATE": 0, "ALERT": 1, "HUNT": 2, "ENRICH": 3}
@@ -129,6 +192,7 @@ def build_dashboard(
         "batch_id": changelog.get("batch_id") or "",
         "changes_total": len(all_changes),
         "changes": all_changes[:MAX_CHANGES_PREVIEW],
+        "recent_changes": recent_changes[:MAX_CHANGES_PREVIEW],
     }
 
     js_body = f"window.__SIGFEED_DATA__ = {_safe_js_json(payload)};\n"

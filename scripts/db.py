@@ -135,6 +135,7 @@ CREATE TABLE IF NOT EXISTS log_recipes (
     behavior_hint TEXT NOT NULL,
     spl_template TEXT NOT NULL DEFAULT '',
     kql_template TEXT NOT NULL DEFAULT '',
+    graylog_template TEXT NOT NULL DEFAULT '',
     sigma_hint TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL
 );
@@ -206,6 +207,10 @@ def _ensure_migrations(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE fingerprint_changes ADD COLUMN batch_id TEXT NOT NULL DEFAULT ''")
     if "diff_json" not in chg_cols:
         conn.execute("ALTER TABLE fingerprint_changes ADD COLUMN diff_json TEXT NOT NULL DEFAULT '{}'")
+
+    rcp_cols = {r["name"] for r in conn.execute("PRAGMA table_info(log_recipes)").fetchall()}
+    if "graylog_template" not in rcp_cols:
+        conn.execute("ALTER TABLE log_recipes ADD COLUMN graylog_template TEXT NOT NULL DEFAULT ''")
 
     # Backfill fingerprint_sources for legacy rows that predate the mapping table
     conn.execute(
@@ -586,6 +591,7 @@ def upsert_log_recipe(conn: sqlite3.Connection, recipe: dict) -> str:
     static_fields = _norm_list(recipe.get("static_fields"))
     spl_template = str(recipe.get("spl_template") or "").strip()
     kql_template = str(recipe.get("kql_template") or "").strip()
+    graylog_template = str(recipe.get("graylog_template") or "").strip()
     sigma_hint = str(recipe.get("sigma_hint") or "").strip()
     tc_json = json.dumps(target_categories, ensure_ascii=False)
     sf_json = json.dumps(static_fields, ensure_ascii=False)
@@ -597,19 +603,19 @@ def upsert_log_recipe(conn: sqlite3.Connection, recipe: dict) -> str:
             """
             INSERT INTO log_recipes (
                 recipe_id, title, target_categories, log_source, static_fields,
-                behavior_hint, spl_template, kql_template, sigma_hint, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                behavior_hint, spl_template, kql_template, graylog_template, sigma_hint, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (recipe_id, title, tc_json, log_source, sf_json, behavior_hint, spl_template, kql_template, sigma_hint, ts),
+            (recipe_id, title, tc_json, log_source, sf_json, behavior_hint, spl_template, kql_template, graylog_template, sigma_hint, ts),
         )
         return "added"
 
     old_tuple = (
         existing["title"], existing["target_categories"], existing["log_source"],
         existing["static_fields"], existing["behavior_hint"],
-        existing["spl_template"], existing["kql_template"], existing["sigma_hint"],
+        existing["spl_template"], existing["kql_template"], existing["graylog_template"], existing["sigma_hint"],
     )
-    new_tuple = (title, tc_json, log_source, sf_json, behavior_hint, spl_template, kql_template, sigma_hint)
+    new_tuple = (title, tc_json, log_source, sf_json, behavior_hint, spl_template, kql_template, graylog_template, sigma_hint)
     if old_tuple == new_tuple:
         return "unchanged"
 
@@ -617,10 +623,10 @@ def upsert_log_recipe(conn: sqlite3.Connection, recipe: dict) -> str:
         """
         UPDATE log_recipes SET
             title = ?, target_categories = ?, log_source = ?, static_fields = ?,
-            behavior_hint = ?, spl_template = ?, kql_template = ?, sigma_hint = ?, updated_at = ?
+            behavior_hint = ?, spl_template = ?, kql_template = ?, graylog_template = ?, sigma_hint = ?, updated_at = ?
         WHERE recipe_id = ?
         """,
-        (title, tc_json, log_source, sf_json, behavior_hint, spl_template, kql_template, sigma_hint, ts, recipe_id),
+        (title, tc_json, log_source, sf_json, behavior_hint, spl_template, kql_template, graylog_template, sigma_hint, ts, recipe_id),
     )
     return "updated"
 

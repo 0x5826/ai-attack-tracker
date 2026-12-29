@@ -222,16 +222,38 @@ tags:
         self.assertEqual(len(td_no_hash), 2)
         self.assertNotIn("FILE_HASH", {x["feature_type"] for x in td_no_hash})
 
-        # Stop-Artex-Against IOC CSV parser
+        # Stop-Artex-Against IOC CSV parser (including vet-then-block / monitor / short-pattern guard)
         sa_csv = (
             "type,value,confidence,action,context,source,source_url,reported\n"
             "user_agent,ARTEX-worker/1.0,high,block,Worker UA,GTIG,https://example.test/sa,2026-10-31\n"
+            "ipv4,198.51.100.10,medium,vet-then-block,Review before block,Unit42,https://example.test/u42,2026-11-02\n"
+            "domain,watch.example.test,low,monitor,Monitor only,Unit42,https://example.test/u42,2026-11-02\n"
         ).encode("utf-8")
         sa_items = fetch_sources.parse_stop_artex_ioc_csv(sa_csv, {"url": "https://example.test/sa"})
         self.assertEqual(sa_items[0]["soc_action"], "BLOCK_CANDIDATE")
         self.assertEqual(sa_items[0]["intent_tier"], "MALICIOUS")
+        self.assertEqual(sa_items[1]["soc_action"], "ALERT")
+        self.assertEqual(sa_items[2]["soc_action"], "ENRICH")
 
-        # ThreatDefence WAF signatures YAML parser
+        # High-FP short patterns & favicon hashes must be downgraded conservatively
+        fp_csv = (
+            "type,value,confidence,context,actor,source,source_url,reported,review_by,framework\n"
+            "user_agent,cyber,high,Short UA,X,Lab,https://example.test/x,2026-11-09,,cyber-harness\n"
+            "string,ZQ,high,Very short string,X,Lab,https://example.test/x,2026-11-09,,hermes\n"
+            "favicon_mmh3,-576220750,high,Favicon hash,X,Lab,https://example.test/x,2026-11-09,,artex\n"
+            "port,8787,high,Bare port,X,Lab,https://example.test/x,2026-11-09,,artex\n"
+        ).encode("utf-8")
+        fp_items = {x["pattern"]: x for x in fetch_sources.parse_threatdefence_ioc_csv(fp_csv, {"url": "https://example.test/fp"}, today="2026-12-29")}
+        self.assertEqual(fp_items["cyber"]["soc_action"], "HUNT")
+        self.assertEqual(fp_items["cyber"]["extra"]["downgraded_reason"], "short_ua")
+        self.assertEqual(fp_items["ZQ"]["soc_action"], "ENRICH")
+        self.assertEqual(fp_items["ZQ"]["extra"]["downgraded_reason"], "short_string")
+        self.assertEqual(fp_items["-576220750"]["soc_action"], "ENRICH")
+        self.assertEqual(fp_items["-576220750"]["extra"]["downgraded_reason"], "favicon_hash")
+        self.assertEqual(fp_items["8787"]["soc_action"], "ENRICH")
+        self.assertEqual(fp_items["8787"]["extra"]["downgraded_reason"], "bare_port")
+
+        # ThreatDefence WAF signatures YAML parser (opt-in must NOT become BLOCK_CANDIDATE)
         waf_yml = (
             "as_of: \"2026-11-23\"\n"
             "groups:\n"
@@ -248,11 +270,23 @@ tags:
             "        values:\n"
             "          - artex-readonly/\n"
             "          - hexstrike-http-framework/\n"
+            "  - id: wsus-from-internet\n"
+            "    title: WSUS exposed\n"
+            "    tier: opt-in\n"
+            "    matchers:\n"
+            "      - field: uri\n"
+            "        op: contains\n"
+            "        nocase: true\n"
+            "        values:\n"
+            "          - /apiremoting30/webservice.asmx\n"
         ).encode("utf-8")
         waf_items = fetch_sources.parse_threatdefence_waf_yaml(waf_yml, {"url": "https://example.test/waf.yaml"})
-        self.assertEqual(len(waf_items), 2)
-        self.assertTrue(all(x["soc_action"] == "BLOCK_CANDIDATE" for x in waf_items))
-        self.assertTrue(all(x["extra"]["boundary"] is True for x in waf_items))
+        self.assertEqual(len(waf_items), 3)
+        by_pat = {x["pattern"]: x for x in waf_items}
+        self.assertEqual(by_pat["artex-readonly/"]["soc_action"], "BLOCK_CANDIDATE")
+        self.assertTrue(by_pat["artex-readonly/"]["extra"]["boundary"])
+        self.assertEqual(by_pat["/apiremoting30/webservice.asmx"]["soc_action"], "ALERT")
+        self.assertEqual(by_pat["/apiremoting30/webservice.asmx"]["extra"]["downgraded_reason"], "waf_opt_in")
 
         # github_repo_search isolated as REPO_LEAD / CANDIDATE
         gh_payload = json.dumps({
@@ -312,6 +346,8 @@ tags:
             self.assertGreaterEqual(manifest["attack_fingerprints"], 10)
             self.assertGreaterEqual(manifest["log_recipes"], 4)
             self.assertTrue(manifest["source_health"])
+            exported_recipes = json.loads((out_dir / "log_check_recipes.json").read_text(encoding="utf-8"))["recipes"]
+            self.assertTrue(all(r.get("graylog_template") for r in exported_recipes))
 
             # Verify manifest checksums
             for fmeta in manifest["files"]:
@@ -342,10 +378,18 @@ tags:
             self.assertIn("CommandLine|re:", sigma_edr)
             self.assertNotIn('- "ollama"', sigma_edr)
 
-            # Verify changelog aggregates across BOTH sources in the same batch_id
+            # Verify changelog still selects latest multi-source batch even after a later single-source rerun
+            conn = db.get_conn(db_path)
+            r_solo = db.start_fetch_run(conn, "seed-curated-baseline", batch_id="solo-later")
+            db.finish_fetch_run(conn, r_solo, fetched=1, added=0, updated=0, deprecated=0, status="OK")
+            conn.commit()
+            conn.close()
+            export_feeds.export_all(db_path=db_path, out_dir=out_dir)
+
             changelog = json.loads((out_dir / "changelog_latest.json").read_text(encoding="utf-8"))
             self.assertEqual(changelog["batch_id"], batch_id)
             self.assertEqual(len(changelog["runs"]), 2)
+            self.assertTrue(changelog.get("recent_changes"))
             self.assertTrue(any(x["pattern"] == "sec/demo-agent" for x in changelog["added"]))
             self.assertTrue(any(x["pattern"] == "openrouter.ai" for x in changelog["added"]))
 

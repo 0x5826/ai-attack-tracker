@@ -11,7 +11,9 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -36,6 +38,12 @@ CSV_COLUMNS = [
     "source_id",
     "sources",
     "last_verified",
+    "ioc_subtype",
+    "waf_tier",
+    "boundary",
+    "nocase",
+    "downgraded_reason",
+    "reported",
 ]
 
 
@@ -82,6 +90,7 @@ def _write_csv(path: Path, items: list[dict]) -> None:
         writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, lineterminator="\n")
         writer.writeheader()
         for it in items:
+            ex = it.get("extra") or {}
             writer.writerow({
                 "fp_id": it["fp_id"],
                 "entity_name": it["entity_name"],
@@ -99,6 +108,12 @@ def _write_csv(path: Path, items: list[dict]) -> None:
                 "source_id": it["source_id"],
                 "sources": ";".join(it.get("sources") or [it["source_id"]]),
                 "last_verified": it["last_verified"],
+                "ioc_subtype": ex.get("ioc_type") or ex.get("waf_field") or "",
+                "waf_tier": ex.get("waf_tier") or "",
+                "boundary": "true" if ex.get("boundary") is True else "",
+                "nocase": "false" if ex.get("nocase") is False else ("true" if ex.get("nocase") is True else ""),
+                "downgraded_reason": ex.get("downgraded_reason") or "",
+                "reported": ex.get("reported") or "",
             })
 
 
@@ -298,8 +313,24 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
         sources_map = db.get_sources_map(conn)
         recipe_rows = conn.execute("SELECT * FROM log_recipes ORDER BY recipe_id ASC").fetchall()
 
+        # Prefer the latest multi-source batch so a single-source rerun does not hide the full patrol changelog.
+        multi_batch = conn.execute(
+            """
+            SELECT batch_id
+            FROM fetch_runs
+            WHERE batch_id != ''
+            GROUP BY batch_id
+            HAVING COUNT(DISTINCT source_id) >= 2
+            ORDER BY MAX(id) DESC
+            LIMIT 1
+            """
+        ).fetchone()
         latest_run = conn.execute("SELECT * FROM fetch_runs ORDER BY id DESC LIMIT 1").fetchone()
-        latest_batch_id = latest_run["batch_id"] if (latest_run is not None and latest_run["batch_id"]) else ""
+        latest_batch_id = (
+            multi_batch["batch_id"]
+            if multi_batch is not None
+            else (latest_run["batch_id"] if (latest_run is not None and latest_run["batch_id"]) else "")
+        )
         if latest_batch_id:
             batch_runs = conn.execute(
                 "SELECT * FROM fetch_runs WHERE batch_id = ? ORDER BY id ASC",
@@ -318,6 +349,9 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
         else:
             batch_runs = []
             changes_rows = []
+        recent_change_rows = conn.execute(
+            "SELECT * FROM fingerprint_changes ORDER BY id DESC LIMIT 250"
+        ).fetchall()
         source_health = _load_source_health(conn)
     finally:
         conn.close()
@@ -425,6 +459,7 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
             "behavior_hint": r["behavior_hint"],
             "spl_template": r["spl_template"],
             "kql_template": r["kql_template"],
+            "graylog_template": r["graylog_template"],
             "sigma_hint": r["sigma_hint"],
             "updated_at": r["updated_at"],
         }
@@ -455,13 +490,14 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
         }
 
     changelog_payload = {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "generated_at": generated_at,
         "batch_id": latest_batch_id,
         "runs": [dict(r) for r in batch_runs],
         "added": [_chg_dict(c) for c in changes_rows if c["change_type"] == "added"],
         "updated": [_chg_dict(c) for c in changes_rows if c["change_type"] == "updated"],
         "deprecated": [_chg_dict(c) for c in changes_rows if c["change_type"] == "deprecated"],
+        "recent_changes": [_chg_dict(c) for c in recent_change_rows],
     }
     changelog_path = out_root / "changelog_latest.json"
     _write_json(changelog_path, changelog_payload)
@@ -486,6 +522,24 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
         if it["category"] in ("AI_PENTEST_TOOL", "AI_ATTACK_INFRA", "AI_MALWARE", "LOCAL_INFERENCE_SVC")
         and it["feature_type"] not in ("REPO_LEAD", "SIGMA_REF")
     )
+    block_candidate_cnt = sum(
+        1 for it in active_fps
+        if _is_actionable(it)
+        and it["soc_action"] == "BLOCK_CANDIDATE"
+        and not (it.get("extra") or {}).get("downgraded_reason")
+    )
+    downgraded_cnt = sum(
+        1 for it in active_fps
+        if (it.get("extra") or {}).get("downgraded_reason")
+    )
+    cutoff_30d = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+    recent_30d_cnt = sum(
+        1 for it in active_fps
+        if _is_actionable(it)
+        and it["category"] != "AI_BOT_AGENT"
+        and bool(re.match(r"^\d{4}-\d{2}-\d{2}$", str((it.get("extra") or {}).get("reported") or "")[:10]))
+        and str((it.get("extra") or {}).get("reported") or "")[:10] >= cutoff_30d
+    )
 
     manifest_files = []
     for rel_name, rec_cnt in artifacts:
@@ -498,10 +552,14 @@ def export_all(db_path: Path | str | None = None, out_dir: Path | str | None = N
         })
 
     manifest = {
-        "schema_version": "3.0",
+        "schema_version": "3.1",
         "project": "ai-attack-tracker",
         "generated_at": generated_at,
         "attack_fingerprints": attack_core_cnt,
+        "block_candidates": block_candidate_cnt,
+        "attack_ip_count": len(attack_ip_fps),
+        "recent_30d_reported": recent_30d_cnt,
+        "downgraded_count": downgraded_cnt,
         "sigma_rules_indexed": len(sigma_idx_fps),
         "candidate_leads": len(candidate_fps),
         "spoof_verify_cidrs": len(waf_ip_fps),

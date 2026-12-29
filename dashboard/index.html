@@ -82,15 +82,15 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  body.drawer-open, body.modal-open { overflow: hidden; }
+  body.drawer-open { overflow: hidden; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   button, input, select { font-family: inherit; }
 
   .container {
-    max-width: 1460px;
+    max-width: 1480px;
     margin: 0 auto;
-    padding: 20px 22px 48px;
+    padding: 18px 22px 52px;
   }
 
   /* Header */
@@ -99,46 +99,67 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 18px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
     gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
   }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .brand-logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     background: linear-gradient(135deg, #2563eb, #7c3aed);
     display: grid;
     place-items: center;
     color: #fff;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: -0.5px;
     flex-shrink: 0;
   }
-  .brand h1 {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-  }
-  .brand-meta {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-  .topbar-right {
-    display: flex;
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+  .brand-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .seg-group {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 2px;
   }
+  .main-nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .main-nav-btn:hover { color: var(--text); }
+  .main-nav-btn.active { background: var(--accent); color: #fff; }
+
+  .scope-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .scope-btn:hover { color: var(--text); }
+  .scope-btn.active { background: var(--accent-soft); color: var(--accent); }
+
   .meta-pill {
     font-size: 12px;
     color: var(--text-muted);
@@ -147,12 +168,16 @@
     padding: 5px 10px;
     border-radius: 999px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
+  .meta-pill.ok { color: var(--low); border-color: rgba(62, 201, 133, 0.35); }
+  .meta-pill.err { color: var(--crit); border-color: rgba(255, 77, 90, 0.4); }
+
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--surface);
@@ -164,47 +189,121 @@
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
   }
-  .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); text-decoration: none; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
-  .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+  .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
 
   /* KPI Grid */
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  @media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
   .kpi-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px 16px;
+    padding: 13px 15px;
     cursor: pointer;
     transition: border-color 0.15s, transform 0.12s, background 0.15s;
   }
-  .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-  .kpi-card.active { border-color: var(--accent); background: var(--accent-soft); }
-  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-  .kpi-value { font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
+  .kpi-value { font-size: 25px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .kpi-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; }
-  .kpi-card.kpi-crit .kpi-value { color: var(--crit); }
-  .kpi-card.kpi-high .kpi-value { color: var(--high); }
-  .kpi-card.kpi-ai .kpi-value { color: var(--ai); }
-  .kpi-card.kpi-cyan .kpi-value { color: var(--cyan); }
+  .kpi-crit .kpi-value { color: var(--crit); }
+  .kpi-high .kpi-value { color: var(--high); }
+  .kpi-cyan .kpi-value { color: var(--cyan); }
+  .kpi-low .kpi-value { color: var(--low); }
+  .kpi-ai .kpi-value { color: var(--ai); }
 
-  /* Tabs */
+  /* Generic Cards & Panels */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 17px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-title { font-size: 14.5px; font-weight: 700; margin: 0; }
+  .card-meta { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .panel-title { font-size: 14px; font-weight: 700; margin: 0; }
+
+  /* Overview Layout */
+  .section-stack { display: flex; flex-direction: column; gap: 14px; }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+
+  .trend-wrap { width: 100%; overflow-x: auto; }
+  .trend-svg { width: 100%; min-width: 560px; height: 220px; display: block; }
+  .trend-bar { cursor: pointer; transition: opacity 0.15s; }
+  .trend-bar:hover { opacity: 0.85; }
+  .trend-bar.active { stroke: var(--text); stroke-width: 1.5; }
+  .trend-axis { stroke: var(--border); stroke-width: 1; }
+  .trend-grid { stroke: var(--border); stroke-dasharray: 3 4; stroke-width: 1; opacity: 0.55; }
+  .trend-label { font-family: var(--mono); font-size: 10px; fill: var(--text-dim); text-anchor: middle; }
+  .trend-val { font-family: var(--mono); font-size: 10px; fill: var(--text-muted); text-anchor: middle; }
+
+  .bar-list { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row {
+    cursor: pointer;
+    padding: 5px 7px;
+    border-radius: 7px;
+    transition: background 0.12s;
+  }
+  .bar-row:hover { background: var(--surface-hover); }
+  .bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .bar-name { font-weight: 600; display: flex; align-items: center; gap: 6px; word-break: break-word; }
+  .bar-num { font-family: var(--mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .bar-track { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.2s ease; }
+
+  /* Sub Tabs */
   .nav-tabs {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .tab-group {
     display: inline-flex;
@@ -219,9 +318,9 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -229,38 +328,28 @@
   }
   .tab-btn:hover { color: var(--text); }
   .tab-btn.active { background: var(--accent); color: #fff; }
-  .tab-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .tab-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-  /* Filter Toolbar */
+  /* Toolbar */
   .toolbar {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px 14px;
-    margin-bottom: 14px;
+    padding: 11px 13px;
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
-  .toolbar-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .search-input {
-    flex: 1 1 280px;
-    min-width: 200px;
+    flex: 1 1 250px;
+    min-width: 190px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 8px;
-    padding: 7px 12px;
+    padding: 7px 11px;
     font-size: 13px;
     outline: none;
   }
@@ -270,56 +359,45 @@
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 8px;
-    padding: 7px 10px;
+    padding: 7px 9px;
     font-size: 12.5px;
     outline: none;
     cursor: pointer;
+    max-width: 185px;
   }
   .filter-select:focus { border-color: var(--accent); }
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
+  .chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .quick-chip {
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text-muted);
     border-radius: 999px;
-    padding: 3px 10px;
+    padding: 4px 11px;
     font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.12s;
   }
   .quick-chip:hover { color: var(--text); border-color: var(--border-strong); }
   .quick-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .result-info {
+  .chk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 12px;
     color: var(--text-muted);
-    margin-left: auto;
-    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    user-select: none;
   }
+  .result-info { font-size: 12px; color: var(--text-muted); margin-left: auto; font-variant-numeric: tabular-nums; }
 
   /* Tables */
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-  }
-  table.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.data-table thead th {
     text-align: left;
-    padding: 10px 12px;
+    padding: 9px 11px;
     font-size: 11.5px;
     font-weight: 600;
     color: var(--text-muted);
@@ -327,29 +405,14 @@
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
-  table.data-table tbody tr {
-    border-bottom: 1px solid var(--border);
-    transition: background 0.12s;
-  }
+  table.data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
   table.data-table tbody tr.clickable { cursor: pointer; }
   table.data-table tbody tr:last-child { border-bottom: none; }
   table.data-table tbody tr:hover { background: var(--surface-hover); }
-  table.data-table td {
-    padding: 10px 12px;
-    vertical-align: top;
-  }
-  .mono {
-    font-family: var(--mono);
-    font-size: 12px;
-  }
-  .pattern-cell {
-    max-width: 360px;
-    word-break: break-all;
-    color: var(--text);
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-  }
+  table.data-table td { padding: 9px 11px; vertical-align: top; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .pattern-cell { max-width: 350px; word-break: break-all; display: flex; flex-direction: column; gap: 4px; }
+  .pattern-line { display: flex; align-items: flex-start; gap: 6px; }
   .copy-btn {
     border: 1px solid var(--border);
     background: transparent;
@@ -359,24 +422,12 @@
     font-size: 11px;
     cursor: pointer;
     flex-shrink: 0;
+    white-space: nowrap;
   }
   .copy-btn:hover { color: var(--text); border-color: var(--accent); }
   .copy-btn.copied { color: var(--low); border-color: var(--low); }
-  .entity-name {
-    font-weight: 600;
-    color: var(--text);
-    max-width: 240px;
-    word-break: break-word;
-  }
-  .entity-sub {
-    font-size: 11.5px;
-    color: var(--text-dim);
-    margin-top: 2px;
-    max-width: 240px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+  .entity-name { font-weight: 600; color: var(--text); max-width: 230px; word-break: break-word; }
+  .entity-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Badges */
   .badge {
@@ -405,19 +456,15 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 11px 14px;
     background: var(--surface-2);
     border-top: 1px solid var(--border);
     font-size: 12.5px;
     color: var(--text-muted);
   }
-  .page-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .page-controls { display: flex; align-items: center; gap: 6px; }
 
-  /* Cards Grid (Frameworks & Recipes) */
+  /* Cards Grid */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -435,47 +482,26 @@
     transition: border-color 0.15s, background 0.15s;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
   .fw-card:hover { border-color: var(--accent); background: var(--surface-hover); }
-  .fw-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+  .fw-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .fw-title { font-size: 14.5px; font-weight: 700; word-break: break-word; }
-  .fw-count { font-size: 18px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .fw-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .fw-count { font-size: 19px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .fw-meta { font-size: 11.5px; color: var(--text-dim); font-family: var(--mono); }
 
-  .section-stack { display: flex; flex-direction: column; gap: 14px; }
-  .section-title {
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0 0 10px;
-    color: var(--text);
-  }
+  /* Code Blocks & Recipes */
   .recipe-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .recipe-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .recipe-title { font-size: 15px; font-weight: 700; }
+  .recipe-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .recipe-title { font-size: 14.5px; font-weight: 700; }
   .code-block {
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -497,6 +523,40 @@
     font-weight: 600;
     color: var(--text-muted);
     margin-bottom: 4px;
+    gap: 8px;
+  }
+
+  /* Data API Page */
+  .api-base-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .api-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 960px) { .api-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .api-stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .api-stat-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .api-stat-val { font-size: 18px; font-weight: 700; font-family: var(--mono); }
+  .api-group-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
   }
 
   /* Drawer */
@@ -510,7 +570,7 @@
   }
   .drawer-backdrop.open { display: flex; }
   .drawer {
-    width: min(620px, 100%);
+    width: min(650px, 100%);
     height: 100%;
     background: var(--surface);
     border-left: 1px solid var(--border);
@@ -519,95 +579,55 @@
     flex-direction: column;
   }
   .drawer-head {
-    padding: 16px 20px;
+    padding: 15px 18px;
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
   }
-  .drawer-title { font-size: 16px; font-weight: 700; margin: 0; word-break: break-word; }
+  .drawer-title { font-size: 15.5px; font-weight: 700; margin: 0; word-break: break-word; }
   .drawer-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-family: var(--mono); }
   .drawer-body {
-    padding: 18px 20px 32px;
+    padding: 16px 18px 32px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
-  .kv-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+  .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   @media (max-width: 520px) { .kv-grid { grid-template-columns: 1fr; } }
   .kv-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 9px 12px;
+    padding: 8px 11px;
   }
-  .kv-label { font-size: 11px; color: var(--text-dim); margin-bottom: 3px; }
-  .kv-val { font-size: 13px; font-weight: 600; word-break: break-word; }
-  .detail-block h4 {
-    margin: 0 0 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-  .detail-text {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text);
-  }
+  .kv-label { font-size: 11px; color: var(--text-dim); margin-bottom: 2px; }
+  .kv-val { font-size: 12.5px; font-weight: 600; word-break: break-word; }
+  .detail-block h4 { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .detail-text { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text); }
 
-  /* Modal (Data API) */
-  .modal-backdrop {
+  .toast {
     position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.68);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 120;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    width: min(820px, 100%);
-    max-height: 86vh;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    right: 22px;
+    bottom: 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
     box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s, transform 0.18s;
   }
-  .modal-head {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .modal-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
-  .modal-body {
-    padding: 16px 20px 20px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .toast.show { opacity: 1; transform: translateY(0); }
 
-  .empty-state {
-    padding: 40px 16px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 13.5px;
-  }
+  .empty-state { padding: 36px 16px; text-align: center; color: var(--text-muted); font-size: 13px; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -622,193 +642,436 @@
       </div>
     </div>
     <div class="topbar-right">
+      <nav class="seg-group" aria-label="主视图切换">
+        <button class="main-nav-btn active" data-main="overview" type="button">态势大盘</button>
+        <button class="main-nav-btn" data-main="rules" type="button">指纹与规则</button>
+        <button class="main-nav-btn" data-main="api" type="button">数据接口</button>
+      </nav>
+      <div class="seg-group" id="scopeSwitch" aria-label="时间范围">
+        <button class="scope-btn active" data-scope="all" type="button">全量</button>
+        <button class="scope-btn" data-scope="30d" type="button">近 30 天</button>
+        <button class="scope-btn" data-scope="90d" type="button">近 90 天</button>
+      </div>
       <span class="meta-pill" id="sourceHealthPill">数据源 -</span>
       <span class="meta-pill" id="updatedPill">更新 -</span>
-      <button class="btn" id="btnApiModal" type="button">订阅接口</button>
-      <button class="btn" id="btnTheme" type="button">主题</button>
+      <button class="btn" id="btnTheme" type="button">主题：自动</button>
     </div>
   </header>
 
-  <section class="kpi-grid" id="kpiGrid">
-    <div class="kpi-card kpi-crit" data-kpi="attack_core">
-      <div class="kpi-label">核心攻击指纹</div>
-      <div class="kpi-value" id="kpiAttack">-</div>
-      <div class="kpi-sub">不含规则索引与候选线索</div>
-    </div>
-    <div class="kpi-card kpi-high" data-kpi="malicious">
-      <div class="kpi-label">高危恶意特征</div>
-      <div class="kpi-value" id="kpiMalicious">-</div>
-      <div class="kpi-sub">含建议阻断与告警级</div>
-    </div>
-    <div class="kpi-card kpi-cyan" data-kpi="ip_only">
-      <div class="kpi-label">攻击源 IP</div>
-      <div class="kpi-value" id="kpiIpHash">-</div>
-      <div class="kpi-sub">已观测攻击基础设施 IP 与网段</div>
-    </div>
-    <div class="kpi-card kpi-ai" data-kpi="sigma">
-      <div class="kpi-label">Sigma 规则索引</div>
-      <div class="kpi-value" id="kpiSigma">-</div>
-      <div class="kpi-sub">社区 AI 攻击行为检测规则</div>
-    </div>
-    <div class="kpi-card" data-kpi="candidate">
-      <div class="kpi-label">隔离候选线索</div>
-      <div class="kpi-value" id="kpiCandidate">-</div>
-      <div class="kpi-sub">仅作研判，不进检测规则</div>
-    </div>
-  </section>
+  <!-- MAIN VIEW 1: OVERVIEW -->
+  <section id="main-overview">
+    <div class="kpi-grid" id="kpiGrid"></div>
 
-  <nav class="nav-tabs">
-    <div class="tab-group" role="tablist">
-      <button class="tab-btn active" data-tab="search" type="button">指纹检索</button>
-      <button class="tab-btn" data-tab="frameworks" type="button">攻击框架</button>
-      <button class="tab-btn" data-tab="recipes" type="button">检测模板与规则</button>
-      <button class="tab-btn" data-tab="sources" type="button">源状态与变更</button>
-    </div>
-    <div class="tab-actions">
-      <button class="btn" id="btnExportCsv" type="button">导出筛选 CSV</button>
-      <button class="btn" id="btnResetFilters" type="button">重置筛选</button>
-    </div>
-  </nav>
+    <div class="section-stack">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">上报时间分布</h2>
+            <div class="card-meta" id="trendMeta">按上游报告日期统计，点击柱体可下钻对应月份</div>
+          </div>
+          <div class="tag-list">
+            <span class="badge b-crit">恶意阻断与告警</span>
+            <span class="badge b-accent">双刃与排查</span>
+            <button class="btn btn-sm hidden" id="btnClearMonth" type="button">清除月份筛选</button>
+          </div>
+        </div>
+        <div class="trend-wrap" id="trendChart"></div>
+      </div>
 
-  <!-- Tab 1: Search -->
-  <section id="tab-search">
-    <div class="toolbar">
-      <div class="toolbar-row">
-        <input id="qInput" class="search-input" type="search" placeholder="搜索指纹 ID、攻击框架、特征值、描述、MITRE ATT&CK 或来源..." autocomplete="off">
-        <select id="fCategory" class="filter-select" aria-label="分类">
-          <option value="">全部分类</option>
-        </select>
-        <select id="fFeatureType" class="filter-select" aria-label="特征类型">
-          <option value="">全部特征类型</option>
-        </select>
-        <select id="fIntent" class="filter-select" aria-label="意图等级">
-          <option value="">全部意图等级</option>
-          <option value="MALICIOUS">恶意攻击</option>
-          <option value="DUAL_USE">双刃工具</option>
-          <option value="CANDIDATE">候选线索</option>
-          <option value="NEUTRAL_INFRA">伪造校验基线</option>
-        </select>
-        <select id="fAction" class="filter-select" aria-label="处置建议">
-          <option value="">全部处置建议</option>
-          <option value="BLOCK_CANDIDATE">建议阻断</option>
-          <option value="ALERT">告警</option>
-          <option value="HUNT">狩猎</option>
-          <option value="ENRICH">富化</option>
-        </select>
-        <select id="fLogSource" class="filter-select" aria-label="日志源">
-          <option value="">全部日志源</option>
-        </select>
-        <select id="fSource" class="filter-select" aria-label="采集源">
-          <option value="">全部采集源</option>
-        </select>
-      </div>
-      <div class="chip-row">
-        <button class="quick-chip" data-preset="waf_block" type="button">WAF 高信噪阻断</button>
-        <button class="quick-chip" data-preset="ua" type="button">攻击框架 UA</button>
-        <button class="quick-chip" data-preset="ip" type="button">攻击源 IP</button>
-        <button class="quick-chip" data-preset="path" type="button">利用路径与端点</button>
-        <button class="quick-chip" data-preset="edr" type="button">EDR 进程与产物</button>
-        <button class="quick-chip" data-preset="spoof" type="button">伪造 UA 校验网段</button>
-        <button class="quick-chip" data-preset="candidate" type="button">候选仓库线索</button>
-        <span class="result-info" id="resultInfo">共 0 条</span>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>编号</th>
-              <th>名称与分类</th>
-              <th>特征值</th>
-              <th>类型与匹配</th>
-              <th>意图</th>
-              <th>处置建议</th>
-              <th>置信度</th>
-              <th>来源</th>
-            </tr>
-          </thead>
-          <tbody id="fpTbody"></tbody>
-        </table>
-      </div>
-      <div id="fpEmpty" class="empty-state hidden">没有符合当前筛选条件的指纹。</div>
-      <div class="pagination">
-        <span id="pageMeta">第 0 / 0 页</span>
-        <div class="page-controls">
-          <button class="btn btn-sm" id="btnPrevPage" type="button">上一页</button>
-          <button class="btn btn-sm" id="btnNextPage" type="button">下一页</button>
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">攻击框架排行</h2>
+            <span class="card-meta" id="chartFwMeta">Top 12</span>
+          </div>
+          <div class="bar-list" id="chartFrameworks"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">特征子类型分布</h2>
+            <span class="card-meta">按实际 IOC 子类型统计</span>
+          </div>
+          <div class="bar-list" id="chartSubtypes"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">处置等级与风险分级</h2>
+            <span class="card-meta">不含规则索引与候选线索</span>
+          </div>
+          <div class="bar-list" id="chartActions"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">上报机构排行</h2>
+            <span class="card-meta" id="chartRepMeta">Top 12</span>
+          </div>
+          <div class="bar-list" id="chartReporters"></div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Tab 2: Frameworks -->
-  <section id="tab-frameworks" class="hidden">
-    <div class="toolbar">
-      <div class="toolbar-row">
-        <input id="fwSearch" class="search-input" type="search" placeholder="筛选攻击框架名称（例如 artex、hexstrike、cyberstrikeai、clpz）..." autocomplete="off">
-        <span class="result-info" id="fwResultInfo">0 个框架</span>
-      </div>
-    </div>
-    <div class="cards-grid" id="fwGrid"></div>
-  </section>
-
-  <!-- Tab 3: Recipes & Sigma -->
-  <section id="tab-recipes" class="hidden">
-    <div class="section-stack">
-      <div>
-        <h3 class="section-title">日志检查模板</h3>
-        <div class="section-stack" id="recipesList"></div>
-      </div>
-      <div>
-        <h3 class="section-title">内置静态 Sigma 规则</h3>
-        <div class="section-stack" id="sigmaBuiltins"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tab 4: Source Health & Changes -->
-  <section id="tab-sources" class="hidden">
-    <div class="section-stack">
       <div class="panel">
-        <div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px;">上游采集源健康状态</div>
+        <div class="panel-head">
+          <h2 class="panel-title">重点高危与多源交叉指纹</h2>
+          <button class="btn btn-sm" id="btnJumpBlockList" type="button">进入防护清单</button>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>采集源</th>
-                <th>状态</th>
-                <th>有效链接</th>
-                <th>本次拉取</th>
-                <th>新增 / 更新 / 废弃</th>
-                <th>最近运行时间</th>
-                <th>备注</th>
+                <th>名称与分类</th>
+                <th>特征值</th>
+                <th>子类型</th>
+                <th>处置建议</th>
+                <th>来源数</th>
+                <th>上报日期</th>
               </tr>
             </thead>
-            <tbody id="sourcesTbody"></tbody>
+            <tbody id="ovRecentTbody"></tbody>
           </table>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- MAIN VIEW 2: RULES & WORKBENCH -->
+  <section id="main-rules" class="hidden">
+    <nav class="nav-tabs">
+      <div class="tab-group" role="tablist">
+        <button class="tab-btn active" data-sub="feeds" type="button">防护清单</button>
+        <button class="tab-btn" data-sub="all" type="button">全量指纹</button>
+        <button class="tab-btn" data-sub="frameworks" type="button">攻击框架</button>
+        <button class="tab-btn" data-sub="recipes" type="button">检测模板与规则</button>
+        <button class="tab-btn" data-sub="candidates" type="button">隔离候选线索</button>
+        <button class="tab-btn" data-sub="sources" type="button">源状态与变更</button>
+      </div>
+      <div class="tab-actions">
+        <button class="btn btn-sm" id="btnCopyShareUrl" type="button">复制视图链接</button>
+        <button class="btn btn-sm" id="btnResetFilters" type="button">重置筛选</button>
+      </div>
+    </nav>
+
+    <!-- Sub 1: Actionable Feeds / Blocklist -->
+    <div id="sub-feeds">
+      <div class="toolbar">
+        <div class="chip-row" id="feedPresetChips">
+          <button class="quick-chip active" data-feed="waf_block" type="button">WAF 阻断</button>
+          <button class="quick-chip" data-feed="waf_challenge" type="button">WAF 挑战与告警</button>
+          <button class="quick-chip" data-feed="attack_ip" type="button">攻击源 IP</button>
+          <button class="quick-chip" data-feed="paths_headers" type="button">API 与利用路径</button>
+          <button class="quick-chip" data-feed="edr_core" type="button">EDR 进程与文件</button>
+          <button class="quick-chip" data-feed="container_acct" type="button">容器镜像与账号</button>
+          <button class="quick-chip" data-feed="spoof_cidr" type="button">伪造校验网段</button>
+          <span class="result-info" id="feedResultInfo">共 0 条</span>
+        </div>
+        <div class="toolbar-row">
+          <input id="feedQ" class="search-input" type="search" placeholder="筛选特征值、框架、上报机构或说明..." autocomplete="off">
+          <select id="feedFw" class="filter-select" aria-label="攻击框架">
+            <option value="">全部框架</option>
+          </select>
+          <label class="chk-label">
+            <input type="checkbox" id="feedHideDowngraded" checked>
+            隐藏已降级风险项
+          </label>
+          <button class="btn btn-sm" id="btnCopyFeedRaw" type="button">复制纯值</button>
+          <button class="btn btn-sm" id="btnCopyFeedRegex" type="button">复制正则</button>
+          <button class="btn btn-sm" id="btnCopyFeedSpl" type="button">复制 SPL</button>
+          <button class="btn btn-sm" id="btnCopyFeedKql" type="button">复制 KQL</button>
+          <button class="btn btn-sm" id="btnCopyFeedGraylog" type="button">复制 Graylog</button>
+          <button class="btn btn-sm" id="btnExportFeedCsv" type="button">导出 CSV</button>
+          <button class="btn btn-sm" id="btnExportFeedJson" type="button">导出 JSON</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>特征值与风险标记</th>
+                <th>子类型与匹配</th>
+                <th>处置建议</th>
+                <th>置信度</th>
+                <th>上报日期</th>
+                <th>来源</th>
+              </tr>
+            </thead>
+            <tbody id="feedTbody"></tbody>
+          </table>
+        </div>
+        <div id="feedEmpty" class="empty-state hidden">当前场景下没有匹配记录。</div>
+        <div class="pagination">
+          <span id="feedPageMeta">第 0 / 0 页</span>
+          <div class="page-controls">
+            <button class="btn btn-sm" id="btnFeedPrev" type="button">上一页</button>
+            <button class="btn btn-sm" id="btnFeedNext" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 2: All Fingerprints Search -->
+    <div id="sub-all" class="hidden">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="qInput" class="search-input" type="search" placeholder="搜索指纹 ID、框架、特征值、描述、MITRE 或上报机构..." autocomplete="off">
+          <select id="fCategory" class="filter-select" aria-label="分类"><option value="">全部分类</option></select>
+          <select id="fFeatureType" class="filter-select" aria-label="特征类型"><option value="">全部类型</option></select>
+          <select id="fSubType" class="filter-select" aria-label="子类型"><option value="">全部子类型</option></select>
+          <select id="fAction" class="filter-select" aria-label="处置建议">
+            <option value="">全部处置</option>
+            <option value="BLOCK_CANDIDATE">建议阻断</option>
+            <option value="ALERT">告警</option>
+            <option value="HUNT">狩猎</option>
+            <option value="ENRICH">富化</option>
+          </select>
+          <select id="fSort" class="filter-select" aria-label="排序">
+            <option value="default">排序：默认优先级</option>
+            <option value="reported_desc">排序：上报时间新到旧</option>
+            <option value="srcs_desc">排序：来源数多到少</option>
+            <option value="len_asc">排序：特征长度短到长</option>
+            <option value="verified_desc">排序：核验时间新到旧</option>
+          </select>
+        </div>
+        <div class="toolbar-row">
+          <select id="fIntent" class="filter-select" aria-label="意图等级">
+            <option value="">全部意图</option>
+            <option value="MALICIOUS">恶意攻击</option>
+            <option value="DUAL_USE">双刃工具</option>
+            <option value="CANDIDATE">候选线索</option>
+            <option value="NEUTRAL_INFRA">校验基线</option>
+          </select>
+          <select id="fLogSource" class="filter-select" aria-label="日志源"><option value="">全部日志源</option></select>
+          <select id="fSource" class="filter-select" aria-label="采集源"><option value="">全部采集源</option></select>
+          <select id="fReporter" class="filter-select" aria-label="上报机构"><option value="">全部上报机构</option></select>
+          <select id="fFramework" class="filter-select" aria-label="攻击框架"><option value="">全部框架</option></select>
+          <select id="fRiskFlag" class="filter-select" aria-label="风险筛选">
+            <option value="">全部风险状态</option>
+            <option value="downgraded">仅已降级风险项</option>
+            <option value="clean">仅未降级项</option>
+            <option value="multisource">仅多源交叉项</option>
+            <option value="boundary">仅需词边界项</option>
+          </select>
+          <span class="result-info" id="allResultInfo">共 0 条</span>
+        </div>
+        <div class="chip-row" id="activeFilterChips">
+          <button class="btn btn-sm" id="btnExportAllCsv" type="button">导出筛选 CSV</button>
+          <button class="btn btn-sm" id="btnExportAllJson" type="button">导出筛选 JSON</button>
+        </div>
+      </div>
 
       <div class="panel">
-        <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-weight:700;font-size:14px;">最新批次变更样本</span>
-          <span class="mono" style="color:var(--text-muted);" id="batchIdMeta"></span>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>名称与分类</th>
+                <th>特征值与风险标记</th>
+                <th>子类型与匹配</th>
+                <th>意图</th>
+                <th>处置建议</th>
+                <th>置信度</th>
+                <th>上报日期</th>
+                <th>来源</th>
+              </tr>
+            </thead>
+            <tbody id="fpTbody"></tbody>
+          </table>
+        </div>
+        <div id="fpEmpty" class="empty-state hidden">没有符合当前筛选条件的指纹。</div>
+        <div class="pagination">
+          <span id="pageMeta">第 0 / 0 页</span>
+          <div class="page-controls">
+            <button class="btn btn-sm" id="btnPrevPage" type="button">上一页</button>
+            <button class="btn btn-sm" id="btnNextPage" type="button">下一页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 3: Frameworks -->
+    <div id="sub-frameworks" class="hidden">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="fwSearch" class="search-input" type="search" placeholder="筛选攻击框架名称（如 artex、hexstrike、cyberstrikeai、clpz）..." autocomplete="off">
+          <span class="result-info" id="fwResultInfo">0 个框架</span>
+        </div>
+      </div>
+      <div class="cards-grid" id="fwGrid"></div>
+    </div>
+
+    <!-- Sub 4: Recipes & Sigma Rules -->
+    <div id="sub-recipes" class="hidden">
+      <div class="section-stack">
+        <div>
+          <h3 style="font-size:14px;font-weight:700;margin:0 0 10px;">日志检查模板</h3>
+          <div class="section-stack" id="recipesList"></div>
+        </div>
+        <div>
+          <h3 style="font-size:14px;font-weight:700;margin:0 0 10px;">内置静态 Sigma 规则</h3>
+          <div class="section-stack" id="sigmaBuiltins"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">社区 Sigma 规则索引</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="sigmaQ" class="search-input" style="min-width:200px;flex:0 1 240px;padding:5px 9px;" type="search" placeholder="筛选规则标题、标签或 MITRE..." autocomplete="off">
+              <select id="sigmaSource" class="filter-select" style="padding:5px 8px;" aria-label="规则源"><option value="">全部规则源</option></select>
+              <span class="result-info" id="sigmaResultInfo">0 条</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>规则标题</th>
+                  <th>级别</th>
+                  <th>MITRE</th>
+                  <th>规则源</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="sigmaIdxTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 5: Isolated Candidate Leads -->
+    <div id="sub-candidates" class="hidden">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="candQ" class="search-input" type="search" placeholder="搜索候选仓库名、描述或语言..." autocomplete="off">
+          <select id="candSource" class="filter-select" aria-label="线索源"><option value="">全部线索源</option></select>
+          <span class="result-info" id="candResultInfo">0 条线索</span>
+        </div>
+        <div class="detail-text" style="font-size:12px;color:var(--text-muted);">以下线索仅用于人工研判与新框架发现，未混入任何 WAF、代理、API 网关或 EDR 检测规则文件。</div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>仓库名称</th>
+                <th>说明</th>
+                <th>星标</th>
+                <th>语言</th>
+                <th>最近推送</th>
+                <th>来源</th>
+                <th>链接</th>
+              </tr>
+            </thead>
+            <tbody id="candTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 6: Source Health & Changes -->
+    <div id="sub-sources" class="hidden">
+      <div class="section-stack">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">上游采集源健康状态</h3>
+            <span class="card-meta" id="srcHealthMeta"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>采集源</th>
+                  <th>状态</th>
+                  <th>有效链接</th>
+                  <th>本次拉取</th>
+                  <th>新增 / 更新 / 废弃</th>
+                  <th>最近运行时间</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 class="panel-title">变更明细</h3>
+              <div class="seg-group">
+                <button class="scope-btn active" data-chg-mode="batch" type="button">最新全量批次</button>
+                <button class="scope-btn" data-chg-mode="recent" type="button">近期跨批变更</button>
+              </div>
+            </div>
+            <span class="mono" style="color:var(--text-muted);" id="batchIdMeta"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>类型</th>
+                  <th>编号</th>
+                  <th>特征类型</th>
+                  <th>特征值</th>
+                  <th>关键变更</th>
+                  <th>时间</th>
+                </tr>
+              </thead>
+              <tbody id="changesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN VIEW 3: DATA API & SUBSCRIPTIONS -->
+  <section id="main-api" class="hidden">
+    <div class="section-stack">
+      <div class="api-base-bar">
+        <span style="font-weight:700;font-size:13px;white-space:nowrap;">订阅基址</span>
+        <input id="apiBaseInput" class="search-input mono" style="flex:1 1 320px;" type="url" aria-label="订阅基址">
+        <button class="btn btn-sm" id="btnApiBaseApply" type="button">应用</button>
+        <button class="btn btn-sm" id="btnApiBaseReset" type="button">恢复默认</button>
+        <span class="meta-pill" id="apiBaseHint">自动识别</span>
+      </div>
+
+      <div class="api-summary-grid" id="apiSummaryGrid"></div>
+
+      <div id="apiGroupsWrap" class="section-stack"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">快速接入示例</h2>
+          <div class="seg-group">
+            <button class="scope-btn active" data-snippet="shell" type="button">Shell 增量校验</button>
+            <button class="scope-btn" data-snippet="splunk" type="button">Splunk Lookup</button>
+            <button class="scope-btn" data-snippet="python" type="button">Python 拉取校验</button>
+          </div>
+        </div>
+        <div class="code-header">
+          <span id="snippetLabel">使用 manifest.json 比对 SHA-256，仅在哈希变化时下载对应文件</span>
+          <button class="copy-btn" id="btnCopySnippet" type="button">复制</button>
+        </div>
+        <pre class="code-block" id="snippetCode"></pre>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">导出字段契约</h2>
+          <span class="card-meta">对齐 CSV 与 JSON 订阅文件</span>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>类型</th>
-                <th>编号</th>
-                <th>特征类型</th>
-                <th>特征值</th>
-                <th>名称</th>
-                <th>时间</th>
+                <th>字段名</th>
+                <th>说明</th>
+                <th>取值或约定</th>
               </tr>
             </thead>
-            <tbody id="changesTbody"></tbody>
+            <tbody id="apiSchemaTbody"></tbody>
           </table>
         </div>
       </div>
@@ -830,29 +1093,31 @@
   </aside>
 </div>
 
-<!-- Data API Modal -->
-<div class="modal-backdrop" id="apiModalBackdrop" role="dialog" aria-modal="true">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>订阅文件与 SHA-256 校验</h2>
-      <button class="btn btn-sm" id="btnCloseApiModal" type="button">关闭</button>
-    </div>
-    <div class="modal-body" id="apiModalBody"></div>
-  </div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script src="./data.js"></script>
 <script>
 (function () {
   "use strict";
 
-  const DATA = window.__SIGFEED_DATA__ || { manifest: {}, fingerprints: [], recipes: [], sigma_files: [], changes: [], changes_total: 0 };
+  const DATA = window.__SIGFEED_DATA__ || {
+    manifest: {},
+    fingerprints: [],
+    recipes: [],
+    sigma_files: [],
+    changes: [],
+    recent_changes: [],
+    changes_total: 0,
+    batch_id: "",
+  };
   const MANIFEST = DATA.manifest || {};
   const ALL_FPS = Array.isArray(DATA.fingerprints) ? DATA.fingerprints : [];
   const RECIPES = Array.isArray(DATA.recipes) ? DATA.recipes : [];
   const SIGMA_FILES = Array.isArray(DATA.sigma_files) ? DATA.sigma_files : [];
-  const CHANGES = Array.isArray(DATA.changes) ? DATA.changes : [];
+  const BATCH_CHANGES = Array.isArray(DATA.changes) ? DATA.changes : [];
+  const RECENT_CHANGES = Array.isArray(DATA.recent_changes) ? DATA.recent_changes : [];
   const PAGE_SIZE = 50;
+  const DEFAULT_PUBLIC_ORIGIN = "https://ai-attack-tracker.seckv.com";
 
   const CAT_LABEL = {
     AI_PENTEST_TOOL: "AI 攻击工具",
@@ -882,6 +1147,28 @@
     SIGMA_REF: "Sigma 规则",
     REPO_LEAD: "仓库线索",
   };
+  const SUB_LABEL = {
+    user_agent: "UA 标识",
+    ipv4: "IPv4 地址",
+    ipv6: "IPv6 地址",
+    ipv4_range: "IPv4 网段",
+    ipv6_range: "IPv6 网段",
+    domain: "域名",
+    url: "URL",
+    uri_string: "URI 串",
+    uri: "URI 路径",
+    http_header: "HTTP 头",
+    header_name: "HTTP 头名",
+    authorization: "鉴权头",
+    file_path: "文件路径",
+    file_name: "文件名",
+    docker_image: "容器镜像",
+    account_name: "账号名",
+    favicon_mmh3: "Favicon 哈希",
+    port: "端口号",
+    string: "特征串",
+    body: "请求体特征",
+  };
   const INTENT_LABEL = {
     MALICIOUS: "恶意攻击",
     DUAL_USE: "双刃工具",
@@ -903,21 +1190,104 @@
     port_path: "端口路径",
     reference: "索引",
   };
+  const DOWNGRADE_LABEL = {
+    short_ua: "短串降级",
+    short_string: "短串降级",
+    short_path: "短路径降级",
+    generic_artifact: "通用名降级",
+    bare_port: "纯端口",
+    favicon_hash: "图标哈希",
+    waf_opt_in: "可选规则",
+  };
+  const FEED_FILE_META = {
+    "waf_attack_signatures.csv": { group: "block", desc: "WAF 高信噪恶意入站特征 CSV" },
+    "waf_attack_signatures.json": { group: "block", desc: "WAF 高信噪恶意入站特征 JSON" },
+    "waf_ai_agents.csv": { group: "block", desc: "仅含 UA 的 WAF 识别清单 CSV" },
+    "waf_ai_agents.json": { group: "block", desc: "仅含 UA 的 WAF 识别清单 JSON" },
+    "attack_iocs_ip.csv": { group: "block", desc: "已观测攻击源 IP 与 CIDR CSV" },
+    "attack_iocs_ip.json": { group: "block", desc: "已观测攻击源 IP 与 CIDR JSON" },
+    "proxy_llm_endpoints.csv": { group: "hunt", desc: "代理与 NDR 端点、路径与端口 CSV" },
+    "proxy_llm_endpoints.json": { group: "hunt", desc: "代理与 NDR 端点、路径与端口 JSON" },
+    "api_gateway_signatures.csv": { group: "hunt", desc: "API 网关利用路径与异常头 CSV" },
+    "api_gateway_signatures.json": { group: "hunt", desc: "API 网关利用路径与异常头 JSON" },
+    "edr_ai_tools.csv": { group: "hunt", desc: "EDR 进程、命令行与文件产物 CSV" },
+    "edr_ai_tools.json": { group: "hunt", desc: "EDR 进程、命令行与文件产物 JSON" },
+    "attack_iocs_artifacts.csv": { group: "hunt", desc: "文件路径、镜像、账号与载荷串 CSV" },
+    "attack_iocs_artifacts.json": { group: "hunt", desc: "文件路径、镜像、账号与载荷串 JSON" },
+    "sigma_rules_index.csv": { group: "rules", desc: "社区 AI 攻击 Sigma 规则索引 CSV" },
+    "sigma_rules_index.json": { group: "rules", desc: "社区 AI 攻击 Sigma 规则索引 JSON" },
+    "log_check_recipes.json": { group: "rules", desc: "SPL、KQL 与 Graylog 日志排查模板" },
+    "sigma/edr_ai_tools_and_local_llm.yml": { group: "rules", desc: "内置 EDR 检测 Sigma 规则" },
+    "sigma/proxy_unmanaged_llm_api.yml": { group: "rules", desc: "内置代理出口 Sigma 规则" },
+    "waf_bot_ip_ranges.csv": { group: "verify", desc: "官方爬虫出口网段（仅用于伪造 UA 核验）CSV" },
+    "waf_bot_ip_ranges.json": { group: "verify", desc: "官方爬虫出口网段（仅用于伪造 UA 核验）JSON" },
+    "candidate_leads.csv": { group: "verify", desc: "隔离候选仓库线索 CSV（不进检测规则）" },
+    "candidate_leads.json": { group: "verify", desc: "隔离候选仓库线索 JSON（不进检测规则）" },
+    "all_fingerprints.json": { group: "meta", desc: "全库有效记录总表 JSON" },
+    "changelog_latest.json": { group: "meta", desc: "最新全量批次与近期变更记录 JSON" },
+    "manifest.json": { group: "meta", desc: "订阅清单、健康态与 SHA-256 校验总表" },
+  };
+  const API_GROUPS = [
+    { id: "block", title: "阻断与 WAF 防护", color: "var(--crit)" },
+    { id: "hunt", title: "网络与主机排查", color: "var(--cyan)" },
+    { id: "rules", title: "规则索引与模板", color: "var(--ai)" },
+    { id: "verify", title: "伪造核验与隔离线索", color: "var(--med)" },
+    { id: "meta", title: "全量与变更元数据", color: "var(--accent)" },
+  ];
+  const SCHEMA_ROWS = [
+    ["fp_id", "确定性指纹编号", "AISIG-类型前缀-8位哈希"],
+    ["entity_name", "实体或规则名称", "字符串"],
+    ["category", "业务分类", "AI_PENTEST_TOOL / AI_ATTACK_INFRA / AI_MALWARE / LOCAL_INFERENCE_SVC / LLM_API_INFRA / AI_BOT_AGENT / AI_ATTACK_CANDIDATE"],
+    ["feature_type", "特征主类型", "USER_AGENT / IP_ADDR / IP_CIDR / DOMAIN_SNI / URL / API_PATH / HTTP_HEADER / PORT_BANNER / CLI_PATTERN / PROCESS_NAME / FILE_ARTIFACT / PAYLOAD_STRING / SIGMA_REF / REPO_LEAD"],
+    ["ioc_subtype", "上游子类型", "file_path / file_name / docker_image / account_name / favicon_mmh3 / uri_string / user_agent 等"],
+    ["match_mode", "建议匹配方式", "exact / prefix / contains / regex / ip_cidr / port_path / reference"],
+    ["pattern", "原始特征值", "按 feature_type 严格隔离"],
+    ["intent_tier", "意图等级", "MALICIOUS / DUAL_USE / NEUTRAL_INFRA / CANDIDATE"],
+    ["soc_action", "处置建议", "BLOCK_CANDIDATE / ALERT / HUNT / ENRICH"],
+    ["confidence / fp_risk", "置信度与误报风险", "HIGH / MEDIUM / LOW"],
+    ["waf_tier", "上游 WAF 组等级", "block / challenge / log / opt-in"],
+    ["boundary / nocase", "WAF 匹配约束", "true / false；启用 boundary 时建议加词边界匹配"],
+    ["downgraded_reason", "自动降级原因", "short_ua / short_string / short_path / generic_artifact / bare_port / favicon_hash / waf_opt_in"],
+    ["reported", "上游报告日期", "YYYY-MM-DD"],
+    ["sources", "全部活跃来源", "分号分隔 source_id 列表"],
+  ];
 
   const state = {
-    tab: "search",
+    main: "overview",
+    sub: "feeds",
+    scope: "all",
+    month: "",
+    feedPreset: "waf_block",
+    feedQ: "",
+    feedFw: "",
+    feedHideDowngraded: true,
+    feedPage: 1,
+    feedFiltered: [],
     q: "",
     category: "",
     featureType: "",
+    subType: "",
     intent: "",
     action: "",
     logSource: "",
     source: "",
-    preset: "",
-    kpi: "",
+    reporter: "",
+    framework: "",
+    riskFlag: "",
+    sortBy: "default",
     page: 1,
     filtered: [],
+    chgMode: "batch",
+    snippetMode: "shell",
+    apiBase: detectDefaultBase(),
   };
+
+  function detectDefaultBase() {
+    if (window.location && /^https?:$/i.test(window.location.protocol)) {
+      return window.location.origin;
+    }
+    return DEFAULT_PUBLIC_ORIGIN;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -940,36 +1310,32 @@
     return v + " B";
   }
 
-  function intentBadgeClass(v) {
-    if (v === "MALICIOUS") return "b-crit";
-    if (v === "DUAL_USE") return "b-high";
-    if (v === "CANDIDATE") return "b-ai";
-    return "b-muted";
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  function actionBadgeClass(v) {
-    if (v === "BLOCK_CANDIDATE") return "b-crit";
-    if (v === "ALERT") return "b-high";
-    if (v === "HUNT") return "b-accent";
-    return "b-muted";
-  }
-
-  function confBadgeClass(v) {
-    if (v === "HIGH") return "b-low";
-    if (v === "MEDIUM") return "b-med";
-    return "b-muted";
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
   }
 
   function copyText(text, btn) {
     const done = () => {
-      if (!btn) return;
-      const prev = btn.textContent;
-      btn.textContent = "已复制";
-      btn.classList.add("copied");
-      setTimeout(() => {
-        btn.textContent = prev;
-        btn.classList.remove("copied");
-      }, 1200);
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = "已复制";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove("copied");
+        }, 1200);
+      } else {
+        showToast("已复制到剪贴板");
+      }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -990,6 +1356,77 @@
     if (cb) cb();
   }
 
+  function isActionable(it) {
+    return it.it !== "CANDIDATE" && it.ft !== "REPO_LEAD" && it.ft !== "SIGMA_REF";
+  }
+
+  function isAttackCore(it) {
+    return ["AI_PENTEST_TOOL", "AI_ATTACK_INFRA", "AI_MALWARE", "LOCAL_INFERENCE_SVC"].includes(it.cat)
+      && it.ft !== "REPO_LEAD" && it.ft !== "SIGMA_REF";
+  }
+
+  function getAnchorDate() {
+    const g = String(MANIFEST.generated_at || "").slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(g)) return new Date(g + "T00:00:00Z");
+    return new Date();
+  }
+
+  function cutoffDateStr(days) {
+    const d = getAnchorDate();
+    d.setUTCDate(d.getUTCDate() - days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function inScope(it) {
+    if (state.scope === "all") return true;
+    const rd = String(it.rd || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rd)) return false;
+    return rd >= (state.scope === "30d" ? cutoffDateStr(30) : cutoffDateStr(90));
+  }
+
+  function intentBadgeClass(v) {
+    if (v === "MALICIOUS") return "b-crit";
+    if (v === "DUAL_USE") return "b-high";
+    if (v === "CANDIDATE") return "b-ai";
+    return "b-muted";
+  }
+
+  function actionBadgeClass(v) {
+    if (v === "BLOCK_CANDIDATE") return "b-crit";
+    if (v === "ALERT") return "b-high";
+    if (v === "HUNT") return "b-accent";
+    return "b-muted";
+  }
+
+  function confBadgeClass(v) {
+    if (v === "HIGH") return "b-low";
+    if (v === "MEDIUM") return "b-med";
+    return "b-muted";
+  }
+
+  function riskTagsHtml(it) {
+    const tags = [];
+    if (it.dg) {
+      tags.push('<span class="badge b-med">' + esc(DOWNGRADE_LABEL[it.dg] || "已降级") + '</span>');
+    }
+    if (it.bd) {
+      tags.push('<span class="badge b-cyan">需词边界</span>');
+    }
+    if (it.nc === 0) {
+      tags.push('<span class="badge b-muted">区分大小写</span>');
+    }
+    const sc = (it.srcs || []).length;
+    if (sc >= 2) {
+      tags.push('<span class="badge b-low">' + sc + ' 源</span>');
+    }
+    return tags.length ? '<div class="tag-list">' + tags.join("") + '</div>' : '';
+  }
+
+  function subTypeText(it) {
+    if (it.sub && SUB_LABEL[it.sub]) return SUB_LABEL[it.sub];
+    return FTYPE_LABEL[it.ft] || it.ft;
+  }
+
   function initTheme() {
     const btn = document.getElementById("btnTheme");
     const modes = ["auto", "dark", "light"];
@@ -1005,183 +1442,575 @@
     try { cur = localStorage.getItem("as_theme_mode") || "auto"; } catch (e) {}
     apply(cur);
     btn.addEventListener("click", () => {
-      const idx = modes.indexOf(cur);
-      cur = modes[(idx + 1) % modes.length];
+      cur = modes[(modes.indexOf(cur) + 1) % modes.length];
       apply(cur);
     });
   }
 
-  function initHeaderAndKpis() {
+  function initHeader() {
     const health = Array.isArray(MANIFEST.source_health) ? MANIFEST.source_health : [];
     const okCnt = health.filter((h) => h.status === "OK").length;
-    document.getElementById("sourceHealthPill").textContent = "数据源 " + okCnt + "/" + health.length + " 正常";
+    const pill = document.getElementById("sourceHealthPill");
+    pill.textContent = "数据源 " + okCnt + "/" + health.length + " 正常";
+    pill.classList.add(okCnt === health.length && health.length > 0 ? "ok" : "err");
     const ts = String(MANIFEST.generated_at || "").replace("T", " ").slice(0, 19);
     document.getElementById("updatedPill").textContent = "更新 " + (ts || "-");
     document.getElementById("brandMeta").textContent =
-      "全库有效 " + (MANIFEST.active_fingerprints || ALL_FPS.length) + " 条 · 模板 " + (MANIFEST.log_recipes || RECIPES.length) + " 套";
+      "有效记录 " + (MANIFEST.active_fingerprints || ALL_FPS.length) +
+      " · 模板 " + (MANIFEST.log_recipes || RECIPES.length) +
+      " · 已降级 " + (MANIFEST.downgraded_count || 0);
+  }
 
-    const byF = MANIFEST.by_feature_type || {};
-    const byI = MANIFEST.by_intent_tier || {};
-    document.getElementById("kpiAttack").textContent = MANIFEST.attack_fingerprints || 0;
-    document.getElementById("kpiMalicious").textContent = byI.MALICIOUS || 0;
-    document.getElementById("kpiIpHash").textContent = ALL_FPS.filter((x) => x.ft === "IP_ADDR" || (x.ft === "IP_CIDR" && x.cat === "AI_ATTACK_INFRA")).length;
-    document.getElementById("kpiSigma").textContent = MANIFEST.sigma_rules_indexed || (byF.SIGMA_REF || 0);
-    document.getElementById("kpiCandidate").textContent = MANIFEST.candidate_leads || (byF.REPO_LEAD || 0);
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (state.main !== "overview") p.set("main", state.main);
+    if (state.main === "rules" && state.sub !== "feeds") p.set("sub", state.sub);
+    if (state.scope !== "all") p.set("scope", state.scope);
+    if (state.month) p.set("month", state.month);
+    if (state.main === "rules" && state.sub === "feeds") {
+      if (state.feedPreset !== "waf_block") p.set("feed", state.feedPreset);
+      if (state.feedFw) p.set("fw", state.feedFw);
+      if (state.feedQ) p.set("fq", state.feedQ);
+    }
+    if (state.main === "rules" && state.sub === "all") {
+      const map = {
+        q: state.q, cat: state.category, ft: state.featureType, st: state.subType,
+        it: state.intent, act: state.action, ls: state.logSource, src: state.source,
+        rep: state.reporter, fw: state.framework, rf: state.riskFlag,
+      };
+      Object.keys(map).forEach((k) => { if (map[k]) p.set(k, map[k]); });
+      if (state.sortBy !== "default") p.set("sort", state.sortBy);
+    }
+    const qs = p.toString();
+    const target = window.location.pathname + (qs ? "?" + qs : "");
+    try { window.history.replaceState(null, "", target); } catch (e) {}
+  }
 
-    document.querySelectorAll(".kpi-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const key = card.dataset.kpi;
-        resetFilterValues();
-        if (state.kpi === key) {
-          state.kpi = "";
-        } else {
-          state.kpi = key;
-          if (key === "malicious") state.intent = "MALICIOUS";
-          else if (key === "sigma") state.featureType = "SIGMA_REF";
-          else if (key === "candidate") state.featureType = "REPO_LEAD";
-        }
-        syncFilterInputs();
-        switchTab("search");
-        applyFilters();
+  function loadFromUrl() {
+    const p = new URLSearchParams(window.location.search || "");
+    const main = p.get("main");
+    if (["overview", "rules", "api"].includes(main)) state.main = main;
+    const sub = p.get("sub");
+    if (["feeds", "all", "frameworks", "recipes", "candidates", "sources"].includes(sub)) state.sub = sub;
+    const scope = p.get("scope");
+    if (["all", "30d", "90d"].includes(scope)) state.scope = scope;
+    state.month = p.get("month") || "";
+    state.feedPreset = p.get("feed") || "waf_block";
+    state.feedFw = p.get("fw") || "";
+    state.feedQ = p.get("fq") || "";
+    state.q = p.get("q") || "";
+    state.category = p.get("cat") || "";
+    state.featureType = p.get("ft") || "";
+    state.subType = p.get("st") || "";
+    state.intent = p.get("it") || "";
+    state.action = p.get("act") || "";
+    state.logSource = p.get("ls") || "";
+    state.source = p.get("src") || "";
+    state.reporter = p.get("rep") || "";
+    if (state.sub === "all") state.framework = p.get("fw") || "";
+    state.riskFlag = p.get("rf") || "";
+    state.sortBy = p.get("sort") || "default";
+  }
+
+  function switchMain(main) {
+    state.main = main;
+    document.querySelectorAll(".main-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.main === main));
+    ["overview", "rules", "api"].forEach((m) => {
+      document.getElementById("main-" + m).classList.toggle("hidden", m !== main);
+    });
+    if (main === "overview") renderOverview();
+    if (main === "api") renderApiPage();
+    syncUrl();
+  }
+
+  function switchSub(sub) {
+    state.sub = sub;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.sub === sub));
+    ["feeds", "all", "frameworks", "recipes", "candidates", "sources"].forEach((s) => {
+      document.getElementById("sub-" + s).classList.toggle("hidden", s !== sub);
+    });
+    if (sub === "feeds") applyFeedFilters();
+    if (sub === "all") applyAllFilters();
+    if (sub === "frameworks") renderFrameworks();
+    if (sub === "candidates") renderCandidates();
+    if (sub === "recipes") renderSigmaIndex();
+    syncUrl();
+  }
+
+  function renderBarList(containerId, items, colorVar, onClick) {
+    const el = document.getElementById(containerId);
+    if (!items.length) {
+      el.innerHTML = '<div class="empty-state" style="padding:18px;">当前范围无数据</div>';
+      return;
+    }
+    const maxVal = Math.max(1, ...items.map((x) => x.value));
+    el.innerHTML = items.map((x, idx) => {
+      const pct = Math.max(3, Math.round((x.value / maxVal) * 100));
+      return (
+        '<div class="bar-row" data-idx="' + idx + '">' +
+          '<div class="bar-top">' +
+            '<span class="bar-name">' + esc(x.label) + '</span>' +
+            '<span class="bar-num">' + esc(x.meta != null ? x.meta : x.value) + '</span>' +
+          '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + (x.color || colorVar) + ';"></div></div>' +
+        '</div>'
+      );
+    }).join("");
+    el.querySelectorAll(".bar-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        const item = items[Number(row.dataset.idx)];
+        if (item && onClick) onClick(item);
       });
     });
   }
 
-  function populateFilterOptions() {
-    const cats = [...new Set(ALL_FPS.map((x) => x.cat))].sort();
-    const fts = [...new Set(ALL_FPS.map((x) => x.ft))].sort();
-    const logs = [...new Set(ALL_FPS.flatMap((x) => x.ls || []))].sort();
-    const srcs = [...new Set(ALL_FPS.flatMap((x) => x.srcs || [x.src]))].sort();
+  function renderOverview() {
+    const scopedAll = ALL_FPS.filter(inScope);
+    const scopedCore = scopedAll.filter(isAttackCore);
+    const scopedBlock = scopedAll.filter((x) => isActionable(x) && x.act === "BLOCK_CANDIDATE" && !x.dg);
+    const scopedIp = scopedAll.filter((x) => x.ft === "IP_ADDR" || (x.ft === "IP_CIDR" && x.cat === "AI_ATTACK_INFRA"));
+    const recent30 = ALL_FPS.filter((x) => isActionable(x) && x.cat !== "AI_BOT_AGENT" && /^\d{4}-\d{2}-\d{2}$/.test(String(x.rd || "").slice(0, 10)) && String(x.rd).slice(0, 10) >= cutoffDateStr(30)).length;
+    const sigmaCnt = ALL_FPS.filter((x) => x.ft === "SIGMA_REF").length;
+    const candCnt = ALL_FPS.filter((x) => x.ft === "REPO_LEAD" || x.it === "CANDIDATE").length;
+    const dgCnt = scopedAll.filter((x) => Boolean(x.dg)).length;
 
-    const addOpts = (selId, vals, labelMap) => {
-      const el = document.getElementById(selId);
-      vals.forEach((v) => {
-        const opt = document.createElement("option");
-        opt.value = v;
-        opt.textContent = labelMap ? (labelMap[v] || v) : v;
-        el.appendChild(opt);
+    const kpis = [
+      { key: "core", label: "核心攻击指纹", val: scopedCore.length, sub: "不含规则索引与候选", cls: "kpi-crit" },
+      { key: "block", label: "建议阻断", val: scopedBlock.length, sub: "已剔除 " + dgCnt + " 条降级风险项", cls: "kpi-high" },
+      { key: "ip", label: "攻击源 IP", val: scopedIp.length, sub: "IPv4/IPv6 与 CIDR", cls: "kpi-cyan" },
+      { key: "30d", label: "近 30 天上报", val: recent30, sub: "按上游 reported 日期", cls: "kpi-low" },
+      { key: "sigma", label: "Sigma 规则索引", val: sigmaCnt, sub: "社区检测规则目录", cls: "kpi-ai" },
+      { key: "cand", label: "隔离候选线索", val: candCnt, sub: "仅作研判不进规则", cls: "" },
+    ];
+    document.getElementById("kpiGrid").innerHTML = kpis.map((k) => (
+      '<div class="kpi-card ' + k.cls + '" data-kpi="' + k.key + '">' +
+        '<div class="kpi-label">' + esc(k.label) + '</div>' +
+        '<div class="kpi-value">' + k.val + '</div>' +
+        '<div class="kpi-sub">' + esc(k.sub) + '</div>' +
+      '</div>'
+    )).join("");
+    document.querySelectorAll("#kpiGrid .kpi-card").forEach((c) => {
+      c.addEventListener("click", () => {
+        const key = c.dataset.kpi;
+        if (key === "block") {
+          state.feedPreset = "waf_block";
+          state.feedHideDowngraded = true;
+          switchMain("rules");
+          switchSub("feeds");
+        } else if (key === "ip") {
+          state.feedPreset = "attack_ip";
+          switchMain("rules");
+          switchSub("feeds");
+        } else if (key === "sigma") {
+          switchMain("rules");
+          switchSub("recipes");
+        } else if (key === "cand") {
+          switchMain("rules");
+          switchSub("candidates");
+        } else if (key === "30d") {
+          resetAllFilters();
+          state.scope = "30d";
+          syncScopeButtons();
+          syncAllInputs();
+          switchMain("rules");
+          switchSub("all");
+        } else {
+          resetAllFilters();
+          state.riskFlag = "";
+          syncAllInputs();
+          switchMain("rules");
+          switchSub("all");
+        }
       });
-    };
-    addOpts("fCategory", cats, CAT_LABEL);
-    addOpts("fFeatureType", fts, FTYPE_LABEL);
-    addOpts("fLogSource", logs, null);
-    addOpts("fSource", srcs, null);
+    });
+
+    // Monthly trend SVG (last 12 months with reported date)
+    const monthMap = new Map();
+    ALL_FPS.forEach((x) => {
+      if (!isActionable(x) || x.cat === "AI_BOT_AGENT") return;
+      const ym = String(x.rd || "").slice(0, 7);
+      if (!/^\d{4}-\d{2}$/.test(ym)) return;
+      if (!monthMap.has(ym)) monthMap.set(ym, { ym, mal: 0, other: 0 });
+      const b = monthMap.get(ym);
+      if (x.act === "BLOCK_CANDIDATE" || x.it === "MALICIOUS") b.mal++;
+      else b.other++;
+    });
+    const months = [...monthMap.values()].sort((a, b) => a.ym.localeCompare(b.ym)).slice(-12);
+    const btnClear = document.getElementById("btnClearMonth");
+    btnClear.classList.toggle("hidden", !state.month);
+    if (!months.length) {
+      document.getElementById("trendChart").innerHTML = '<div class="empty-state">暂无带报告日期的数据</div>';
+    } else {
+      const W = 900, H = 210, padL = 36, padR = 16, padT = 22, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxTot = Math.max(1, ...months.map((m) => m.mal + m.other));
+      const bw = Math.max(18, Math.floor(plotW / months.length) - 14);
+      const step = plotW / months.length;
+      let svg = '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '">';
+      for (let g = 0; g <= 2; g++) {
+        const gy = padT + (plotH * g) / 2;
+        svg += '<line class="trend-grid" x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '"/>';
+        const gv = Math.round(maxTot * (1 - g / 2));
+        svg += '<text class="trend-label" x="' + (padL - 18) + '" y="' + (gy + 3) + '">' + gv + '</text>';
+      }
+      svg += '<line class="trend-axis" x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '"/>';
+      months.forEach((m, i) => {
+        const tot = m.mal + m.other;
+        const cx = padL + step * i + step / 2;
+        const x = cx - bw / 2;
+        const hTot = Math.max(2, (tot / maxTot) * plotH);
+        const hMal = (m.mal / maxTot) * plotH;
+        const hOther = hTot - hMal;
+        const yOther = padT + plotH - hTot;
+        const yMal = padT + plotH - hMal;
+        const isAct = state.month === m.ym;
+        svg += '<g class="trend-bar ' + (isAct ? "active" : "") + '" data-ym="' + m.ym + '">';
+        if (hOther > 0) svg += '<rect x="' + x + '" y="' + yOther + '" width="' + bw + '" height="' + hOther + '" rx="3" fill="var(--accent)"/>';
+        if (hMal > 0) svg += '<rect x="' + x + '" y="' + yMal + '" width="' + bw + '" height="' + hMal + '" rx="2" fill="var(--crit)"/>';
+        svg += '<text class="trend-val" x="' + cx + '" y="' + (yOther - 5) + '">' + tot + '</text>';
+        svg += '<text class="trend-label" x="' + cx + '" y="' + (H - 10) + '">' + m.ym.slice(2) + '</text>';
+        svg += '</g>';
+      });
+      svg += '</svg>';
+      document.getElementById("trendChart").innerHTML = svg;
+      document.querySelectorAll("#trendChart .trend-bar").forEach((g) => {
+        g.addEventListener("click", () => {
+          const ym = g.dataset.ym;
+          state.month = state.month === ym ? "" : ym;
+          resetAllFilters(true);
+          syncAllInputs();
+          switchMain("rules");
+          switchSub("all");
+        });
+      });
+    }
+
+    // Chart 1: Frameworks
+    const fwCnt = new Map();
+    scopedCore.forEach((x) => {
+      (x.fw || []).forEach((f) => {
+        if (!fwCnt.has(f)) fwCnt.set(f, { n: 0, blk: 0 });
+        const o = fwCnt.get(f);
+        o.n++;
+        if (x.act === "BLOCK_CANDIDATE" && !x.dg) o.blk++;
+      });
+    });
+    const fwItems = [...fwCnt.entries()]
+      .sort((a, b) => b[1].n - a[1].n)
+      .slice(0, 12)
+      .map(([k, v]) => ({ key: k, label: k, value: v.n, meta: v.n + "（阻断 " + v.blk + "）" }));
+    renderBarList("chartFrameworks", fwItems, "var(--accent)", (it) => {
+      resetAllFilters();
+      state.framework = it.key;
+      syncAllInputs();
+      switchMain("rules");
+      switchSub("all");
+    });
+
+    // Chart 2: Subtypes
+    const subCnt = new Map();
+    scopedCore.forEach((x) => {
+      const k = x.sub || x.ft;
+      subCnt.set(k, (subCnt.get(k) || 0) + 1);
+    });
+    const subItems = [...subCnt.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([k, v]) => ({ key: k, label: SUB_LABEL[k] || FTYPE_LABEL[k] || k, value: v }));
+    renderBarList("chartSubtypes", subItems, "var(--cyan)", (it) => {
+      resetAllFilters();
+      if (FTYPE_LABEL[it.key]) state.featureType = it.key;
+      else state.subType = it.key;
+      syncAllInputs();
+      switchMain("rules");
+      switchSub("all");
+    });
+
+    // Chart 3: Actions & Downgraded
+    const actOrder = [
+      { key: "BLOCK_CANDIDATE", label: "建议阻断", color: "var(--crit)" },
+      { key: "ALERT", label: "告警", color: "var(--high)" },
+      { key: "HUNT", label: "狩猎", color: "var(--accent)" },
+      { key: "ENRICH", label: "富化", color: "var(--text-dim)" },
+    ];
+    const actItems = actOrder.map((a) => ({
+      key: a.key,
+      label: a.label,
+      color: a.color,
+      value: scopedCore.filter((x) => x.act === a.key && !x.dg).length,
+    }));
+    actItems.push({ key: "__dg__", label: "已降级风险项", color: "var(--med)", value: scopedCore.filter((x) => Boolean(x.dg)).length });
+    renderBarList("chartActions", actItems, "var(--accent)", (it) => {
+      resetAllFilters();
+      if (it.key === "__dg__") state.riskFlag = "downgraded";
+      else { state.action = it.key; state.riskFlag = "clean"; }
+      syncAllInputs();
+      switchMain("rules");
+      switchSub("all");
+    });
+
+    // Chart 4: Reporters
+    const repCnt = new Map();
+    scopedCore.forEach((x) => {
+      const r = x.rep || x.src;
+      repCnt.set(r, (repCnt.get(r) || 0) + 1);
+    });
+    const repItems = [...repCnt.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([k, v]) => ({ key: k, label: k, value: v }));
+    renderBarList("chartReporters", repItems, "var(--ai)", (it) => {
+      resetAllFilters();
+      if (ALL_FPS.some((x) => x.rep === it.key)) state.reporter = it.key;
+      else state.source = it.key;
+      syncAllInputs();
+      switchMain("rules");
+      switchSub("all");
+    });
+
+    // Highlights Table (latest / multi-source / clean block)
+    const highlights = scopedCore
+      .filter((x) => (x.act === "BLOCK_CANDIDATE" && !x.dg) || (x.srcs || []).length >= 2)
+      .sort((a, b) => {
+        const scDiff = (b.srcs || []).length - (a.srcs || []).length;
+        if (scDiff !== 0) return scDiff;
+        return String(b.rd || "").localeCompare(String(a.rd || ""));
+      })
+      .slice(0, 12);
+    document.getElementById("ovRecentTbody").innerHTML = highlights.map((it) => (
+      '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+        '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(CAT_LABEL[it.cat] || it.cat) + '</div></td>' +
+        '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono">' + esc(it.pat) + '</span></div>' + riskTagsHtml(it) + '</div></td>' +
+        '<td><span class="badge b-muted">' + esc(subTypeText(it)) + '</span></td>' +
+        '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
+        '<td class="mono">' + (it.srcs || [it.src]).length + '</td>' +
+        '<td class="mono" style="font-size:12px;color:var(--text-muted);white-space:nowrap;">' + esc(it.rd || "-") + '</td>' +
+      '</tr>'
+    )).join("") || '<tr><td colspan="6" class="empty-state">当前时间范围无重点条目</td></tr>';
+    document.querySelectorAll("#ovRecentTbody tr.clickable").forEach((tr) => {
+      tr.addEventListener("click", () => openDrawer(tr.dataset.id));
+    });
   }
 
-  function resetFilterValues() {
+  function populateSelects() {
+    const addOpts = (id, vals, labelMap) => {
+      const el = document.getElementById(id);
+      vals.forEach((v) => {
+        const o = document.createElement("option");
+        o.value = v;
+        o.textContent = labelMap ? (labelMap[v] || v) : v;
+        el.appendChild(o);
+      });
+    };
+    const cats = [...new Set(ALL_FPS.map((x) => x.cat))].sort();
+    const fts = [...new Set(ALL_FPS.map((x) => x.ft))].sort();
+    const subs = [...new Set(ALL_FPS.map((x) => x.sub).filter(Boolean))].sort();
+    const logs = [...new Set(ALL_FPS.flatMap((x) => x.ls || []))].sort();
+    const srcs = [...new Set(ALL_FPS.flatMap((x) => x.srcs || [x.src]))].sort();
+    const reps = [...new Set(ALL_FPS.map((x) => x.rep).filter(Boolean))].sort();
+    const fws = [...new Set(ALL_FPS.flatMap((x) => x.fw || []))].sort();
+    const sigmaSrcs = [...new Set(ALL_FPS.filter((x) => x.ft === "SIGMA_REF").map((x) => x.src))].sort();
+    const candSrcs = [...new Set(ALL_FPS.filter((x) => x.ft === "REPO_LEAD" || x.it === "CANDIDATE").map((x) => x.src))].sort();
+
+    addOpts("fCategory", cats, CAT_LABEL);
+    addOpts("fFeatureType", fts, FTYPE_LABEL);
+    addOpts("fSubType", subs, SUB_LABEL);
+    addOpts("fLogSource", logs, null);
+    addOpts("fSource", srcs, null);
+    addOpts("fReporter", reps, null);
+    addOpts("fFramework", fws, null);
+    addOpts("feedFw", fws, null);
+    addOpts("sigmaSource", sigmaSrcs, null);
+    addOpts("candSource", candSrcs, null);
+  }
+
+  function syncScopeButtons() {
+    document.querySelectorAll("#scopeSwitch .scope-btn").forEach((b) => b.classList.toggle("active", b.dataset.scope === state.scope));
+  }
+
+  function resetAllFilters(keepMonth) {
     state.q = "";
     state.category = "";
     state.featureType = "";
+    state.subType = "";
     state.intent = "";
     state.action = "";
     state.logSource = "";
     state.source = "";
-    state.preset = "";
-    state.kpi = "";
+    state.reporter = "";
+    state.framework = "";
+    state.riskFlag = "";
+    state.sortBy = "default";
     state.page = 1;
+    state.feedQ = "";
+    state.feedFw = "";
+    state.feedPage = 1;
+    if (!keepMonth) state.month = "";
   }
 
-  function syncFilterInputs() {
+  function syncAllInputs() {
     document.getElementById("qInput").value = state.q;
     document.getElementById("fCategory").value = state.category;
     document.getElementById("fFeatureType").value = state.featureType;
+    document.getElementById("fSubType").value = state.subType;
     document.getElementById("fIntent").value = state.intent;
     document.getElementById("fAction").value = state.action;
     document.getElementById("fLogSource").value = state.logSource;
     document.getElementById("fSource").value = state.source;
-    document.querySelectorAll(".quick-chip").forEach((b) => {
-      b.classList.toggle("active", b.dataset.preset === state.preset);
+    document.getElementById("fReporter").value = state.reporter;
+    document.getElementById("fFramework").value = state.framework;
+    document.getElementById("fRiskFlag").value = state.riskFlag;
+    document.getElementById("fSort").value = state.sortBy;
+    document.getElementById("feedQ").value = state.feedQ;
+    document.getElementById("feedFw").value = state.feedFw;
+    document.getElementById("feedHideDowngraded").checked = state.feedHideDowngraded;
+    document.querySelectorAll("#feedPresetChips .quick-chip").forEach((b) => {
+      b.classList.toggle("active", b.dataset.feed === state.feedPreset);
     });
-    document.querySelectorAll(".kpi-card").forEach((c) => {
-      c.classList.toggle("active", c.dataset.kpi === state.kpi);
+  }
+
+  function matchesFeedPreset(it, preset) {
+    if (preset === "waf_block") {
+      return isActionable(it) && it.act === "BLOCK_CANDIDATE" && (it.ls || []).includes("WAF_ACCESS") && ["USER_AGENT", "API_PATH", "HTTP_HEADER", "PAYLOAD_STRING"].includes(it.ft);
+    }
+    if (preset === "waf_challenge") {
+      return isActionable(it) && it.act === "ALERT" && (it.ls || []).includes("WAF_ACCESS") && ["USER_AGENT", "API_PATH", "HTTP_HEADER", "PAYLOAD_STRING"].includes(it.ft);
+    }
+    if (preset === "attack_ip") {
+      return isActionable(it) && (it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA"));
+    }
+    if (preset === "paths_headers") {
+      return isActionable(it) && ["API_PATH", "HTTP_HEADER", "URL", "PORT_BANNER"].includes(it.ft) && it.cat !== "AI_BOT_AGENT";
+    }
+    if (preset === "edr_core") {
+      return isActionable(it) && (["CLI_PATTERN", "PROCESS_NAME"].includes(it.ft) || (it.ft === "FILE_ARTIFACT" && !["docker_image", "account_name"].includes(it.sub)));
+    }
+    if (preset === "container_acct") {
+      return isActionable(it) && ["docker_image", "account_name"].includes(it.sub);
+    }
+    if (preset === "spoof_cidr") {
+      return it.cat === "AI_BOT_AGENT" && it.ft === "IP_CIDR";
+    }
+    return isActionable(it);
+  }
+
+  function applyFeedFilters() {
+    const q = state.feedQ.trim().toLowerCase();
+    const out = ALL_FPS.filter((it) => {
+      if (!inScope(it)) return false;
+      if (!matchesFeedPreset(it, state.feedPreset)) return false;
+      if (state.feedHideDowngraded && it.dg) return false;
+      if (state.feedFw && !(it.fw || []).includes(state.feedFw)) return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
     });
+    state.feedFiltered = out;
+    const tp = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
+    if (state.feedPage > tp) state.feedPage = tp;
+    renderFeedTable();
+    syncUrl();
   }
 
-  function matchesPreset(it, preset) {
-    if (!preset) return true;
-    if (preset === "waf_block") return it.it === "MALICIOUS" && (it.ls || []).includes("WAF_ACCESS") && (it.act === "BLOCK_CANDIDATE" || it.act === "ALERT");
-    if (preset === "ua") return it.ft === "USER_AGENT";
-    if (preset === "ip") return it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA");
-    if (preset === "path") return it.ft === "API_PATH" || it.ft === "PORT_BANNER" || it.ft === "URL";
-    if (preset === "edr") return (it.ft === "CLI_PATTERN" || it.ft === "PROCESS_NAME" || it.ft === "FILE_ARTIFACT") && (it.ls || []).includes("EDR_PROCESS");
-    if (preset === "spoof") return it.cat === "AI_BOT_AGENT";
-    if (preset === "candidate") return it.ft === "REPO_LEAD" || it.it === "CANDIDATE";
-    return true;
-  }
-
-  function matchesKpi(it, kpi) {
-    if (!kpi) return true;
-    if (kpi === "attack_core") {
-      return ["AI_PENTEST_TOOL", "AI_ATTACK_INFRA", "AI_MALWARE", "LOCAL_INFERENCE_SVC"].includes(it.cat)
-        && it.ft !== "REPO_LEAD" && it.ft !== "SIGMA_REF";
-    }
-    if (kpi === "ip_only") return it.ft === "IP_ADDR" || (it.ft === "IP_CIDR" && it.cat === "AI_ATTACK_INFRA");
-    return true;
-  }
-
-  function applyFilters() {
-    const q = state.q.trim().toLowerCase();
-    const out = [];
-    for (let i = 0; i < ALL_FPS.length; i++) {
-      const it = ALL_FPS[i];
-      if (state.category && it.cat !== state.category) continue;
-      if (state.featureType && it.ft !== state.featureType) continue;
-      if (state.intent && it.it !== state.intent) continue;
-      if (state.action && it.act !== state.action) continue;
-      if (state.logSource && !(it.ls || []).includes(state.logSource)) continue;
-      if (state.source && !(it.srcs || [it.src]).includes(state.source)) continue;
-      if (!matchesPreset(it, state.preset)) continue;
-      if (!matchesKpi(it, state.kpi)) continue;
-      if (q) {
-        const hay = it._q;
-        if (!hay.includes(q)) continue;
-      }
-      out.push(it);
-    }
-    state.filtered = out;
-    const totalPages = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
-    if (state.page > totalPages) state.page = totalPages;
-    renderTable();
-  }
-
-  function renderTable() {
-    const tbody = document.getElementById("fpTbody");
-    const empty = document.getElementById("fpEmpty");
-    const total = state.filtered.length;
-    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-    document.getElementById("resultInfo").textContent = "共 " + total + " 条";
-    document.getElementById("pageMeta").textContent = "第 " + state.page + " / " + totalPages + " 页（每页 " + PAGE_SIZE + " 条）";
-    document.getElementById("btnPrevPage").disabled = state.page <= 1;
-    document.getElementById("btnNextPage").disabled = state.page >= totalPages;
-
-    if (!total) {
-      tbody.innerHTML = "";
-      empty.classList.remove("hidden");
-      return;
-    }
+  function renderFeedTable() {
+    const total = state.feedFiltered.length;
+    const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    document.getElementById("feedResultInfo").textContent = "共 " + total + " 条";
+    document.getElementById("feedPageMeta").textContent = "第 " + state.feedPage + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
+    document.getElementById("btnFeedPrev").disabled = state.feedPage <= 1;
+    document.getElementById("btnFeedNext").disabled = state.feedPage >= tp;
+    const tbody = document.getElementById("feedTbody");
+    const empty = document.getElementById("feedEmpty");
+    if (!total) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
     empty.classList.add("hidden");
-    const start = (state.page - 1) * PAGE_SIZE;
-    const slice = state.filtered.slice(start, start + PAGE_SIZE);
+    const slice = state.feedFiltered.slice((state.feedPage - 1) * PAGE_SIZE, state.feedPage * PAGE_SIZE);
     tbody.innerHTML = slice.map((it) => {
-      const catLabel = CAT_LABEL[it.cat] || it.cat;
-      const ftLabel = FTYPE_LABEL[it.ft] || it.ft;
-      const modeLabel = MODE_LABEL[it.mm] || it.mm;
-      const srcCnt = (it.srcs || []).length;
-      const srcText = srcCnt > 1 ? it.src + " +" + (srcCnt - 1) : it.src;
+      const sc = (it.srcs || []).length;
       return (
         '<tr class="clickable" data-id="' + esc(it.id) + '">' +
-        '<td class="mono" style="white-space:nowrap;color:var(--text-muted);">' + esc(it.id) + '</td>' +
-        '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(catLabel) + '</div></td>' +
-        '<td><div class="pattern-cell"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div></td>' +
-        '<td><span class="badge b-muted">' + esc(ftLabel) + '</span> <span style="font-size:11.5px;color:var(--text-dim);">' + esc(modeLabel) + '</span></td>' +
-        '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
-        '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
-        '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
-        '<td class="mono" style="color:var(--text-muted);font-size:11.5px;white-space:nowrap;">' + esc(srcText) + '</td>' +
+          '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(it.id) + '</div></td>' +
+          '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div>' + riskTagsHtml(it) + '</div></td>' +
+          '<td><span class="badge b-muted">' + esc(subTypeText(it)) + '</span> <span style="font-size:11.5px;color:var(--text-dim);">' + esc(MODE_LABEL[it.mm] || it.mm) + '</span></td>' +
+          '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
+          '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(it.rd || "-") + '</td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(sc > 1 ? it.src + " +" + (sc - 1) : it.src) + '</td>' +
         '</tr>'
       );
     }).join("");
+    bindRowClicks(tbody);
+  }
 
+  function applyAllFilters() {
+    const q = state.q.trim().toLowerCase();
+    const out = ALL_FPS.filter((it) => {
+      if (!inScope(it)) return false;
+      if (state.month && String(it.rd || "").slice(0, 7) !== state.month) return false;
+      if (state.category && it.cat !== state.category) return false;
+      if (state.featureType && it.ft !== state.featureType) return false;
+      if (state.subType && it.sub !== state.subType) return false;
+      if (state.intent && it.it !== state.intent) return false;
+      if (state.action && it.act !== state.action) return false;
+      if (state.logSource && !(it.ls || []).includes(state.logSource)) return false;
+      if (state.source && !(it.srcs || [it.src]).includes(state.source)) return false;
+      if (state.reporter && it.rep !== state.reporter) return false;
+      if (state.framework && !(it.fw || []).includes(state.framework)) return false;
+      if (state.riskFlag === "downgraded" && !it.dg) return false;
+      if (state.riskFlag === "clean" && it.dg) return false;
+      if (state.riskFlag === "multisource" && (it.srcs || []).length < 2) return false;
+      if (state.riskFlag === "boundary" && !it.bd) return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
+    });
+
+    if (state.sortBy === "reported_desc") {
+      out.sort((a, b) => String(b.rd || "").localeCompare(String(a.rd || "")));
+    } else if (state.sortBy === "srcs_desc") {
+      out.sort((a, b) => (b.srcs || []).length - (a.srcs || []).length);
+    } else if (state.sortBy === "len_asc") {
+      out.sort((a, b) => a.pat.length - b.pat.length);
+    } else if (state.sortBy === "verified_desc") {
+      out.sort((a, b) => String(b.lv || "").localeCompare(String(a.lv || "")));
+    }
+
+    state.filtered = out;
+    const tp = Math.max(1, Math.ceil(out.length / PAGE_SIZE));
+    if (state.page > tp) state.page = tp;
+    renderAllTable();
+    syncUrl();
+  }
+
+  function renderAllTable() {
+    const total = state.filtered.length;
+    const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    document.getElementById("allResultInfo").textContent = "共 " + total + " 条" + (state.month ? " · 月份 " + state.month : "");
+    document.getElementById("pageMeta").textContent = "第 " + state.page + " / " + tp + " 页（每页 " + PAGE_SIZE + " 条）";
+    document.getElementById("btnPrevPage").disabled = state.page <= 1;
+    document.getElementById("btnNextPage").disabled = state.page >= tp;
+    const tbody = document.getElementById("fpTbody");
+    const empty = document.getElementById("fpEmpty");
+    if (!total) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
+    empty.classList.add("hidden");
+    const slice = state.filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+    tbody.innerHTML = slice.map((it) => {
+      const sc = (it.srcs || []).length;
+      return (
+        '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+          '<td class="mono" style="white-space:nowrap;color:var(--text-muted);font-size:11.5px;">' + esc(it.id) + '</td>' +
+          '<td><div class="entity-name">' + esc(it.name) + '</div><div class="entity-sub">' + esc(CAT_LABEL[it.cat] || it.cat) + '</div></td>' +
+          '<td><div class="pattern-cell"><div class="pattern-line"><span class="mono">' + esc(it.pat) + '</span><button class="copy-btn" type="button" data-copy="' + esc(it.pat) + '">复制</button></div>' + riskTagsHtml(it) + '</div></td>' +
+          '<td><span class="badge b-muted">' + esc(subTypeText(it)) + '</span> <span style="font-size:11.5px;color:var(--text-dim);">' + esc(MODE_LABEL[it.mm] || it.mm) + '</span></td>' +
+          '<td><span class="badge ' + intentBadgeClass(it.it) + '">' + esc(INTENT_LABEL[it.it] || it.it) + '</span></td>' +
+          '<td><span class="badge ' + actionBadgeClass(it.act) + '">' + esc(ACTION_LABEL[it.act] || it.act) + '</span></td>' +
+          '<td><span class="badge ' + confBadgeClass(it.conf) + '">' + esc(it.conf) + '</span></td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(it.rd || "-") + '</td>' +
+          '<td class="mono" style="color:var(--text-muted);font-size:11.5px;white-space:nowrap;">' + esc(sc > 1 ? it.src + " +" + (sc - 1) : it.src) + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+    bindRowClicks(tbody);
+  }
+
+  function bindRowClicks(tbody) {
     tbody.querySelectorAll("button.copy-btn").forEach((b) => {
       b.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -1193,19 +2022,101 @@
     });
   }
 
+  function escapeLucene(s) {
+    return String(s).replace(/([+\-&|!(){}\[\]^"~*?:\\/])/g, "\\$1");
+  }
+
+  function escapeQuoted(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  }
+
+  function buildSingleQuery(it) {
+    const p = String(it.pat || "");
+    const pSpl = escapeQuoted(p);
+    const pGl = escapeLucene(p);
+    let spl = "";
+    let kql = "";
+    let graylog = "";
+    if (it.ft === "USER_AGENT") {
+      spl = 'index=waf_access user_agent="*' + pSpl + '*"';
+      kql = 'user_agent.original : "*' + pSpl + '*"';
+      graylog = 'http_user_agent:*' + pGl + '*';
+    } else if (it.ft === "IP_ADDR" || it.ft === "IP_CIDR") {
+      spl = 'index=waf_access src_ip="' + pSpl + '"';
+      kql = 'source.ip : "' + pSpl + '"';
+      graylog = 'src_ip:"' + pSpl + '"';
+    } else if (it.ft === "API_PATH" || it.ft === "URL") {
+      spl = 'index=waf_access uri="*' + pSpl + '*"';
+      kql = 'url.original : "*' + pSpl + '*"';
+      graylog = 'http_request_uri:*' + pGl + '*';
+    } else if (it.ft === "HTTP_HEADER") {
+      spl = 'index=waf_access http_headers="*' + pSpl + '*"';
+      kql = 'http.request.headers : "*' + pSpl + '*"';
+      graylog = 'http_headers:*' + pGl + '*';
+    } else if (it.ft === "DOMAIN_SNI") {
+      spl = 'index=proxy (query="*' + pSpl + '" OR host="*' + pSpl + '")';
+      kql = '(dns.question.name : "*' + pSpl + '" OR destination.domain : "*' + pSpl + '")';
+      graylog = '(dns_query:*' + pGl + ' OR http_host:*' + pGl + ')';
+    } else if (it.ft === "CLI_PATTERN" || it.ft === "PROCESS_NAME") {
+      spl = 'index=edr (CommandLine="*' + pSpl + '*" OR Image="*' + pSpl + '*")';
+      kql = '(process.command_line : "*' + pSpl + '*" OR process.name : "*' + pSpl + '*")';
+      graylog = '(command_line:*' + pGl + '* OR process_name:*' + pGl + '*)';
+    } else if (it.sub === "docker_image") {
+      spl = 'index=container image="*' + pSpl + '*"';
+      kql = 'container.image.name : "*' + pSpl + '*"';
+      graylog = 'container_image:*' + pGl + '*';
+    } else if (it.ft === "FILE_ARTIFACT") {
+      spl = 'index=edr (TargetFilename="*' + pSpl + '*" OR FileName="*' + pSpl + '*")';
+      kql = '(file.path : "*' + pSpl + '*" OR file.name : "*' + pSpl + '*")';
+      graylog = '(file_path:*' + pGl + '* OR file_name:*' + pGl + '*)';
+    } else {
+      spl = 'index=* "' + pSpl + '"';
+      kql = '"' + pSpl + '"';
+      graylog = '"' + pSpl + '"';
+    }
+    if (it.bd) {
+      spl += "  # 建议结合正则词边界避免子串误报";
+    }
+    return { spl, kql, graylog };
+  }
+
   function openDrawer(fpId) {
     const it = ALL_FPS.find((x) => x.id === fpId);
     if (!it) return;
     document.getElementById("dTitle").textContent = it.name;
     document.getElementById("dId").textContent = it.id;
 
-    const ex = it.ex || {};
-    const extraRows = Object.keys(ex).filter((k) => ex[k] !== "" && ex[k] != null && !(Array.isArray(ex[k]) && !ex[k].length));
     const url = safeUrl(it.url);
+    const ex = it.ex || {};
+    const qObj = buildSingleQuery(it);
     const attk = (it.ma || []).map((t) => '<span class="badge b-muted mono">' + esc(t) + '</span>').join("");
     const atls = (it.ml || []).map((t) => '<span class="badge b-ai mono">' + esc(t) + '</span>').join("");
     const logs = (it.ls || []).map((t) => '<span class="badge b-cyan mono">' + esc(t) + '</span>').join("");
     const srcs = (it.srcs || [it.src]).map((s) => '<span class="badge b-muted mono">' + esc(s) + '</span>').join("");
+    const fws = (it.fw || []).map((f) => '<button class="quick-chip" type="button" data-jump-fw="' + esc(f) + '">' + esc(f) + '</button>').join("");
+
+    const metaPairs = [];
+    if (it.sub) metaPairs.push(["上游子类型", SUB_LABEL[it.sub] || it.sub]);
+    if (it.wt) metaPairs.push(["WAF 分组等级", it.wt]);
+    if (it.ua) metaPairs.push(["上游建议动作", it.ua]);
+    if (it.rep) metaPairs.push(["上报机构", it.rep]);
+    if (it.rd) metaPairs.push(["上报日期", it.rd]);
+    if (it.rb) metaPairs.push(["复核截止", it.rb]);
+    if (it.bd) metaPairs.push(["词边界约束", "建议启用词边界"]);
+    if (it.nc === 0) metaPairs.push(["大小写敏感", "区分大小写"]);
+    if (it.dg) metaPairs.push(["自动降级原因", DOWNGRADE_LABEL[it.dg] || it.dg]);
+    if (ex.waf_group) metaPairs.push(["WAF 规则组", ex.waf_group]);
+    if (ex.op) metaPairs.push(["上游操作符", ex.op]);
+    if (ex.actor) metaPairs.push(["关联攻击者", ex.actor]);
+    if (ex.suricata_sids && ex.suricata_sids.length) metaPairs.push(["Suricata SID", ex.suricata_sids.join(", ")]);
+    if (ex.rule_path) metaPairs.push(["规则路径", ex.rule_path]);
+    if (ex.level) metaPairs.push(["Sigma 级别", ex.level]);
+    if (ex.stars != null) metaPairs.push(["GitHub 星标", String(ex.stars)]);
+    if (ex.language) metaPairs.push(["仓库语言", ex.language]);
+    if (ex.pushed_at) metaPairs.push(["最近推送", String(ex.pushed_at).slice(0, 10)]);
+    if (ex.bot_name) metaPairs.push(["官方爬虫", ex.bot_name]);
+    if (ex.operator) metaPairs.push(["运营商", ex.operator]);
+    if (ex.role) metaPairs.push(["用途说明", ex.role]);
 
     const matchedRecipes = RECIPES.filter((r) => (r.target_categories || []).includes(it.cat));
     const body = document.getElementById("drawerBody");
@@ -1216,6 +2127,7 @@
           '<pre class="code-block" style="flex:1;">' + esc(it.pat) + '</pre>' +
           '<button class="btn btn-sm" id="drawerCopyPat" type="button">复制</button>' +
         '</div>' +
+        riskTagsHtml(it) +
       '</div>' +
       '<div class="kv-grid">' +
         '<div class="kv-box"><div class="kv-label">分类</div><div class="kv-val">' + esc(CAT_LABEL[it.cat] || it.cat) + '</div></div>' +
@@ -1227,19 +2139,42 @@
       '</div>' +
       '<div class="detail-block"><h4>说明</h4><p class="detail-text">' + esc(it.desc || "无补充说明") + '</p></div>' +
       '<div class="detail-block"><h4>降噪与排查提示</h4><p class="detail-text">' + esc(it.guard || "无") + '</p></div>' +
+      (metaPairs.length
+        ? '<div class="detail-block"><h4>结构化属性</h4><div class="kv-grid">' +
+          metaPairs.map(([k, v]) => '<div class="kv-box"><div class="kv-label">' + esc(k) + '</div><div class="kv-val mono" style="font-size:12px;">' + esc(v) + '</div></div>').join("") +
+          '</div></div>'
+        : '') +
+      (isActionable(it)
+        ? '<div class="detail-block"><h4>单条快速查询</h4>' +
+          '<div class="code-header"><span>SPL</span><button class="copy-btn" type="button" data-copy="' + esc(qObj.spl) + '">复制</button></div>' +
+          '<pre class="code-block" style="margin-bottom:8px;">' + esc(qObj.spl) + '</pre>' +
+          '<div class="code-header"><span>KQL</span><button class="copy-btn" type="button" data-copy="' + esc(qObj.kql) + '">复制</button></div>' +
+          '<pre class="code-block" style="margin-bottom:8px;">' + esc(qObj.kql) + '</pre>' +
+          '<div class="code-header"><span>Graylog</span><button class="copy-btn" type="button" data-copy="' + esc(qObj.graylog) + '">复制</button></div>' +
+          '<pre class="code-block">' + esc(qObj.graylog) + '</pre></div>'
+        : '') +
+      (fws ? '<div class="detail-block"><h4>关联攻击框架</h4><div class="tag-list">' + fws + '</div></div>' : '') +
       '<div class="detail-block"><h4>适用日志源</h4><div class="tag-list">' + (logs || '<span class="badge b-muted">未标注</span>') + '</div></div>' +
       '<div class="detail-block"><h4>MITRE 映射</h4><div class="tag-list">' + (attk + atls || '<span class="badge b-muted">无</span>') + '</div></div>' +
       '<div class="detail-block"><h4>数据溯源</h4><div class="tag-list">' + srcs + '</div>' +
         (url ? '<div style="margin-top:8px;font-size:12.5px;word-break:break-all;"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + '</a></div>' : '') +
       '</div>' +
-      (extraRows.length
-        ? '<div class="detail-block"><h4>上游扩展字段</h4><pre class="code-block">' + esc(JSON.stringify(ex, null, 2)) + '</pre></div>'
-        : '') +
       (matchedRecipes.length
-        ? '<div class="detail-block"><h4>关联日志检查模板</h4>' + matchedRecipes.map((r) => '<div style="font-size:12.5px;margin-bottom:6px;"><strong>' + esc(r.recipe_id) + '</strong> ' + esc(r.title) + '</div>').join("") + '</div>'
+        ? '<div class="detail-block"><h4>关联检查模板</h4>' + matchedRecipes.map((r) => '<div style="font-size:12.5px;margin-bottom:5px;"><strong>' + esc(r.recipe_id) + '</strong> ' + esc(r.title) + '</div>').join("") + '</div>'
         : '');
 
     document.getElementById("drawerCopyPat").addEventListener("click", (e) => copyText(it.pat, e.currentTarget));
+    body.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.copy, b)));
+    body.querySelectorAll("[data-jump-fw]").forEach((b) => {
+      b.addEventListener("click", () => {
+        closeDrawer();
+        resetAllFilters();
+        state.framework = b.dataset.jumpFw;
+        syncAllInputs();
+        switchMain("rules");
+        switchSub("all");
+      });
+    });
     document.getElementById("drawerBackdrop").classList.add("open");
     document.body.classList.add("drawer-open");
   }
@@ -1253,48 +2188,43 @@
     const q = (document.getElementById("fwSearch").value || "").trim().toLowerCase();
     const map = new Map();
     ALL_FPS.forEach((it) => {
-      if (it.cat !== "AI_PENTEST_TOOL" && it.cat !== "AI_ATTACK_INFRA" && it.cat !== "AI_MALWARE") return;
-      if (it.ft === "SIGMA_REF" || it.ft === "REPO_LEAD") return;
-      const fw = (it.ex && it.ex.framework) ? String(it.ex.framework).trim() : "";
-      const keys = fw ? fw.split(/\s+/) : [];
-      if (!keys.length) return;
-      keys.forEach((k) => {
-        const key = k.toLowerCase();
-        if (!map.has(key)) map.set(key, { name: key, total: 0, ua: 0, ip: 0, path: 0, hash: 0, high: 0 });
+      if (!isAttackCore(it) || !inScope(it)) return;
+      (it.fw || []).forEach((key) => {
+        if (!map.has(key)) map.set(key, { name: key, total: 0, blk: 0, multi: 0, ua: 0, ip: 0, path: 0, last: "" });
         const st = map.get(key);
         st.total++;
+        if (it.act === "BLOCK_CANDIDATE" && !it.dg) st.blk++;
+        if ((it.srcs || []).length >= 2) st.multi++;
         if (it.ft === "USER_AGENT") st.ua++;
-        else if (it.ft === "IP_ADDR") st.ip++;
+        else if (it.ft === "IP_ADDR" || it.ft === "IP_CIDR") st.ip++;
         else if (it.ft === "API_PATH" || it.ft === "HTTP_HEADER") st.path++;
-        else if (it.ft === "FILE_HASH") st.hash++;
-        if (it.conf === "HIGH") st.high++;
+        if (it.rd && it.rd > st.last) st.last = it.rd;
       });
     });
     const list = [...map.values()]
       .filter((x) => !q || x.name.includes(q))
       .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
-
     document.getElementById("fwResultInfo").textContent = list.length + " 个框架";
     document.getElementById("fwGrid").innerHTML = list.map((f) => (
       '<div class="fw-card" data-fw="' + esc(f.name) + '">' +
         '<div class="fw-head"><span class="fw-title mono">' + esc(f.name) + '</span><span class="fw-count">' + f.total + '</span></div>' +
-        '<div class="fw-stats">' +
-          '<span class="badge b-low">高置信 ' + f.high + '</span>' +
+        '<div class="tag-list">' +
+          (f.blk ? '<span class="badge b-crit">可阻断 ' + f.blk + '</span>' : '') +
+          (f.multi ? '<span class="badge b-low">多源 ' + f.multi + '</span>' : '') +
           (f.ua ? '<span class="badge b-accent">UA ' + f.ua + '</span>' : '') +
           (f.ip ? '<span class="badge b-cyan">IP ' + f.ip + '</span>' : '') +
           (f.path ? '<span class="badge b-high">路径/头 ' + f.path + '</span>' : '') +
-          (f.hash ? '<span class="badge b-crit">哈希 ' + f.hash + '</span>' : '') +
         '</div>' +
+        '<div class="fw-meta">最新上报 ' + esc(f.last || "-") + '</div>' +
       '</div>'
     )).join("") || '<div class="empty-state">无匹配框架。</div>';
-
-    document.querySelectorAll(".fw-card").forEach((card) => {
+    document.querySelectorAll("#fwGrid .fw-card").forEach((card) => {
       card.addEventListener("click", () => {
-        resetFilterValues();
-        state.q = card.dataset.fw;
-        syncFilterInputs();
-        switchTab("search");
-        applyFilters();
+        resetAllFilters();
+        state.framework = card.dataset.fw;
+        syncAllInputs();
+        switchMain("rules");
+        switchSub("all");
       });
     });
   }
@@ -1308,12 +2238,9 @@
         '</div>' +
         '<div class="detail-text">' + esc(r.behavior_hint) + '</div>' +
         '<div class="tag-list">' + (r.static_fields || []).map((f) => '<span class="badge b-muted mono">' + esc(f) + '</span>').join("") + '</div>' +
-        (r.spl_template
-          ? '<div><div class="code-header"><span>SPL 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.spl_template) + '">复制</button></div><pre class="code-block">' + esc(r.spl_template) + '</pre></div>'
-          : '') +
-        (r.kql_template
-          ? '<div><div class="code-header"><span>KQL 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.kql_template) + '">复制</button></div><pre class="code-block">' + esc(r.kql_template) + '</pre></div>'
-          : '') +
+        (r.spl_template ? '<div><div class="code-header"><span>SPL 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.spl_template) + '">复制</button></div><pre class="code-block">' + esc(r.spl_template) + '</pre></div>' : '') +
+        (r.kql_template ? '<div><div class="code-header"><span>KQL 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.kql_template) + '">复制</button></div><pre class="code-block">' + esc(r.kql_template) + '</pre></div>' : '') +
+        (r.graylog_template ? '<div><div class="code-header"><span>Graylog 查询模板</span><button class="copy-btn" type="button" data-copy="' + esc(r.graylog_template) + '">复制</button></div><pre class="code-block">' + esc(r.graylog_template) + '</pre></div>' : '') +
       '</div>'
     )).join("") || '<div class="empty-state">暂无模板。</div>';
 
@@ -1324,13 +2251,73 @@
       '</div>'
     )).join("") || '<div class="empty-state">暂无内置 Sigma 文件。</div>';
 
-    document.getElementById("tab-recipes").querySelectorAll(".copy-btn").forEach((b) => {
+    document.getElementById("sub-recipes").querySelectorAll(".copy-btn").forEach((b) => {
       b.addEventListener("click", () => copyText(b.dataset.copy, b));
     });
+    renderSigmaIndex();
+  }
+
+  function renderSigmaIndex() {
+    const q = (document.getElementById("sigmaQ").value || "").trim().toLowerCase();
+    const src = document.getElementById("sigmaSource").value;
+    const rows = ALL_FPS.filter((it) => {
+      if (it.ft !== "SIGMA_REF") return false;
+      if (src && it.src !== src) return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
+    });
+    document.getElementById("sigmaResultInfo").textContent = rows.length + " 条";
+    document.getElementById("sigmaIdxTbody").innerHTML = rows.map((it) => {
+      const ex = it.ex || {};
+      const lvl = String(ex.level || "medium").toLowerCase();
+      const lvlCls = (lvl === "critical" || lvl === "high") ? "b-crit" : (lvl === "medium" ? "b-med" : "b-muted");
+      const u = safeUrl(it.url);
+      return (
+        '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+          '<td><div class="entity-name" style="max-width:340px;">' + esc(it.name) + '</div><div class="entity-sub" style="max-width:340px;">' + esc(ex.rule_path || it.pat) + '</div></td>' +
+          '<td><span class="badge ' + lvlCls + '">' + esc(lvl) + '</span></td>' +
+          '<td><div class="tag-list">' + (it.ma || []).slice(0, 3).map((t) => '<span class="badge b-muted mono">' + esc(t) + '</span>').join("") + '</div></td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(it.src) + '</td>' +
+          '<td><span class="badge b-muted">' + esc(ex.status || "experimental") + '</span></td>' +
+          '<td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">查看 YAML</a>' : '-') + '</td>' +
+        '</tr>'
+      );
+    }).join("") || '<tr><td colspan="6" class="empty-state">无匹配规则索引。</td></tr>';
+    bindRowClicks(document.getElementById("sigmaIdxTbody"));
+  }
+
+  function renderCandidates() {
+    const q = (document.getElementById("candQ").value || "").trim().toLowerCase();
+    const src = document.getElementById("candSource").value;
+    const rows = ALL_FPS.filter((it) => {
+      if (it.ft !== "REPO_LEAD" && it.it !== "CANDIDATE") return false;
+      if (src && it.src !== src) return false;
+      if (q && !it._q.includes(q)) return false;
+      return true;
+    }).sort((a, b) => Number((b.ex && b.ex.stars) || 0) - Number((a.ex && a.ex.stars) || 0));
+    document.getElementById("candResultInfo").textContent = rows.length + " 条线索";
+    document.getElementById("candTbody").innerHTML = rows.map((it) => {
+      const ex = it.ex || {};
+      const u = safeUrl(it.url);
+      return (
+        '<tr class="clickable" data-id="' + esc(it.id) + '">' +
+          '<td class="mono" style="font-weight:600;white-space:nowrap;">' + esc(it.name) + '</td>' +
+          '<td style="max-width:360px;font-size:12.5px;color:var(--text-muted);">' + esc(String(it.desc || "").replace(/^\[GitHub Stars=\d+\]\s*/, "")) + '</td>' +
+          '<td class="mono">' + esc(ex.stars != null ? ex.stars : "-") + '</td>' +
+          '<td><span class="badge b-muted">' + esc(ex.language || "-") + '</span></td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(String(ex.pushed_at || "").slice(0, 10) || "-") + '</td>' +
+          '<td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(it.src) + '</td>' +
+          '<td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">打开</a>' : '-') + '</td>' +
+        '</tr>'
+      );
+    }).join("") || '<tr><td colspan="7" class="empty-state">无匹配候选线索。</td></tr>';
+    bindRowClicks(document.getElementById("candTbody"));
   }
 
   function renderSourcesAndChanges() {
     const health = Array.isArray(MANIFEST.source_health) ? MANIFEST.source_health : [];
+    const okCnt = health.filter((h) => h.status === "OK").length;
+    document.getElementById("srcHealthMeta").textContent = okCnt + " / " + health.length + " 正常";
     document.getElementById("sourcesTbody").innerHTML = health.map((h) => (
       '<tr>' +
         '<td class="mono" style="font-weight:600;">' + esc(h.source_id) + '</td>' +
@@ -1342,177 +2329,375 @@
         '<td style="font-size:12px;color:var(--text-muted);">' + esc(h.notes || "-") + '</td>' +
       '</tr>'
     )).join("");
+    renderChangesTable();
+  }
 
-    const totalChg = DATA.changes_total || CHANGES.length;
-    document.getElementById("batchIdMeta").textContent =
-      (DATA.batch_id ? DATA.batch_id + " · " : "") + "展示 " + CHANGES.length + " / " + totalChg + " 条";
-    document.getElementById("changesTbody").innerHTML = CHANGES.map((c) => (
+  function summarizeDiff(diffObj) {
+    if (!diffObj || typeof diffObj !== "object") return "-";
+    const keys = Object.keys(diffObj);
+    if (!keys.length) return "新增";
+    return keys.slice(0, 3).map((k) => {
+      const d = diffObj[k];
+      if (d && typeof d === "object" && "old" in d && "new" in d) {
+        return k + ": " + String(d.old).slice(0, 24) + " -> " + String(d.new).slice(0, 24);
+      }
+      return k;
+    }).join("；") + (keys.length > 3 ? " +" + (keys.length - 3) : "");
+  }
+
+  function renderChangesTable() {
+    const list = state.chgMode === "recent" ? RECENT_CHANGES : BATCH_CHANGES;
+    const label = state.chgMode === "recent"
+      ? "全库最近 " + list.length + " 条"
+      : (DATA.batch_id ? DATA.batch_id + " · " : "") + "展示 " + list.length + " / " + (DATA.changes_total || BATCH_CHANGES.length) + " 条";
+    document.getElementById("batchIdMeta").textContent = label;
+    document.getElementById("changesTbody").innerHTML = list.map((c) => (
       '<tr>' +
         '<td><span class="badge ' + (c.change_type === "added" ? "b-low" : c.change_type === "deprecated" ? "b-crit" : "b-med") + '">' + esc(c.change_type) + '</span></td>' +
-        '<td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(c.fp_id) + '</td>' +
+        '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(c.fp_id) + '</td>' +
         '<td><span class="badge b-muted">' + esc(FTYPE_LABEL[c.feature_type] || c.feature_type) + '</span></td>' +
-        '<td class="mono" style="max-width:300px;word-break:break-all;">' + esc(c.pattern) + '</td>' +
-        '<td style="max-width:220px;word-break:break-word;">' + esc(c.entity_name) + '</td>' +
+        '<td class="mono" style="max-width:260px;word-break:break-all;">' + esc(c.pattern) + '</td>' +
+        '<td style="max-width:280px;font-size:12px;color:var(--text-muted);">' + esc(c.change_type === "added" ? c.entity_name : summarizeDiff(c.diff)) + '</td>' +
         '<td class="mono" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">' + esc(String(c.changed_at || "").replace("T", " ").slice(0, 19)) + '</td>' +
       '</tr>'
+    )).join("") || '<tr><td colspan="6" class="empty-state">暂无变更记录。</td></tr>';
+  }
+
+  /* Data API Page */
+  function normalizeBase(u) {
+    const s = String(u || "").trim().replace(/\/+$/, "");
+    if (!s || /[\s"'`$;|&<>]/.test(s)) return DEFAULT_PUBLIC_ORIGIN;
+    try {
+      const parsed = new URL(s);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return DEFAULT_PUBLIC_ORIGIN;
+      return (parsed.origin + parsed.pathname).replace(/\/+$/, "");
+    } catch (e) {
+      return DEFAULT_PUBLIC_ORIGIN;
+    }
+  }
+
+  function renderApiPage() {
+    const base = normalizeBase(state.apiBase);
+    document.getElementById("apiBaseInput").value = base;
+    const isLocalFile = window.location && !/^https?:$/i.test(window.location.protocol);
+    document.getElementById("apiBaseHint").textContent = isLocalFile ? "本地预览回退正式域名" : "当前站点域";
+
+    const files = Array.isArray(MANIFEST.files) ? MANIFEST.files : [];
+    const totalBytes = files.reduce((s, f) => s + Number(f.bytes || 0), 0);
+    const hasManifest = files.some((f) => f.file === "manifest.json");
+    const allFiles = hasManifest ? files : files.concat([{ file: "manifest.json", records: files.length, bytes: 0, sha256: "" }]);
+
+    document.getElementById("apiSummaryGrid").innerHTML = [
+      ["订阅文件数", String(allFiles.length) + " 个"],
+      ["全库总体积", formatBytes(totalBytes)],
+      ["有效记录 / 废弃", (MANIFEST.active_fingerprints || ALL_FPS.length) + " / " + (MANIFEST.deprecated_fingerprints || 0)],
+      ["协议版本", "v" + String(MANIFEST.schema_version || "3.1")],
+    ].map(([l, v]) => (
+      '<div class="api-stat-box"><div class="api-stat-label">' + esc(l) + '</div><div class="api-stat-val">' + esc(v) + '</div></div>'
+    )).join("");
+
+    document.getElementById("apiGroupsWrap").innerHTML = API_GROUPS.map((grp) => {
+      const gFiles = allFiles.filter((f) => (FEED_FILE_META[f.file] ? FEED_FILE_META[f.file].group : "meta") === grp.id);
+      if (!gFiles.length) return "";
+      return (
+        '<div class="panel">' +
+          '<div class="panel-head"><h3 class="panel-title"><span class="api-group-badge" style="background:' + grp.color + ';"></span>' + esc(grp.title) + '</h3><span class="card-meta">' + gFiles.length + ' 个文件</span></div>' +
+          '<div class="table-wrap"><table class="data-table"><thead><tr><th>文件</th><th>用途说明</th><th>格式</th><th>记录数</th><th>大小</th><th>SHA-256 前缀</th><th>操作</th></tr></thead><tbody>' +
+          gFiles.map((f) => {
+            const meta = FEED_FILE_META[f.file] || { desc: "静态订阅产物" };
+            const ext = f.file.split(".").pop().toUpperCase();
+            const absUrl = base + "/feeds/" + f.file;
+            const href = isLocalFile ? "./feeds/" + f.file : absUrl;
+            const curlCmd = 'curl -fsSL "' + absUrl + '" -o ' + f.file.split("/").pop();
+            return (
+              '<tr>' +
+                '<td class="mono" style="font-weight:600;white-space:nowrap;">' + esc(f.file) + '</td>' +
+                '<td style="font-size:12.5px;color:var(--text-muted);min-width:200px;">' + esc(meta.desc) + '</td>' +
+                '<td><span class="badge ' + (ext === "CSV" ? "b-low" : ext === "JSON" ? "b-accent" : "b-ai") + '">' + esc(ext) + '</span></td>' +
+                '<td class="mono">' + f.records + '</td>' +
+                '<td class="mono" style="color:var(--text-muted);white-space:nowrap;">' + (f.bytes ? formatBytes(f.bytes) : "-") + '</td>' +
+                '<td class="mono" style="color:var(--text-muted);">' + (f.sha256 ? esc(String(f.sha256).slice(0, 14)) : "-") + '</td>' +
+                '<td><div class="tag-list">' +
+                  '<a class="copy-btn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">打开</a>' +
+                  '<button class="copy-btn" type="button" data-copy="' + esc(absUrl) + '">复制链接</button>' +
+                  (f.sha256 ? '<button class="copy-btn" type="button" data-copy="' + esc(f.sha256) + '">复制哈希</button>' : '') +
+                  '<button class="copy-btn" type="button" data-copy="' + esc(curlCmd) + '">复制 curl</button>' +
+                '</div></td>' +
+              '</tr>'
+            );
+          }).join("") +
+          '</tbody></table></div>' +
+        '</div>'
+      );
+    }).join("");
+
+    document.getElementById("apiGroupsWrap").querySelectorAll("button.copy-btn").forEach((b) => {
+      b.addEventListener("click", () => copyText(b.dataset.copy, b));
+    });
+    renderApiSnippet();
+
+    document.getElementById("apiSchemaTbody").innerHTML = SCHEMA_ROWS.map(([k, d, v]) => (
+      '<tr><td class="mono" style="font-weight:600;white-space:nowrap;">' + esc(k) + '</td><td>' + esc(d) + '</td><td class="mono" style="font-size:11.5px;color:var(--text-muted);">' + esc(v) + '</td></tr>'
     )).join("");
   }
 
-  function renderApiModal() {
-    const files = Array.isArray(MANIFEST.files) ? MANIFEST.files : [];
-    const curlSample = "curl -sS https://你的域名/feeds/manifest.json | jq -r '.files[] | \"\\(.sha256)  \\(.file)\"'";
-    document.getElementById("apiModalBody").innerHTML =
-      '<div class="detail-text" style="color:var(--text-muted);">以下清单与校验和来自 <span class="mono">dist/feeds/manifest.json</span>。后续托管到 Cloudflare Pages 后，SOC 定时任务可先比对 SHA-256，仅在变更时拉取对应文件。</div>' +
-      '<div><div class="code-header"><span>轮询校验示例</span><button class="copy-btn" type="button" data-copy="' + esc(curlSample) + '">复制</button></div><pre class="code-block">' + esc(curlSample) + '</pre></div>' +
-      '<div class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>文件</th><th>记录数</th><th>大小</th><th>SHA-256 前缀</th><th></th></tr></thead><tbody>' +
-      files.map((f) => (
-        '<tr>' +
-          '<td class="mono" style="font-weight:600;">' + esc(f.file) + '</td>' +
-          '<td class="mono">' + f.records + '</td>' +
-          '<td class="mono" style="color:var(--text-muted);">' + formatBytes(f.bytes) + '</td>' +
-          '<td class="mono" style="color:var(--text-muted);">' + esc(String(f.sha256 || "").slice(0, 16)) + '</td>' +
-          '<td><button class="copy-btn" type="button" data-copy="' + esc(f.sha256) + '">复制哈希</button></td>' +
-        '</tr>'
-      )).join("") +
-      '</tbody></table></div></div>';
-
-    document.getElementById("apiModalBody").querySelectorAll(".copy-btn").forEach((b) => {
-      b.addEventListener("click", () => copyText(b.dataset.copy, b));
-    });
+  function renderApiSnippet() {
+    const base = normalizeBase(state.apiBase);
+    let label = "";
+    let code = "";
+    if (state.snippetMode === "shell") {
+      label = "使用 manifest.json 比对 SHA-256，仅在哈希变化时下载对应文件";
+      code =
+        'BASE="' + base + '/feeds"\n' +
+        'curl -fsSL "$BASE/manifest.json" -o manifest.json\n' +
+        'jq -r \'.files[] | select(.file=="waf_attack_signatures.csv" or .file=="attack_iocs_ip.csv") | "\\(.sha256)  \\(.file)"\' manifest.json\n' +
+        'curl -fsSL "$BASE/waf_attack_signatures.csv" -o waf_attack_signatures.csv\n' +
+        'curl -fsSL "$BASE/attack_iocs_ip.csv" -o attack_iocs_ip.csv';
+    } else if (state.snippetMode === "splunk") {
+      label = "将导出 CSV 导入 Splunk Lookups 后排除已降级风险项";
+      code =
+        'index=waf_access\n' +
+        '| lookup waf_attack_signatures.csv pattern AS user_agent OUTPUT entity_name soc_action downgraded_reason boundary\n' +
+        '| where soc_action="BLOCK_CANDIDATE" AND isnull(downgraded_reason)\n' +
+        '| stats count, dc(uri) AS uniq_uri by src_ip, entity_name, user_agent';
+    } else {
+      label = "使用 Python 标准库校验哈希并拉取攻击源 IP 清单";
+      code =
+        'import hashlib, json, urllib.request\n' +
+        'base = "' + base + '/feeds"\n' +
+        'manifest = json.loads(urllib.request.urlopen(f"{base}/manifest.json").read())\n' +
+        'target = next(f for f in manifest["files"] if f["file"] == "attack_iocs_ip.json")\n' +
+        'raw = urllib.request.urlopen(f"{base}/" + target["file"]).read()\n' +
+        'assert hashlib.sha256(raw).hexdigest() == target["sha256"]\n' +
+        'items = json.loads(raw)["items"]\n' +
+        'print("Loaded:", len(items))';
+    }
+    document.getElementById("snippetLabel").textContent = label;
+    document.getElementById("snippetCode").textContent = code;
   }
 
-  function exportFilteredCsv() {
-    const cols = ["fp_id", "entity_name", "category", "feature_type", "match_mode", "pattern", "intent_tier", "soc_action", "confidence", "fp_risk", "source_id", "last_verified"];
-    const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-    const lines = [cols.join(",")];
-    state.filtered.forEach((it) => {
-      lines.push([it.id, it.name, it.cat, it.ft, it.mm, it.pat, it.it, it.act, it.conf, it.fp, it.src, it.lv].map(q).join(","));
-    });
-    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+  /* Batch Copy & Export */
+  function downloadBlob(content, mime, filename) {
+    const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "ai_attack_tracker_filtered.csv";
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
 
-  function switchTab(tab) {
-    state.tab = tab;
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-    ["search", "frameworks", "recipes", "sources"].forEach((t) => {
-      document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+  function exportItemsCsv(items, filename) {
+    const cols = ["fp_id", "entity_name", "category", "feature_type", "ioc_subtype", "match_mode", "pattern", "intent_tier", "soc_action", "confidence", "fp_risk", "waf_tier", "boundary", "nocase", "downgraded_reason", "reported", "mitre_attack", "mitre_atlas", "noise_guard", "source_id", "sources", "last_verified"];
+    const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = [cols.join(",")];
+    items.forEach((it) => {
+      lines.push([
+        it.id, it.name, it.cat, it.ft, it.sub || "", it.mm, it.pat, it.it, it.act,
+        it.conf, it.fp, it.wt || "", it.bd ? "true" : "", it.nc === 0 ? "false" : "",
+        it.dg || "", it.rd || "", (it.ma || []).join(";"), (it.ml || []).join(";"),
+        it.guard || "", it.src, (it.srcs || [it.src]).join(";"), it.lv || "",
+      ].map(q).join(","));
     });
+    downloadBlob(lines.join("\n") + "\n", "text/csv;charset=utf-8", filename);
+  }
+
+  function exportItemsJson(items, filename) {
+    downloadBlob(JSON.stringify({ exported_at: new Date().toISOString(), count: items.length, items }, null, 2) + "\n", "application/json;charset=utf-8", filename);
+  }
+
+  function copyBatch(mode) {
+    const vals = [...new Set(state.feedFiltered.map((x) => x.pat).filter(Boolean))];
+    if (!vals.length) { showToast("当前列表为空"); return; }
+    if (mode === "raw") {
+      copyText(vals.join("\n"));
+    } else if (mode === "regex") {
+      copyText("(?:" + vals.map(escapeRegex).join("|") + ")");
+    } else if (mode === "spl") {
+      const f = state.feedPreset === "attack_ip" || state.feedPreset === "spoof_cidr" ? "src_ip"
+        : state.feedPreset === "waf_block" || state.feedPreset === "waf_challenge" ? "user_agent"
+        : state.feedPreset === "paths_headers" ? "uri"
+        : state.feedPreset === "container_acct" ? "image" : "CommandLine";
+      copyText(f + " IN (" + vals.slice(0, 200).map((v) => '"' + escapeQuoted(v) + '"').join(", ") + ")");
+    } else if (mode === "kql") {
+      const f = state.feedPreset === "attack_ip" || state.feedPreset === "spoof_cidr" ? "source.ip"
+        : state.feedPreset === "waf_block" || state.feedPreset === "waf_challenge" ? "user_agent.original"
+        : state.feedPreset === "paths_headers" ? "url.original"
+        : state.feedPreset === "container_acct" ? "container.image.name" : "process.command_line";
+      copyText(f + " : (" + vals.slice(0, 100).map((v) => '"' + escapeQuoted(v) + '"').join(" OR ") + ")");
+    } else if (mode === "graylog") {
+      const isIp = state.feedPreset === "attack_ip" || state.feedPreset === "spoof_cidr";
+      const f = isIp ? "src_ip"
+        : state.feedPreset === "waf_block" || state.feedPreset === "waf_challenge" ? "http_user_agent"
+        : state.feedPreset === "paths_headers" ? "http_request_uri"
+        : state.feedPreset === "container_acct" ? "container_image" : "command_line";
+      const terms = vals.slice(0, 100).map((v) => isIp ? '"' + escapeQuoted(v) + '"' : "*" + escapeLucene(v) + "*");
+      copyText(f + ":(" + terms.join(" OR ") + ")");
+    }
   }
 
   function bindEvents() {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-
-    let searchTimer = null;
-    document.getElementById("qInput").addEventListener("input", (e) => {
-      state.q = e.target.value;
-      state.page = 1;
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(applyFilters, 120);
+    document.querySelectorAll(".main-nav-btn").forEach((b) => {
+      b.addEventListener("click", () => switchMain(b.dataset.main));
+    });
+    document.querySelectorAll("#scopeSwitch .scope-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.scope = b.dataset.scope;
+        state.page = 1;
+        state.feedPage = 1;
+        syncScopeButtons();
+        if (state.main === "overview") renderOverview();
+        else if (state.sub === "feeds") applyFeedFilters();
+        else if (state.sub === "all") applyAllFilters();
+        else if (state.sub === "frameworks") renderFrameworks();
+        syncUrl();
+      });
+    });
+    document.getElementById("btnClearMonth").addEventListener("click", () => { state.month = ""; renderOverview(); syncUrl(); });
+    document.getElementById("btnJumpBlockList").addEventListener("click", () => {
+      state.feedPreset = "waf_block";
+      syncAllInputs();
+      switchMain("rules");
+      switchSub("feeds");
     });
 
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchSub(b.dataset.sub)));
+    document.getElementById("btnCopyShareUrl").addEventListener("click", () => copyText(window.location.href));
+    document.getElementById("btnResetFilters").addEventListener("click", () => {
+      resetAllFilters();
+      state.scope = "all";
+      syncScopeButtons();
+      syncAllInputs();
+      if (state.sub === "feeds") applyFeedFilters();
+      else if (state.sub === "all") applyAllFilters();
+      else if (state.sub === "frameworks") renderFrameworks();
+    });
+
+    // Feed list controls
+    document.querySelectorAll("#feedPresetChips .quick-chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        state.feedPreset = c.dataset.feed;
+        state.feedPage = 1;
+        syncAllInputs();
+        applyFeedFilters();
+      });
+    });
+    let feedTimer = null;
+    document.getElementById("feedQ").addEventListener("input", (e) => {
+      state.feedQ = e.target.value; state.feedPage = 1;
+      clearTimeout(feedTimer); feedTimer = setTimeout(applyFeedFilters, 120);
+    });
+    document.getElementById("feedFw").addEventListener("change", (e) => { state.feedFw = e.target.value; state.feedPage = 1; applyFeedFilters(); });
+    document.getElementById("feedHideDowngraded").addEventListener("change", (e) => { state.feedHideDowngraded = e.target.checked; state.feedPage = 1; applyFeedFilters(); });
+    document.getElementById("btnCopyFeedRaw").addEventListener("click", () => copyBatch("raw"));
+    document.getElementById("btnCopyFeedRegex").addEventListener("click", () => copyBatch("regex"));
+    document.getElementById("btnCopyFeedSpl").addEventListener("click", () => copyBatch("spl"));
+    document.getElementById("btnCopyFeedKql").addEventListener("click", () => copyBatch("kql"));
+    document.getElementById("btnCopyFeedGraylog").addEventListener("click", () => copyBatch("graylog"));
+    document.getElementById("btnExportFeedCsv").addEventListener("click", () => exportItemsCsv(state.feedFiltered, "ai_attack_" + state.feedPreset + ".csv"));
+    document.getElementById("btnExportFeedJson").addEventListener("click", () => exportItemsJson(state.feedFiltered, "ai_attack_" + state.feedPreset + ".json"));
+    document.getElementById("btnFeedPrev").addEventListener("click", () => { if (state.feedPage > 1) { state.feedPage--; renderFeedTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    document.getElementById("btnFeedNext").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.feedFiltered.length / PAGE_SIZE)); if (state.feedPage < tp) { state.feedPage++; renderFeedTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+
+    // All search controls
+    let searchTimer = null;
+    document.getElementById("qInput").addEventListener("input", (e) => {
+      state.q = e.target.value; state.page = 1;
+      clearTimeout(searchTimer); searchTimer = setTimeout(applyAllFilters, 120);
+    });
     const bindSel = (id, key) => {
       document.getElementById(id).addEventListener("change", (e) => {
-        state[key] = e.target.value;
-        state.kpi = "";
-        state.page = 1;
-        syncFilterInputs();
-        applyFilters();
+        state[key] = e.target.value; state.page = 1; applyAllFilters();
       });
     };
     bindSel("fCategory", "category");
     bindSel("fFeatureType", "featureType");
+    bindSel("fSubType", "subType");
     bindSel("fIntent", "intent");
     bindSel("fAction", "action");
     bindSel("fLogSource", "logSource");
     bindSel("fSource", "source");
+    bindSel("fReporter", "reporter");
+    bindSel("fFramework", "framework");
+    bindSel("fRiskFlag", "riskFlag");
+    bindSel("fSort", "sortBy");
+    document.getElementById("btnExportAllCsv").addEventListener("click", () => exportItemsCsv(state.filtered, "ai_attack_filtered.csv"));
+    document.getElementById("btnExportAllJson").addEventListener("click", () => exportItemsJson(state.filtered, "ai_attack_filtered.json"));
+    document.getElementById("btnPrevPage").addEventListener("click", () => { if (state.page > 1) { state.page--; renderAllTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    document.getElementById("btnNextPage").addEventListener("click", () => { const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE)); if (state.page < tp) { state.page++; renderAllTable(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
-    document.querySelectorAll(".quick-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const p = chip.dataset.preset;
-        state.preset = state.preset === p ? "" : p;
-        state.kpi = "";
-        state.page = 1;
-        syncFilterInputs();
-        applyFilters();
+    // Sub 3/4/5/6 controls
+    document.getElementById("fwSearch").addEventListener("input", renderFrameworks);
+    document.getElementById("sigmaQ").addEventListener("input", renderSigmaIndex);
+    document.getElementById("sigmaSource").addEventListener("change", renderSigmaIndex);
+    document.getElementById("candQ").addEventListener("input", renderCandidates);
+    document.getElementById("candSource").addEventListener("change", renderCandidates);
+    document.querySelectorAll("[data-chg-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.chgMode = b.dataset.chgMode;
+        document.querySelectorAll("[data-chg-mode]").forEach((x) => x.classList.toggle("active", x.dataset.chgMode === state.chgMode));
+        renderChangesTable();
       });
     });
 
-    document.getElementById("btnResetFilters").addEventListener("click", () => {
-      resetFilterValues();
-      syncFilterInputs();
-      applyFilters();
+    // Data API page controls
+    document.getElementById("btnApiBaseApply").addEventListener("click", () => {
+      state.apiBase = normalizeBase(document.getElementById("apiBaseInput").value);
+      renderApiPage();
+      showToast("已更新订阅基址");
     });
-    document.getElementById("btnExportCsv").addEventListener("click", exportFilteredCsv);
-    document.getElementById("btnPrevPage").addEventListener("click", () => {
-      if (state.page > 1) { state.page--; renderTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    document.getElementById("btnApiBaseReset").addEventListener("click", () => {
+      state.apiBase = detectDefaultBase();
+      renderApiPage();
     });
-    document.getElementById("btnNextPage").addEventListener("click", () => {
-      const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
-      if (state.page < tp) { state.page++; renderTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    document.querySelectorAll("[data-snippet]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.snippetMode = b.dataset.snippet;
+        document.querySelectorAll("[data-snippet]").forEach((x) => x.classList.toggle("active", x.dataset.snippet === state.snippetMode));
+        renderApiSnippet();
+      });
+    });
+    document.getElementById("btnCopySnippet").addEventListener("click", (e) => {
+      copyText(document.getElementById("snippetCode").textContent, e.currentTarget);
     });
 
-    document.getElementById("fwSearch").addEventListener("input", renderFrameworks);
-
+    // Drawer
     document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
-    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "drawerBackdrop") closeDrawer();
-    });
-
-    document.getElementById("btnApiModal").addEventListener("click", () => {
-      document.getElementById("apiModalBackdrop").classList.add("open");
-      document.body.classList.add("modal-open");
-    });
-    document.getElementById("btnCloseApiModal").addEventListener("click", () => {
-      document.getElementById("apiModalBackdrop").classList.remove("open");
-      document.body.classList.remove("modal-open");
-    });
-    document.getElementById("apiModalBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "apiModalBackdrop") {
-        document.getElementById("apiModalBackdrop").classList.remove("open");
-        document.body.classList.remove("modal-open");
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeDrawer();
-        document.getElementById("apiModalBackdrop").classList.remove("open");
-        document.body.classList.remove("modal-open");
-      }
-    });
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => { if (e.target.id === "drawerBackdrop") closeDrawer(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
   }
 
-  // Precompute lowercase search blob once for fast instant filtering
+  // Precompute lowercase search blob once
   ALL_FPS.forEach((it) => {
     it._q = [
-      it.id, it.name, it.pat, it.cat, it.ft, it.src,
+      it.id, it.name, it.pat, it.cat, it.ft, it.sub || "", it.src,
       (it.srcs || []).join(" "),
+      (it.fw || []).join(" "),
+      it.rep || "",
       it.desc || "",
       (it.ma || []).join(" "),
       (it.ml || []).join(" "),
-      (it.ex && it.ex.framework) || "",
       (it.ex && it.ex.actor) || "",
-      (it.ex && it.ex.reporter) || "",
+      (it.ex && it.ex.rule_path) || "",
+      (it.ex && it.ex.language) || "",
     ].join(" ").toLowerCase();
   });
 
+  loadFromUrl();
   initTheme();
-  initHeaderAndKpis();
-  populateFilterOptions();
-  renderFrameworks();
+  initHeader();
+  populateSelects();
+  syncScopeButtons();
+  syncAllInputs();
   renderRecipesAndSigma();
+  renderCandidates();
   renderSourcesAndChanges();
-  renderApiModal();
+  renderFrameworks();
   bindEvents();
-  applyFilters();
+  switchSub(state.sub);
+  switchMain(state.main);
 })();
 </script>
 </body>

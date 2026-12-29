@@ -104,6 +104,67 @@ def _is_valid_domain(domain: str) -> bool:
     return bool(_DOMAIN_RE.match(d))
 
 
+def _apply_fp_guard(item: dict) -> dict:
+    """Conservatively downgrade high-false-positive short or bare patterns before storage."""
+    ftype = item.get("feature_type", "")
+    pat = str(item.get("pattern") or "").strip()
+    mm = str(item.get("match_mode") or "contains").lower()
+    extra = item.setdefault("extra", {})
+    ioc_type = str(extra.get("ioc_type") or "").strip().lower()
+    reason = ""
+
+    def _downgrade(target_action: str, *, intent: str = "DUAL_USE", fp_risk: str = "HIGH", conf: str | None = None, why: str) -> None:
+        nonlocal reason
+        action_order = {"BLOCK_CANDIDATE": 0, "ALERT": 1, "HUNT": 2, "ENRICH": 3}
+        cur_act = str(item.get("soc_action") or "HUNT")
+        if action_order.get(target_action, 2) > action_order.get(cur_act, 2):
+            item["soc_action"] = target_action
+        if item.get("intent_tier") == "MALICIOUS" and intent:
+            item["intent_tier"] = intent
+        item["fp_risk"] = fp_risk
+        if conf and item.get("confidence") == "HIGH":
+            item["confidence"] = conf
+        reason = why
+
+    if ftype == "USER_AGENT" and mm in ("contains", "prefix"):
+        has_struct = any(ch in pat for ch in ("/", "-", "_", ".", " ", ":"))
+        if len(pat) <= 6 and not any(ch.isdigit() for ch in pat):
+            _downgrade("HUNT", conf="LOW", why="short_ua")
+        elif not has_struct and pat.isalpha() and len(pat) <= 7:
+            _downgrade("HUNT", conf="MEDIUM", why="short_ua")
+    elif ftype == "PAYLOAD_STRING":
+        if ioc_type == "favicon_mmh3":
+            _downgrade("ENRICH", intent="DUAL_USE", fp_risk="MEDIUM", why="favicon_hash")
+        elif len(pat) <= 4:
+            _downgrade("ENRICH", conf="LOW", why="short_string")
+        elif len(pat) <= 6 and mm in ("contains", "prefix"):
+            _downgrade("HUNT", conf="MEDIUM", why="short_string")
+    elif ftype == "API_PATH" and mm in ("contains", "prefix"):
+        if len(pat) <= 7:
+            _downgrade("HUNT", conf="MEDIUM", why="short_path")
+    elif ftype == "FILE_ARTIFACT" and ioc_type == "file_name":
+        if len(pat) <= 7 and "." not in pat and "/" not in pat and "\\" not in pat and "-" not in pat:
+            _downgrade("HUNT", conf="LOW", why="generic_artifact")
+    elif ftype == "PORT_BANNER" and pat.isdigit():
+        _downgrade("ENRICH", intent="DUAL_USE", fp_risk="HIGH", conf="LOW", why="bare_port")
+
+    if reason:
+        extra["downgraded_reason"] = reason
+        prev_guard = str(item.get("noise_guard") or "").strip()
+        note_map = {
+            "short_ua": "短 UA 易误报，已自动降级为狩猎",
+            "short_string": "短特征串易误报，已自动降级",
+            "short_path": "短路径易误报，已自动降级为狩猎",
+            "generic_artifact": "通用短文件名易误报，已自动降级为狩猎",
+            "bare_port": "纯端口号仅作富化与暴露面排查",
+            "favicon_hash": "Favicon mmh3 哈希仅作测绘富化，不用于阻断",
+        }
+        note = note_map.get(reason, "高误报风险已自动降级")
+        if note not in prev_guard:
+            item["noise_guard"] = f"{note}；{prev_guard}" if prev_guard else note
+    return item
+
+
 def _map_ioc_type(raw_type: str) -> tuple[str, str, str, list[str]]:
     """Map ThreatDefence/Stop-Artex IOC type -> (category, feature_type, match_mode, log_sources)."""
     t = raw_type.strip().lower()
@@ -185,7 +246,7 @@ def parse_threatdefence_ioc_csv(raw_bytes: bytes, source_cfg: dict, *, today: st
             fp_risk = "HIGH"
 
         label = framework or actor or "Agentic Framework"
-        out.append({
+        out.append(_apply_fp_guard({
             "entity_name": f"{label} [{raw_type}]"[:140],
             "category": category,
             "feature_type": feature_type,
@@ -209,7 +270,7 @@ def parse_threatdefence_ioc_csv(raw_bytes: bytes, source_cfg: dict, *, today: st
                 "reported": reported,
                 "review_by": review_by,
             },
-        })
+        }))
     return out
 
 
@@ -246,16 +307,16 @@ def parse_stop_artex_ioc_csv(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
         category, feature_type, match_mode, log_sources = _map_ioc_type(raw_type)
         if action_raw == "block":
             soc_action = "BLOCK_CANDIDATE"
-        elif action_raw == "alert":
+        elif action_raw in ("alert", "vet-then-block"):
             soc_action = "ALERT"
-        elif action_raw in ("log", "enrich"):
+        elif action_raw in ("log", "enrich", "monitor", "context"):
             soc_action = "ENRICH"
         else:
             soc_action = "HUNT"
 
-        intent_tier = "MALICIOUS" if (conf == "HIGH" or action_raw == "block") else "DUAL_USE"
-        fp_risk = "LOW" if conf == "HIGH" else ("MEDIUM" if conf == "MEDIUM" else "HIGH")
-        out.append({
+        intent_tier = "MALICIOUS" if (action_raw == "block" or (conf == "HIGH" and action_raw == "vet-then-block")) else "DUAL_USE"
+        fp_risk = "LOW" if (conf == "HIGH" and action_raw == "block") else ("MEDIUM" if conf in ("HIGH", "MEDIUM") else "HIGH")
+        out.append(_apply_fp_guard({
             "entity_name": f"Agentic Attack IOC [{raw_type}] ({reporter})"[:140],
             "category": category,
             "feature_type": feature_type,
@@ -277,7 +338,7 @@ def parse_stop_artex_ioc_csv(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
                 "reporter": reporter,
                 "reported": reported,
             },
-        })
+        }))
     return out
 
 
@@ -307,19 +368,33 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
 
         if field == "user_agent":
             ftype = "USER_AGENT"
+            category = "AI_PENTEST_TOOL"
         elif field == "uri":
             ftype = "API_PATH"
+            category = "AI_PENTEST_TOOL"
         elif field in ("header_name", "authorization"):
             ftype = "HTTP_HEADER"
+            category = "AI_PENTEST_TOOL"
+        elif field == "ip":
+            ftype = "IP_ADDR"
+            category = "AI_ATTACK_INFRA"
         else:
             ftype = "PAYLOAD_STRING"
+            category = "AI_PENTEST_TOOL"
 
-        match_mode = "prefix" if op == "starts_with" else "contains"
-        if tier in ("block", "opt-in"):
+        match_mode = "exact" if ftype == "IP_ADDR" else ("prefix" if op == "starts_with" else "contains")
+        downgraded_reason = ""
+        if tier == "block":
             soc_action = "BLOCK_CANDIDATE"
             intent_tier = "MALICIOUS"
             conf = "HIGH"
-            fp_risk = "LOW" if tier == "block" else "MEDIUM"
+            fp_risk = "LOW"
+        elif tier == "opt-in":
+            soc_action = "ALERT"
+            intent_tier = "DUAL_USE"
+            conf = "MEDIUM"
+            fp_risk = "MEDIUM"
+            downgraded_reason = "waf_opt_in"
         elif tier == "challenge":
             soc_action = "ALERT"
             intent_tier = "MALICIOUS"
@@ -335,11 +410,41 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
             val = str(raw_v or "").strip()
             if not val:
                 continue
-            out.append({
+            item_ftype = ftype
+            item_mode = match_mode
+            if field == "ip" and "/" in val:
+                item_ftype = "IP_CIDR"
+                item_mode = "ip_cidr"
+            extra_obj = {
+                "waf_group": gid,
+                "waf_tier": tier,
+                "waf_field": field,
+                "op": op,
+                "nocase": nocase,
+                "boundary": boundary,
+                "frameworks": frameworks,
+                "suricata_sids": cur_group.get("suricata") or [],
+            }
+            if downgraded_reason:
+                extra_obj["downgraded_reason"] = downgraded_reason
+            guard_note = (
+                "可选加固规则，需确认业务不依赖后再启用阻断"
+                if tier == "opt-in"
+                else (
+                    "启用词边界匹配防误报"
+                    if boundary
+                    else (
+                        "按上游规则大小写策略匹配"
+                        if not nocase
+                        else ("建议先观察再切阻断" if tier != "block" else "可直接用于 WAF 拦截策略")
+                    )
+                )
+            )
+            out.append(_apply_fp_guard({
                 "entity_name": f"{gtitle} ({', '.join(frameworks[:3])})" if frameworks else gtitle,
-                "category": "AI_PENTEST_TOOL",
-                "feature_type": ftype,
-                "match_mode": match_mode,
+                "category": category,
+                "feature_type": item_ftype,
+                "match_mode": item_mode,
                 "pattern": val,
                 "log_sources": ["WAF_ACCESS", "API_GATEWAY"],
                 "intent_tier": intent_tier,
@@ -349,19 +454,10 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
                 "mitre_atlas": ["AML.T0048"],
                 "soc_action": soc_action,
                 "description": f"ThreatDefence WAF 签名组 `{gid}`（tier={tier}, op={op}, nocase={nocase}, boundary={boundary}）。",
-                "noise_guard": f"WAF 处置等级={tier}；{'启用词边界匹配防误报' if boundary else '按上游规则大小写策略匹配' if not nocase else '建议先观察再切阻断' if tier != 'block' else '可直接用于 WAF 拦截策略'}",
+                "noise_guard": f"WAF 处置等级={tier}；{guard_note}",
                 "source_url": source_cfg.get("url", ""),
-                "extra": {
-                    "waf_group": gid,
-                    "waf_tier": tier,
-                    "waf_field": field,
-                    "op": op,
-                    "nocase": nocase,
-                    "boundary": boundary,
-                    "frameworks": frameworks,
-                    "suricata_sids": cur_group.get("suricata") or [],
-                },
-            })
+                "extra": extra_obj,
+            }))
         cur_matcher = None
         in_values = False
 

@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "waf_ai_agents",
   "description": "WAF AI attack framework & bot spoof-check User-Agent fingerprints only",
-  "generated_at": "2026-12-29T12:06:52+08:00",
+  "generated_at": "2026-12-29T13:33:50+08:00",
   "count": 213,
   "items": [
     {
@@ -572,7 +572,7 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
@@ -581,7 +581,7 @@
       ],
       "soc_action": "HUNT",
       "description": "Exact user agent of numasec's page fetch tool when a Cloudflare challenge (403, cf-mitigated: challenge) blocked its first try with a Chrome 143 string. Short word: match the whole value",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/FrancescoStabile/numasec/blob/1237a2f3515aebbd5260383c7088aa0ea806b600/packages/numasec/src/tool/webfetch.ts#L99",
       "sources": [
@@ -589,6 +589,7 @@
       ],
       "extra": {
         "actor": "numasec operators",
+        "downgraded_reason": "short_ua",
         "framework": "numasec",
         "ioc_type": "user_agent",
         "reported": "2026-05-08",
@@ -597,8 +598,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-0FAD7E46",
@@ -2980,7 +2981,7 @@
       ],
       "intent_tier": "DUAL_USE",
       "confidence": "MEDIUM",
-      "fp_risk": "MEDIUM",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
@@ -2989,7 +2990,7 @@
       ],
       "soc_action": "HUNT",
       "description": "Exact User-Agent of the same Basic-auth check in AIScan builds (cyber-harness before September 15, 2026, up to v1.0.0-rc3). A bare product word: match the whole header",
-      "noise_guard": "上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=MEDIUM；建议结合频度与上下文狩猎核查",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/chainreactors/cyber-harness/blob/9c5037a03fd25a153928e432706c124ed27ba98e/tools/scan/http_auth.go#L48",
       "sources": [
@@ -2997,6 +2998,7 @@
       ],
       "extra": {
         "actor": "cyber-harness operators",
+        "downgraded_reason": "short_ua",
         "framework": "cyber-harness",
         "ioc_type": "user_agent",
         "reported": "2026-08-03",
@@ -3005,8 +3007,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-5EDFC881",
@@ -3307,18 +3309,18 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "intent_tier": "DUAL_USE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "HUNT",
       "description": "Exact User-Agent of the cyber-harness scan pipeline's Basic-auth check: a GET with Connection: close to a URL that spray found answering 401, followed by zombie password guessing against it when the answer is Basic. Go net/http client",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/chainreactors/cyber-harness/blob/02ac8ecfa6435610cbe7ee2f3e4deeb5481702c5/tools/scan/http_auth.go#L49",
       "sources": [
@@ -3326,6 +3328,7 @@
       ],
       "extra": {
         "actor": "cyber-harness operators",
+        "downgraded_reason": "short_ua",
         "framework": "cyber-harness",
         "ioc_type": "user_agent",
         "reported": "2026-11-25",
@@ -3334,8 +3337,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-66453BAB",
@@ -8217,18 +8220,18 @@
         "PROXY_DNS",
         "NDR_HTTP"
       ],
-      "intent_tier": "MALICIOUS",
-      "confidence": "HIGH",
-      "fp_risk": "LOW",
+      "intent_tier": "DUAL_USE",
+      "confidence": "LOW",
+      "fp_risk": "HIGH",
       "mitre_attack": [
         "T1595"
       ],
       "mitre_atlas": [
         "AML.T0048"
       ],
-      "soc_action": "BLOCK_CANDIDATE",
+      "soc_action": "HUNT",
       "description": "Exact user agent Mergen's webfetch tool retries with after a 403 with cf-mitigated: challenge (packages/mergen/src/tool/webfetch.ts:69-72). Upstream OpenCode sends opencode here",
-      "noise_guard": "上游置信度=HIGH；可直接评估阻断/告警",
+      "noise_guard": "短 UA 易误报，已自动降级为狩猎；上游置信度=HIGH；可直接评估阻断/告警",
       "source_id": "threatdefence-agentic-iocs",
       "source_url": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72",
       "sources": [
@@ -8236,6 +8239,7 @@
       ],
       "extra": {
         "actor": "Mergen operators",
+        "downgraded_reason": "short_ua",
         "framework": "mergen",
         "ioc_type": "user_agent",
         "reported": "2026-09-21",
@@ -8244,8 +8248,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:50+08:00",
-      "last_verified": "2026-12-29T11:16:50+08:00",
-      "updated_at": "2026-12-29T11:16:50+08:00"
+      "last_verified": "2026-12-29T12:26:04+08:00",
+      "updated_at": "2026-12-29T12:26:04+08:00"
     },
     {
       "fp_id": "AISIG-UA-D97EE979",
