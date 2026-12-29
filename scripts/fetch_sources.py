@@ -390,6 +390,8 @@ def parse_stop_artex_ioc_csv(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
 def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dict]:
     """Lightweight stdlib parser for ThreatDefence waf/signatures.yaml."""
     text = raw_bytes.decode("utf-8", errors="replace")
+    as_of_match = re.search(r'^\s*as_of:\s*["\']?(\d{4}-\d{2}-\d{2})["\']?', text, re.M)
+    as_of_date = as_of_match.group(1) if as_of_match else ""
     excluded_tiers = {str(x).strip().lower() for x in (source_cfg.get("exclude_tiers") or [])}
     out: list[dict] = []
     cur_group: dict | None = None
@@ -475,6 +477,8 @@ def parse_threatdefence_waf_yaml(raw_bytes: bytes, source_cfg: dict) -> list[dic
                 "frameworks": frameworks,
                 "suricata_sids": cur_group.get("suricata") or [],
             }
+            if as_of_date:
+                extra_obj["reported"] = as_of_date
             if downgraded_reason:
                 extra_obj["downgraded_reason"] = downgraded_reason
             guard_note = (

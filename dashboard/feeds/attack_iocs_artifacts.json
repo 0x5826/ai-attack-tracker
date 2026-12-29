@@ -2,7 +2,7 @@
   "schema_version": "3.0",
   "feed": "attack_iocs_artifacts",
   "description": "AI attack file paths, filenames, docker images, accounts & payload strings",
-  "generated_at": "2026-12-29T14:21:39+08:00",
+  "generated_at": "2026-12-29T14:43:56+08:00",
   "count": 1,
   "items": [
     {
@@ -41,6 +41,7 @@
         ],
         "nocase": false,
         "op": "contains",
+        "reported": "2026-11-23",
         "suricata_sids": [
           "3804003"
         ],
@@ -50,8 +51,8 @@
       },
       "status": "ACTIVE",
       "first_seen": "2026-12-29T11:16:48+08:00",
-      "last_verified": "2026-12-29T11:16:48+08:00",
-      "updated_at": "2026-12-29T11:16:48+08:00"
+      "last_verified": "2026-12-29T14:43:56+08:00",
+      "updated_at": "2026-12-29T14:43:56+08:00"
     }
   ]
 }
