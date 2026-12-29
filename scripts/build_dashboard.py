@@ -14,6 +14,7 @@ from publish_daily_data import publish_daily_data
 BASE_DIR = Path(__file__).resolve().parent.parent
 FEEDS_DIR = BASE_DIR / "dist" / "feeds"
 DASHBOARD_DIR = BASE_DIR / "dashboard"
+FRAMEWORKS_PATH = BASE_DIR / "config" / "frameworks.json"
 DATA_SCRIPT_TAG = '<script src="./data.js"></script>'
 MAX_CHANGES_PREVIEW = 200
 
@@ -184,9 +185,16 @@ def build_dashboard(
         )
     )
 
+    frameworks_meta = (
+        json.loads(FRAMEWORKS_PATH.read_text(encoding="utf-8")).get("frameworks") or {}
+        if FRAMEWORKS_PATH.is_file()
+        else {}
+    )
+
     payload = {
         "manifest": manifest,
         "fingerprints": compact_fps,
+        "frameworks": frameworks_meta,
         "recipes": recipes,
         "sigma_files": sigma_files,
         "batch_id": changelog.get("batch_id") or "",
