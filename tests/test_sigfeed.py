@@ -475,11 +475,11 @@ tags:
                 domain="ai-attack-tracker.seckv.com",
                 compatibility_date="2026-12-15",
             )
-            assets = stage / ".cloudflare" / "output" / "v0" / "workers" / "default" / "assets"
+            assets = stage / ".cloudflare" / "output" / "v1" / "workers" / "default" / "assets"
             self.assertTrue((assets / "index.html").is_file())
             self.assertTrue((assets / "feeds" / "manifest.json").is_file())
             self.assertTrue((assets / "_headers").is_file())
-            wcfg = json.loads((stage / ".cloudflare" / "output" / "v0" / "workers" / "default" / "worker.config.json").read_text())
+            wcfg = json.loads((stage / ".cloudflare" / "output" / "v1" / "workers" / "default" / "worker.config.json").read_text())
             self.assertEqual(wcfg["name"], "ai-attack-tracker")
             self.assertEqual(wcfg["domains"], ["ai-attack-tracker.seckv.com"])
 
