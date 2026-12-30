@@ -1,12 +1,12 @@
 {
   "schema_version": "2.1",
-  "generated_at": "2026-12-30T07:33:40+08:00",
-  "batch_id": "batch-20261229T233043Z-f30d45",
+  "generated_at": "2026-12-31T07:33:35+08:00",
+  "batch_id": "batch-20261230T233043Z-4d7b15",
   "runs": [
     {
-      "id": 32,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:30:43+08:00",
+      "id": 41,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:30:43+08:00",
       "source_id": "seed-curated-baseline",
       "fetched_count": 15,
       "added_count": 0,
@@ -16,9 +16,9 @@
       "notes": ""
     },
     {
-      "id": 33,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:30:44+08:00",
+      "id": 42,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:30:45+08:00",
       "source_id": "threatdefence-waf-signatures",
       "fetched_count": 58,
       "added_count": 0,
@@ -28,9 +28,9 @@
       "notes": ""
     },
     {
-      "id": 34,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:30:46+08:00",
+      "id": 43,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:30:46+08:00",
       "source_id": "threatdefence-agentic-iocs",
       "fetched_count": 448,
       "added_count": 0,
@@ -40,9 +40,9 @@
       "notes": ""
     },
     {
-      "id": 35,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:30:48+08:00",
+      "id": 44,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:30:48+08:00",
       "source_id": "stop-artex-iocs",
       "fetched_count": 245,
       "added_count": 0,
@@ -52,9 +52,9 @@
       "notes": ""
     },
     {
-      "id": 36,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:31:20+08:00",
+      "id": 45,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:31:20+08:00",
       "source_id": "threatdefence-sigma-behaviors",
       "fetched_count": 28,
       "added_count": 0,
@@ -64,9 +64,9 @@
       "notes": ""
     },
     {
-      "id": 37,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:32:30+08:00",
+      "id": 46,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:32:29+08:00",
       "source_id": "agentshield-sigma-ai",
       "fetched_count": 64,
       "added_count": 0,
@@ -76,9 +76,9 @@
       "notes": ""
     },
     {
-      "id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:32:33+08:00",
+      "id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:32:32+08:00",
       "source_id": "openai-bot-ips",
       "fetched_count": 421,
       "added_count": 0,
@@ -88,9 +88,9 @@
       "notes": ""
     },
     {
-      "id": 39,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:32:34+08:00",
+      "id": 48,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:32:33+08:00",
       "source_id": "anthropic-bot-ips",
       "fetched_count": 15,
       "added_count": 0,
@@ -100,9 +100,9 @@
       "notes": ""
     },
     {
-      "id": 40,
-      "batch_id": "batch-20261229T233043Z-f30d45",
-      "run_at": "2026-12-30T07:32:36+08:00",
+      "id": 49,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "run_at": "2026-12-31T07:32:35+08:00",
       "source_id": "perplexity-bot-ips",
       "fetched_count": 31,
       "added_count": 0,
@@ -115,9 +115,9 @@
   "added": [],
   "updated": [
     {
-      "id": 5120,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5132,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-2FBCC3DF",
       "change_type": "updated",
       "entity_name": "GPTBot Official IP (OpenAI)",
@@ -154,12 +154,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5121,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5133,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-29D7AE6F",
       "change_type": "updated",
       "entity_name": "GPTBot Official IP (OpenAI)",
@@ -196,12 +196,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5122,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5134,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-A970A339",
       "change_type": "updated",
       "entity_name": "GPTBot Official IP (OpenAI)",
@@ -238,12 +238,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5123,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5135,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-862E163A",
       "change_type": "updated",
       "entity_name": "GPTBot Official IP (OpenAI)",
@@ -280,12 +280,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5124,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5136,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-F7EA7488",
       "change_type": "updated",
       "entity_name": "GPTBot Official IP (OpenAI)",
@@ -322,12 +322,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5125,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5137,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-1B36ADC9",
       "change_type": "updated",
       "entity_name": "GPTBot Official IP (OpenAI)",
@@ -364,12 +364,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5126,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5138,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-2FBCC3DF",
       "change_type": "updated",
       "entity_name": "OAI-SearchBot Official IP (OpenAI)",
@@ -406,12 +406,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5127,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5139,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-29D7AE6F",
       "change_type": "updated",
       "entity_name": "OAI-SearchBot Official IP (OpenAI)",
@@ -448,12 +448,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5128,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5140,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-A970A339",
       "change_type": "updated",
       "entity_name": "OAI-SearchBot Official IP (OpenAI)",
@@ -490,12 +490,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5129,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5141,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-862E163A",
       "change_type": "updated",
       "entity_name": "OAI-SearchBot Official IP (OpenAI)",
@@ -532,12 +532,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5130,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5142,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-F7EA7488",
       "change_type": "updated",
       "entity_name": "OAI-SearchBot Official IP (OpenAI)",
@@ -574,12 +574,12 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     },
     {
-      "id": 5131,
-      "run_id": 38,
-      "batch_id": "batch-20261229T233043Z-f30d45",
+      "id": 5143,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
       "fp_id": "AISIG-CIDR-1B36ADC9",
       "change_type": "updated",
       "entity_name": "OAI-SearchBot Official IP (OpenAI)",
@@ -616,11 +616,515 @@
           }
         }
       },
-      "changed_at": "2026-12-30T07:32:33+08:00"
+      "changed_at": "2026-12-31T07:32:32+08:00"
     }
   ],
   "deprecated": [],
   "recent_changes": [
+    {
+      "id": 5143,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-1B36ADC9",
+      "change_type": "updated",
+      "entity_name": "OAI-SearchBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.244.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "GPTBot Official IP (OpenAI)",
+          "new": "OAI-SearchBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/gptbot.json",
+          "new": "https://openai.com/searchbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          },
+          "new": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5142,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-F7EA7488",
+      "change_type": "updated",
+      "entity_name": "OAI-SearchBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.241.128/25",
+      "diff": {
+        "entity_name": {
+          "old": "GPTBot Official IP (OpenAI)",
+          "new": "OAI-SearchBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/gptbot.json",
+          "new": "https://openai.com/searchbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          },
+          "new": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5141,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-862E163A",
+      "change_type": "updated",
+      "entity_name": "OAI-SearchBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.230.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "GPTBot Official IP (OpenAI)",
+          "new": "OAI-SearchBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/gptbot.json",
+          "new": "https://openai.com/searchbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          },
+          "new": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5140,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-A970A339",
+      "change_type": "updated",
+      "entity_name": "OAI-SearchBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.228.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "GPTBot Official IP (OpenAI)",
+          "new": "OAI-SearchBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/gptbot.json",
+          "new": "https://openai.com/searchbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          },
+          "new": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5139,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-29D7AE6F",
+      "change_type": "updated",
+      "entity_name": "OAI-SearchBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.175.128/25",
+      "diff": {
+        "entity_name": {
+          "old": "GPTBot Official IP (OpenAI)",
+          "new": "OAI-SearchBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/gptbot.json",
+          "new": "https://openai.com/searchbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          },
+          "new": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5138,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-2FBCC3DF",
+      "change_type": "updated",
+      "entity_name": "OAI-SearchBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "4.227.36.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "GPTBot Official IP (OpenAI)",
+          "new": "OAI-SearchBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/gptbot.json",
+          "new": "https://openai.com/searchbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          },
+          "new": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5137,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-1B36ADC9",
+      "change_type": "updated",
+      "entity_name": "GPTBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.244.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "OAI-SearchBot Official IP (OpenAI)",
+          "new": "GPTBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/searchbot.json",
+          "new": "https://openai.com/gptbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          },
+          "new": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5136,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-F7EA7488",
+      "change_type": "updated",
+      "entity_name": "GPTBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.241.128/25",
+      "diff": {
+        "entity_name": {
+          "old": "OAI-SearchBot Official IP (OpenAI)",
+          "new": "GPTBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/searchbot.json",
+          "new": "https://openai.com/gptbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          },
+          "new": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5135,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-862E163A",
+      "change_type": "updated",
+      "entity_name": "GPTBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.230.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "OAI-SearchBot Official IP (OpenAI)",
+          "new": "GPTBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/searchbot.json",
+          "new": "https://openai.com/gptbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          },
+          "new": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5134,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-A970A339",
+      "change_type": "updated",
+      "entity_name": "GPTBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.228.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "OAI-SearchBot Official IP (OpenAI)",
+          "new": "GPTBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/searchbot.json",
+          "new": "https://openai.com/gptbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          },
+          "new": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5133,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-29D7AE6F",
+      "change_type": "updated",
+      "entity_name": "GPTBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "74.7.175.128/25",
+      "diff": {
+        "entity_name": {
+          "old": "OAI-SearchBot Official IP (OpenAI)",
+          "new": "GPTBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/searchbot.json",
+          "new": "https://openai.com/gptbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          },
+          "new": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
+    {
+      "id": 5132,
+      "run_id": 47,
+      "batch_id": "batch-20261230T233043Z-4d7b15",
+      "fp_id": "AISIG-CIDR-2FBCC3DF",
+      "change_type": "updated",
+      "entity_name": "GPTBot Official IP (OpenAI)",
+      "category": "AI_BOT_AGENT",
+      "feature_type": "IP_CIDR",
+      "pattern": "4.227.36.0/25",
+      "diff": {
+        "entity_name": {
+          "old": "OAI-SearchBot Official IP (OpenAI)",
+          "new": "GPTBot Official IP (OpenAI)"
+        },
+        "description": {
+          "old": "OpenAI 官方声明的 OAI-SearchBot 出口网段（用途：search_crawler）；用于校验 UA 真实性与识别伪造爬虫。",
+          "new": "OpenAI 官方声明的 GPTBot 出口网段（用途：training_crawler）；用于校验 UA 真实性与识别伪造爬虫。"
+        },
+        "source_url": {
+          "old": "https://openai.com/searchbot.json",
+          "new": "https://openai.com/gptbot.json"
+        },
+        "extra": {
+          "old": {
+            "bot_name": "OAI-SearchBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "search_crawler",
+            "upstream_creation_time": "2026-01-02T11:00:00.000000"
+          },
+          "new": {
+            "bot_name": "GPTBot",
+            "ip_version": 4,
+            "operator": "OpenAI",
+            "role": "training_crawler",
+            "upstream_creation_time": "2026-09-22T02:00:07.000000"
+          }
+        }
+      },
+      "changed_at": "2026-12-31T07:32:32+08:00"
+    },
     {
       "id": 5131,
       "run_id": 38,
@@ -8355,222 +8859,6 @@
       "category": "AI_ATTACK_INFRA",
       "feature_type": "DOMAIN_SNI",
       "pattern": "x1opay.co",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4893,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-DOM-48C81CD4",
-      "change_type": "updated",
-      "entity_name": "cairn strix hermes [domain]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "DOMAIN_SNI",
-      "pattern": "cdn.netlfjs.com",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4892,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-DOM-0DF8771A",
-      "change_type": "updated",
-      "entity_name": "cairn strix hermes [domain]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "DOMAIN_SNI",
-      "pattern": "b8t.shop",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4891,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-DOM-F385FAE5",
-      "change_type": "updated",
-      "entity_name": "cairn strix hermes [domain]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "DOMAIN_SNI",
-      "pattern": "traffic-analyzer.net",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4890,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-DOM-59D87885",
-      "change_type": "updated",
-      "entity_name": "cairn strix hermes [domain]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "DOMAIN_SNI",
-      "pattern": "medbooksource.com",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4889,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-B478010C",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "176.65.144.71",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4888,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-E9FCD286",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "95.182.99.112",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4887,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-1FC5A161",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "94.183.184.254",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4886,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-0750A0E1",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "94.183.184.98",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4885,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-F7120246",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "64.44.24.195",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4884,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-FAA07F6F",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "46.8.227.73",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4883,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-D12B1C12",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "31.56.206.187",
-      "diff": {
-        "intent_tier": {
-          "old": "DUAL_USE",
-          "new": "MALICIOUS"
-        }
-      },
-      "changed_at": "2026-12-29T14:21:39+08:00"
-    },
-    {
-      "id": 4882,
-      "run_id": 26,
-      "batch_id": "batch-20261229T062139Z-0bd100",
-      "fp_id": "AISIG-IP-0AC17FEF",
-      "change_type": "updated",
-      "entity_name": "cairn [ipv4]",
-      "category": "AI_ATTACK_INFRA",
-      "feature_type": "IP_ADDR",
-      "pattern": "31.59.92.155",
       "diff": {
         "intent_tier": {
           "old": "DUAL_USE",

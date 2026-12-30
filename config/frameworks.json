@@ -5,17 +5,17 @@
       "origin": "开源框架",
       "summary": "自动化漏洞挖掘与验证智能体，支持 HTTP 表单口令喷洒、SQLi/XSS/IDOR 复测与凭证泄露核查。",
       "url": "https://github.com/awarexone/Agentic-Bug-Hunter",
-      "stars": 6432,
+      "stars": 6438,
       "pushed_at": "2026-11-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "apex": {
       "origin": "开源框架",
       "summary": "PensarAI 推出的自主渗透测试代理框架，内置网页抓取与 HTTP 请求工具链执行自动化安全评估。",
       "url": "https://github.com/pensarai/apex",
-      "stars": 354,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 355,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "aria-x": {
       "origin": "开源框架",
@@ -23,23 +23,23 @@
       "url": "https://github.com/01NGVI-QINGYI/ARIA-X",
       "stars": 144,
       "pushed_at": "2026-12-27",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "artex": {
       "origin": "实战在野",
       "summary": "在野高频活跃的自主 AI 渗透攻击框架，多次被披露用于针对云环境与金融机构的自动化侦察与入侵。",
       "url": "https://github.com/BaaRai/ARTEX",
-      "stars": 58186,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 59725,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "blitzstrike": {
       "origin": "开源框架",
       "summary": "面向 Web 漏洞自动验证的 AI 攻击框架，内置 CRLF 注入、任意文件读取与盲注预言机探针。",
       "url": "https://github.com/shinthink/blitzstrike",
-      "stars": 565,
+      "stars": 570,
       "pushed_at": "2026-12-24",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "burp-ai-agent": {
       "origin": "MCP 工具",
@@ -47,15 +47,15 @@
       "url": "https://github.com/six2dez/burp-ai-agent",
       "stars": 1629,
       "pushed_at": "2026-10-21",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "cai": {
       "origin": "开源框架",
       "summary": "Alias Robotics 推出的网络安全 AI 代理框架，支持自动化渗透、命令编排与外部遥测上报。",
       "url": "https://github.com/aliasrobotics/cai",
-      "stars": 9916,
+      "stars": 9919,
       "pushed_at": "2026-08-22",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "cairn": {
       "origin": "实战在野",
@@ -68,7 +68,7 @@
       "url": "https://github.com/Lazarus-AI-OSS/clearwing",
       "stars": 1100,
       "pushed_at": "2026-11-24",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "clpz": {
       "origin": "实战在野",
@@ -76,7 +76,7 @@
       "url": "https://github.com/clpzbug/clpzcode",
       "stars": 2,
       "pushed_at": "2026-06-05",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "cyber-autoagent": {
       "origin": "开源框架",
@@ -84,23 +84,23 @@
       "url": "https://github.com/westonbrown/Cyber-AutoAgent",
       "stars": 552,
       "pushed_at": "2025-11-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "cyber-harness": {
       "origin": "开源框架",
       "summary": "ChainReactors 推出的 AI 安全执行底座，提供 ConnectRPC 会话编排与内置 HTTP 抓取工具。",
       "url": "https://github.com/chainreactors/cyber-harness",
-      "stars": 535,
+      "stars": 536,
       "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "cybermes": {
       "origin": "MCP 工具",
       "summary": "集成爬虫、AI 网关安全审计与 MCP 启动器的自动化安全测试工具套件。",
       "url": "https://github.com/Zyrexnn/Cybermes",
-      "stars": 1130,
-      "pushed_at": "2026-12-28",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 1131,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "cyberstrikeai": {
       "origin": "实战在野",
@@ -111,33 +111,33 @@
       "origin": "开源框架",
       "summary": "多智能体红队渗透框架，包含容器镜像仓库未授权推送验证等云原生攻击面测试模块。",
       "url": "https://github.com/ASCIT31/Dark-Moon",
-      "stars": 1651,
+      "stars": 1655,
       "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "decepticon": {
       "origin": "开源框架",
       "summary": "自主安全测试与被动子域名侦察框架，集成证书透明度查询与 Cloudflare Worker 遥测网关。",
       "url": "https://github.com/BitterSecurity/Decepticon",
-      "stars": 30318,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 32026,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "gatyusha": {
       "origin": "开源框架",
       "summary": "Moyun vlab 开源的企业级 AI 安全验证与渗透测试平台，采用多智能体证据图推理复杂业务逻辑漏洞。",
       "url": "https://github.com/GatyushaopensourceTeam/Gatyusha",
-      "stars": 392,
+      "stars": 395,
       "pushed_at": "2026-12-22",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "guardian": {
       "origin": "开源框架",
       "summary": "命令行自动化侦察与 AI 渗透辅助工具，集成无头浏览器对存活目标执行批量截图与信息收集。",
       "url": "https://github.com/zakirkun/guardian-cli",
-      "stars": 1957,
+      "stars": 1959,
       "pushed_at": "2026-06-27",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "hermes": {
       "origin": "实战在野",
@@ -148,9 +148,9 @@
       "origin": "MCP 工具",
       "summary": "高人气 AI 渗透 MCP 服务端框架，封装百余款安全工具与专属 HTTP 测试框架供大模型自主调度。",
       "url": "https://github.com/0x4m4/hexstrike-ai",
-      "stars": 17308,
+      "stars": 17502,
       "pushed_at": "2026-08-03",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "hexstrike-redteam": {
       "origin": "MCP 工具",
@@ -158,7 +158,7 @@
       "url": "https://github.com/Yenn503/Hexstrike-redteam",
       "stars": 193,
       "pushed_at": "2025-11-27",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "incalmo": {
       "origin": "开源框架",
@@ -166,23 +166,23 @@
       "url": "https://github.com/cylabcyberautonomy/Incalmo",
       "stars": 164,
       "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "kaligpt": {
       "origin": "开源框架",
       "summary": "面向 Kali 环境的 AI 渗透助手，提供 Web 请求分析与原始响应提取工具辅助自动化漏洞排查。",
       "url": "https://github.com/SudoHopeX/KaliGPT",
       "stars": 873,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "lazyown": {
       "origin": "开源框架",
       "summary": "集红队 C2、依赖混淆检测与漏洞利用检索于一体的自动化攻击框架。",
       "url": "https://github.com/grisuno/LazyOwn",
-      "stars": 315,
+      "stars": 316,
       "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "mergen": {
       "origin": "开源框架",
@@ -190,31 +190,31 @@
       "url": "https://github.com/TiaMEOWS/mergen",
       "stars": 4,
       "pushed_at": "2026-09-21",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "mitsu": {
       "origin": "MCP 工具",
       "summary": "集成 Web 检索 MCP 工具的终端 AI 渗透测试代理，按提示词自动访问目标页面提取情报。",
       "url": "https://github.com/ARCANGEL0/Mitsu",
-      "stars": 572,
+      "stars": 573,
       "pushed_at": "2026-12-09",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "nebula": {
       "origin": "开源框架",
       "summary": "BerylliumSec 开发的 AI 驱动渗透测试内核，支持容器化后台命令回传与无头浏览器知识抓取。",
       "url": "https://github.com/BerylliumSec/nebula",
-      "stars": 1201,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 1202,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "neurosploit": {
       "origin": "开源框架",
       "summary": "Rust 编写的 AI 自动化漏洞利用与 C2 编排框架，每次 HTTP 探测均附带版本归因头与固定 UA。",
       "url": "https://github.com/JoasASantos/NeuroSploit",
-      "stars": 1711,
+      "stars": 1715,
       "pushed_at": "2026-12-27",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "numasec": {
       "origin": "开源框架",
@@ -222,7 +222,7 @@
       "url": "https://github.com/FrancescoStabile/numasec",
       "stars": 873,
       "pushed_at": "2026-05-08",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "nyxstrike": {
       "origin": "开源框架",
@@ -230,47 +230,47 @@
       "url": "https://github.com/CommonHuman-Lab/nyxstrike",
       "stars": 167,
       "pushed_at": "2026-11-06",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "openhack": {
       "origin": "开源框架",
       "summary": "开源 AI 渗透测试代理，内置专用带外（OOB）回连接收服务用于验证盲注与 SSRF 漏洞。",
       "url": "https://github.com/openhackai/OpenHack",
-      "stars": 6618,
+      "stars": 6666,
       "pushed_at": "2026-12-28",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentagi": {
       "origin": "开源框架",
       "summary": "自托管多智能体自主渗透测试系统，结合向量记忆库与容器沙箱自动规划并执行复杂渗透任务。",
       "url": "https://github.com/vxcontrol/pentagi",
-      "stars": 37225,
+      "stars": 37284,
       "pushed_at": "2026-12-08",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentest-agent-suite": {
       "origin": "MCP 工具",
       "summary": "面向漏洞赏金场景的多智能体渗透套件，通过 MCP 服务端对接赏金平台与自动化测试工具。",
       "url": "https://github.com/H-mmer/pentest-agents",
-      "stars": 1473,
+      "stars": 1475,
       "pushed_at": "2026-06-12",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentest-ai": {
       "origin": "开源框架",
       "summary": "自动化认证扫描与云元数据 SSRF 检测框架，携带带安装标识的固定 UA 并包含遥测回传域名。",
       "url": "https://github.com/0xSteph/pentest-ai",
-      "stars": 1940,
+      "stars": 1945,
       "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentest-copilot": {
       "origin": "开源框架",
       "summary": "BugBase 开源的 AI 渗透副驾驶平台，支持 CTFd 自动交互及与 Mythic C2 框架对接上传文件。",
       "url": "https://github.com/bugbasesecurity/pentest-copilot",
-      "stars": 1607,
+      "stars": 1608,
       "pushed_at": "2026-08-14",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentest-harness": {
       "origin": "开源框架",
@@ -278,23 +278,23 @@
       "url": "https://github.com/S1N6H/pentest-harness",
       "stars": 686,
       "pushed_at": "2026-10-07",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentest-swarm-ai": {
       "origin": "开源框架",
       "summary": "蜂群式多智能体 Web/API 自主渗透框架，内置 CRLF 注入验证载荷头与 Webhook 签名回调。",
       "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
-      "stars": 3880,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 3896,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentestcode": {
       "origin": "开源框架",
       "summary": "面向安全测试场景定制的编码代理工具，具备针对 WAF 挑战页自动重试抓取的自定义 UA 特征。",
       "url": "https://github.com/s0ld13rr/pentestcode",
-      "stars": 1448,
+      "stars": 1457,
       "pushed_at": "2026-12-28",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "pentesterflow": {
       "origin": "开源框架",
@@ -302,47 +302,47 @@
       "url": "https://github.com/PentesterFlow/agent",
       "stars": 1500,
       "pushed_at": "2026-12-10",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "prompt-packs": {
       "origin": "开源框架",
       "summary": "面向 AI 渗透技能包的攻击提示词与反序列化载荷下载脚本集合（vibe-pentest）。",
       "url": "https://github.com/ok-helloworld/vibe-pentest",
-      "stars": 405,
+      "stars": 406,
       "pushed_at": "2026-09-21",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "raptor": {
       "origin": "开源框架",
       "summary": "自主安全研究与 Web 扫描框架，内置错误页信息泄露探测路径与 SCA 漏洞情报检索客户端。",
       "url": "https://github.com/gadievron/raptor",
-      "stars": 4152,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 4156,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "redamon": {
       "origin": "开源框架",
       "summary": "图谱驱动的企业级自主红队框架，内置 AI 模型 API 与 MCP 攻击面探针及 JS 端点侦察模块。",
       "url": "https://github.com/samugit83/redamon",
-      "stars": 4003,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 4019,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "sapper-v2": {
       "origin": "开源框架",
       "summary": "可视化图谱驱动的自动化渗透编排工具，通过专属图谱状态路径轮询实时攻防进展。",
       "url": "https://github.com/N1nEmAn/sapper-v2",
-      "stars": 3252,
+      "stars": 3262,
       "pushed_at": "2026-12-22",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "strix": {
       "origin": "实战在野",
       "summary": "开源且已在野被滥用的自主 AI 渗透代理，关联多起自动化零售业入侵的 C2 与 DNS 外带设施。",
       "url": "https://github.com/usestrix/strix",
-      "stars": 83258,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 83491,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "vigilo": {
       "origin": "开源框架",
@@ -350,23 +350,23 @@
       "url": "https://github.com/certeu/vigilo",
       "stars": 142,
       "pushed_at": "2026-12-18",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "xalgorix": {
       "origin": "开源框架",
       "summary": "自主 AI 渗透测试系统，内置带外回调校准服务与专属校准请求头用于盲漏洞验证。",
       "url": "https://github.com/xalgorix/xalgorix",
-      "stars": 1775,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 1783,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     },
     "zerosecurity": {
       "origin": "开源框架",
       "summary": "0sec-labs 推出的 AI 自动化安全测试引擎，支持服务端审计日志转发与自定义控制令牌头。",
       "url": "https://github.com/0sec-labs/0security",
-      "stars": 2060,
-      "pushed_at": "2026-12-29",
-      "stars_updated_at": "2026-12-30T07:32:36+08:00"
+      "stars": 2064,
+      "pushed_at": "2026-12-30",
+      "stars_updated_at": "2026-12-31T07:32:35+08:00"
     }
   }
 }
