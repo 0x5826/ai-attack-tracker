@@ -3,7 +3,7 @@ id: 9b4e6f10-3a2c-4d5e-8f11-000000000001
 status: experimental
 description: Detects outbound proxy/DNS connections to confirmed AI attack framework C2, proxy, and telemetry domains.
 author: ai-attack-tracker
-date: 2026-12-29
+date: 2026-12-30
 logsource:
   category: proxy
 detection:
