@@ -135,7 +135,7 @@ def _run_git(args: list[str], cwd: Path = BASE_DIR, check: bool = True) -> subpr
 
 
 def _list_dirty_paths(cwd: Path = BASE_DIR) -> list[str]:
-    proc = _run_git(["status", "--porcelain=v1", "-z"], cwd=cwd)
+    proc = _run_git(["status", "--porcelain=v1", "-z", "-uall"], cwd=cwd)
     entries = proc.stdout.split("\0")
     paths: list[str] = []
     i = 0
